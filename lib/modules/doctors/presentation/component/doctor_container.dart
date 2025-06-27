@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/core/core_component/my_popup.dart';
+import 'package:web_project/modules/doctors/presentation/screens/doctor_info_screen.dart';
+import 'package:web_project/modules/doctors/presentation/screens/edit_doctor_screen.dart';
+import 'package:web_project/modules/patients/presentation/components/patient_list_tile.dart';
+import '../../../../core/const/colors.dart';
+import '../../data/model/doctors_model.dart';
+import '../controllers/doctors_controller.dart';
+
+class DoctorContainer extends StatelessWidget {
+  const DoctorContainer({super.key,required this.doctor});
+
+  final Doctor doctor;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      hoverColor: ConstColors.grey,
+      borderRadius: BorderRadius.circular(3.vmin),
+      onTap: () => Get.toNamed(DoctorInfoScreen.name),
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 3.vmin,vertical: 1.5.vmin),
+        padding: EdgeInsets.all(1.5.vmin),
+        decoration: BoxDecoration(
+          color: ConstColors.grey,
+          borderRadius: BorderRadius.all(Radius.circular(3.vmin)),
+          border: Border.all(width: .2.vmin,color: ConstColors.darkBlue),
+        ),
+        child: Column(
+          children: [
+            ListTile(
+              title: Text(
+          doctor.firstName,
+          style: TextStyle(fontWeight: FontWeight.bold),),
+              leading: CircleAvatar(child: Icon(Icons.person,color: Colors.white,size: 3.8.vmin),
+                  backgroundColor: ConstColors.darkBlue),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircleAvatar(
+                    backgroundColor: Colors.grey.shade400,
+                    child: IconButton(
+                        onPressed: () => Get.toNamed(DoctorInfoScreen.name) ,
+                        icon: Icon(Icons.remove_red_eye,color: Colors.black38,size: 3.5.vmin,)),
+                  ),
+                  SizedBox(
+                      width: 1.5.vmin
+                  ),
+                  CircleAvatar(
+                    backgroundColor: Colors.grey.shade400,
+                    child: IconButton(
+                        onPressed: () => Get.toNamed(EditDoctorScreen.name),
+                          icon: Icon(Icons.edit,color: Colors.green,size: 3.5.vmin,)),
+                          ),
+                          SizedBox(
+                          width: 1.5.vmin
+                          ),
+                          CircleAvatar(
+                          backgroundColor: Colors.grey.shade400,
+                          child: IconButton(
+                          onPressed: (){
+                          final controller=Get.find<DoctorsController>();
+                          myPopup (
+                            message: "هل أنت متأكد من حذف الطبيب ؟ ",
+                            onTap: () =>
+                              controller.deleteDoctor(doctor.id),
+                          );},
+                          icon: Icon(Icons.delete,
+                        color:ConstColors.red,size: 3.5.vmin)
+                  )),
+                ],
+              ),
+            ),
+            Divider(
+              color: Colors.black,
+              indent: 2.vmin,
+              endIndent: 3.vmin,
+            ),
+            PatientListTile(
+                title: "تاريخ الميلاد :",
+                trailing: doctor.birthDate
+            ),
+            PatientListTile(
+                title: " العنوان :",
+                trailing: doctor.address
+            ),
+            PatientListTile(
+                title: "الرقم الوطني :",
+                trailing: doctor.nationalNumber
+            ),
+            PatientListTile(
+                title: "رقم الهاتف :",
+                trailing: doctor.phone
+            ),
+            PatientListTile(
+                title: "البريد الإلكتروني :",
+                trailing: doctor.email
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

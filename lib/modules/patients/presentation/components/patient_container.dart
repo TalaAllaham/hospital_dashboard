@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/core/core_component/my_popup.dart';
+import 'package:web_project/modules/patients/presentation/components/patient_list_tile.dart';
+import 'package:web_project/modules/patients/presentation/screens/edit_patient_screen.dart';
+import 'package:web_project/modules/patients/presentation/screens/patient_info_screen.dart';
+import '../../../../core/const/colors.dart';
+import '../../data/model/patient_model.dart';
+import '../controllers/patients/patients_controller.dart';
+
+class PatientContainer extends StatelessWidget {
+  const PatientContainer({super.key,required this.patient});
+
+  final Patient patient;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      hoverColor: ConstColors.grey,
+      borderRadius: BorderRadius.circular(3.vmin),
+      onTap: () => Get.toNamed(PatientInfoScreen.name),
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 3.vmin, vertical: 1.5.vmin),
+        padding: EdgeInsets.symmetric(horizontal : .5.vmin,vertical: 2.vmin),
+        decoration: BoxDecoration(
+          color: ConstColors.grey,
+          borderRadius: BorderRadius.all(Radius.circular(3.vmin)),
+          border: Border.all(width: .2.vmin, color: ConstColors.darkBlue),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ListTile(
+                title: Text(
+                  patient.firstName,
+                  style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12.sp),
+                ),
+                leading: CircleAvatar(
+                  child: Icon(
+                    Icons.person,
+                    color: Colors.white,
+                    size: 3.8.vmin,
+                  ),
+                  backgroundColor: ConstColors.darkBlue,
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircleAvatar(
+                      backgroundColor: Colors.grey.shade400,
+                      child: IconButton(
+                        onPressed: () => Get.toNamed(PatientInfoScreen.name),
+                        icon: Icon(
+                          Icons.remove_red_eye,
+                          color: Colors.black38,
+                          size: 3.5.vmin,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 1.5.vmin),
+                    CircleAvatar(
+                      backgroundColor: Colors.grey.shade400,
+                      child: IconButton(
+                        onPressed: () {
+                          final controller=Get.find<PatientsController>();
+                          controller.initData(firstName: patient.firstName, fatherName: patient.fatherName);
+                          Get.toNamed(EditPatientScreen.name);
+                        } ,
+                        icon: Icon(
+                          Icons.edit,
+                          color: Colors.green,
+                          size: 3.5.vmin,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 1.5.vmin),
+                    CircleAvatar(
+                      backgroundColor: Colors.grey.shade400,
+                      child: IconButton(
+                        onPressed: () {
+                        final controller=Get.find<PatientsController>();
+                          myPopup (
+                          message: "هل أنت متأكد من حذف المريض ؟",
+                          onTap: () => controller.deletePatient(patient.id));},
+                        icon: Icon(
+                          Icons.delete,
+                          color: ConstColors.red,
+                          size: 3.5.vmin,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Divider(
+                color: Colors.black,
+                indent: 2.vmin,
+                endIndent: 3.vmin,
+              ),
+              PatientListTile(
+                title: "تاريخ الميلاد :",
+                trailing: patient.birthDate,
+              ),
+              PatientListTile(
+                title: " العنوان :",
+                trailing: patient.address,
+              ),
+              PatientListTile(
+                title: "الرقم الوطني :",
+                trailing: patient.nationalNumber,
+              ),
+              PatientListTile(
+                title: "الحالة :",
+                trailing: patient.status,
+              ),
+              PatientListTile(
+                title: "رقم الهاتف :",
+                trailing: patient.phone,
+              ),
+              PatientListTile(
+                title: "البريد الإلكتروني :",
+                trailing: patient.email,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
