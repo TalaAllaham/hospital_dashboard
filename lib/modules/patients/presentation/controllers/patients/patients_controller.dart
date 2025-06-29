@@ -1,12 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:web_project/core/base_controllers/load_data_controller.dart';
 import 'package:web_project/core/core_component/my_snackbar.dart';
 import '../../../data/data_source/patients_data_source.dart';
 import '../../../data/model/patient_model.dart';
 
-class PatientsController extends LoadDataController<List<Patient>> {
+class PatientsController extends GetxController {
 
   final TextEditingController firstNameCont = TextEditingController();
   final  fatherNameCont = TextEditingController();
@@ -34,17 +32,21 @@ class PatientsController extends LoadDataController<List<Patient>> {
   final medications = TextEditingController();
   final statue = TextEditingController();
 
-
+List<Patient>? data;
   void initData({
     required String firstName,
     required String fatherName
   }) {
     firstNameCont.text = firstName;
   }
-
-  @override
-  Future<List<Patient>> apiCall() =>
-      PatientsDataSource.getAllPatients();
+bool isLoadingPattion=false;
+ Future<void> getAllPattion() async {
+   isLoadingPattion=true;
+   update();
+data= await  PatientsDataSource.getAllPatients();
+   isLoadingPattion=false;
+   update();
+ }
 
 
   bool isLoading=false;
@@ -91,7 +93,7 @@ bool check(){
     try {
       await PatientsDataSource.storePatient(data);
       MySnackBar.show(message: "تمت الإضافة بنجاح", color: Colors.green);
-final LoadDataController loadDataController=Get.find();
+// final LoadDataController loadDataController=Get.find();
 
 
     }
@@ -104,7 +106,7 @@ final LoadDataController loadDataController=Get.find();
   Future<void> deletePatient(int id) async {
     PatientsDataSource.deletePatient(id: id);
     Get.back();
-    loadData();
+   ;
   }
 
     //TODO :: message from back

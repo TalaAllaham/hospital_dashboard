@@ -1,13 +1,21 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:web_project/core/network/api_helper.dart';
+
 import '../../../../core/const/const_api.dart';
+import '../../../../core/network/api_enum.dart';
 import '../../../../core/network/network_helper.dart';
 import '../model/patient_model.dart';
 
 class PatientsDataSource {
+  static ApiHelper apiHelper =ApiHelper();
   static Future<List<Patient>> getAllPatients() async {
-    var  response = await NetworkHelper().get(ConstApi.patients);
-    List<dynamic> data = response.data['data'];
+    var  response = await apiHelper.sendRequest(context: Get.context!,
+      endPoint: ConstApi.patients,
+      method: RequestType.get,);
+    List<dynamic> data = response['data'];
     List<Patient> patients = data.map((e) => Patient.fromJson(e)).toList();
     //log(response.data.length.toString());
     //log(jsonEncode(response.data));
@@ -15,7 +23,9 @@ class PatientsDataSource {
   }
 
   static Future<void> storePatient(Map<String,dynamic> patientData) async {
-    await NetworkHelper().post(ConstApi.storePatient,
+    await apiHelper.sendRequest(context: Get.context!,
+        endPoint: ConstApi.storePatient,
+        method: RequestType.get,
         body: patientData
     );
     //log(response.data.length.toString());
@@ -23,8 +33,10 @@ class PatientsDataSource {
   }
 
   static Future<void> deletePatient({required int id}) async =>
-      await NetworkHelper().delete(
-          ConstApi.deletePatient(id)
+      await apiHelper.sendRequest(
+        context: Get.context!,
+        endPoint:           ConstApi.deletePatient(id),
+        method: RequestType.get,
       );
 }
 

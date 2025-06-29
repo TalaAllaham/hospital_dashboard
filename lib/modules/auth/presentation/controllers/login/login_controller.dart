@@ -5,28 +5,26 @@ import '../../../../../core/base_controllers/send_data_controller.dart';
 import '../../../../../core/core_component/my_snackbar.dart';
 import '../../../data/auth_data_source.dart';
 
-class LoginController extends SendDataController<void>{
+class LoginController extends GetxController{
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
-  @override
-  Future<void> apiCall() => AuthDataSource.login(
+bool isloading=false;
+Future<void> loginFucation()async{
+  isloading=true;
+  update();
+await  AuthDataSource.login(
       emailController.text,
       passwordController.text
   );
+isloading=false;
+  update();
+}
 
 
 
-  @override
-  void onSuccess() {
-    Get.offAllNamed(PatientsScreen.name);
-  }
 
-  @override
-  void onFail() {
-    MySnackBar.show(message: message ?? "حدث خطأ غير متوقع");
-  }
 
   @override
   void onClose() {

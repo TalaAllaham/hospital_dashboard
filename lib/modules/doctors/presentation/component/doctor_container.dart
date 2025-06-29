@@ -64,8 +64,8 @@ class DoctorContainer extends StatelessWidget {
                           final controller=Get.find<DoctorsController>();
                           myPopup (
                             message: "هل أنت متأكد من حذف الطبيب ؟ ",
-                            onTap: () =>
-                              controller.deleteDoctor(doctor.id),
+                            onTap: () {}
+                              // controller.deleteDoctor(doctor.id),
                           );},
                           icon: Icon(Icons.delete,
                         color:ConstColors.red,size: 3.5.vmin)

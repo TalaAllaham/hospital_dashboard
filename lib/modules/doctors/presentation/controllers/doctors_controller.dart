@@ -5,7 +5,7 @@ import '../../../../core/core_component/my_snackbar.dart';
 import '../../data/data_source/doctors_data_source.dart';
 import '../../data/model/doctors_model.dart';
 
-class DoctorsController extends LoadDataController<List<Doctor>> {
+class DoctorsController extends GetxController {
 
   final firstNameCont = TextEditingController();
   final fatherNameCont = TextEditingController();
@@ -23,11 +23,11 @@ class DoctorsController extends LoadDataController<List<Doctor>> {
   final  imageCont = TextEditingController();
   final  bioCont = TextEditingController();
   final gender = ''.obs;
+  List<Doctor>? data;
 
-
-  @override
-  Future<List<Doctor>> apiCall() =>
-      DoctorsDataSource.getAllDoctors();
+  // @override
+  // Future<List<Doctor>> apiCall() =>
+  //     DoctorsDataSource.getAllDoctors();
 
   Future<void> storePatient() async {
     final data = {
@@ -50,7 +50,7 @@ class DoctorsController extends LoadDataController<List<Doctor>> {
     };
 
     try {
-      await DoctorsDataSource.storeDoctor(data);
+      // await DoctorsDataSource.storeDoctor(data);
       MySnackBar.show(message: "تمت الإضافة بنجاح", color: Colors.green);
       Get.back();
     }
@@ -61,10 +61,10 @@ class DoctorsController extends LoadDataController<List<Doctor>> {
   }
 
 
-  Future<void> deleteDoctor(int id) =>
-      DoctorsDataSource.deleteDoctor(id: id);
-
-      //TODO :: message from back
-
+  // Future<void> deleteDoctor(int id) =>
+  //     // DoctorsDataSource.deleteDoctor(id: id);
+  //
+  //     //TODO :: message from back
+  //
 
 }

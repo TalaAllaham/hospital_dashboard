@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/const/colors.dart';
 import 'package:web_project/core/core_component/app_button.dart';
+import 'package:web_project/core/core_component/my_popup.dart';
 import 'package:web_project/modules/auth/presentation/controllers/login/login_controller.dart';
 import '../components/auth_text_field.dart';
 import '../controllers/login/login_binding.dart';
@@ -22,6 +23,7 @@ class LoginScreen extends GetView<LoginController> {
   );
   @override
   Widget build(BuildContext context) {
+    final formKey = GlobalKey<FormState>();
     return Scaffold(
       backgroundColor: ConstColors.darkBlue,
       body: Row(
@@ -46,7 +48,7 @@ class LoginScreen extends GetView<LoginController> {
         height: double.infinity,
         child: SingleChildScrollView(
                 child: Form(
-                  key: controller.formKey,
+                  key: formKey,
                   child: Column(
                       children: [
                         SizedBox(
@@ -103,9 +105,14 @@ class LoginScreen extends GetView<LoginController> {
                         ),
                         GetBuilder<LoginController>(
                           builder: (controller) {
-                            return AppButton(
+                            return controller.isloading? CircularProgressIndicator():AppButton(
                               text: "تسجيل الدخول",
-                              onTap: controller.sendData,
+                              onTap:() async {
+                                if(formKey.currentState!.validate()){
+
+                                   await controller.loginFucation();
+                                }
+    },
                               width: 110.vmin,
                             );
                           },

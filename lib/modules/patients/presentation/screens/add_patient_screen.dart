@@ -38,7 +38,7 @@ class AddPatientScreen extends GetView<PatientsController> {
                     text: "إضافة مريض جديد",
                     backButton: IconButton(
                       onPressed: () {
-                        controller.loadData();
+                        // controller.();
                         Get.back();
                       },
                       icon: Icon(Icons.arrow_forward, size: 5.vmin, color: Colors.white),

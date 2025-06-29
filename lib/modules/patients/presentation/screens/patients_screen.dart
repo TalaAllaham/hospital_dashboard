@@ -6,7 +6,6 @@ import 'package:web_project/core/core_component/my_drawer.dart';
 import 'package:web_project/core/core_component/my_floating_button.dart';
 import 'package:web_project/modules/patients/presentation/controllers/patients/patients_controller.dart';
 import 'package:web_project/modules/patients/presentation/screens/add_patient_screen.dart';
-import '../../../../core/core_component/state_component.dart';
 import '../components/patient_container.dart';
 import '../controllers/patients/patients_binding.dart';
 
@@ -37,25 +36,22 @@ class PatientsScreen extends GetView<PatientsController> {
                       GetBuilder<PatientsController>(
                           init: PatientsController(),
                           initState: (state) async {
-
-                          },
-                          builder: (_) =>
-                              StateComponent(
-                                state: controller.state,
-                                onSuccess: (_,data) => RefreshIndicator(
-                                  onRefresh: () async => controller.loadData(),
-                                  child: GridView.builder(
-                                      itemCount: controller.data.length,
-                                      gridDelegate:
-                                          SliverGridDelegateWithFixedCrossAxisCount(
-                                        crossAxisCount: 3,
-                                        childAspectRatio: 0.13.vmin,
-                                      ),
-                                      padding: EdgeInsets.all(2.vmin),
-                                      itemBuilder: (context, i) => PatientContainer(patient: controller.data[i]),
-                                    ),
+                            await controller.getAllPattion();
+                             },
+                          builder: (_) =>controller.isLoadingPattion?
+                             CircularProgressIndicator(): RefreshIndicator(
+                                onRefresh: () async => controller.getAllPattion(),
+                                child: GridView.builder(
+                                  itemCount: controller.data!.length,
+                                  gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 3,
+                                    childAspectRatio: 0.13.vmin,
                                   ),
-                                ))]),
+                                  padding: EdgeInsets.all(2.vmin),
+                                  itemBuilder: (context, i) => PatientContainer(patient: controller.data![i]),
+                                ),
+                              ))]),
                               ),
                      MyFloatingButton(function: ()=> Get.toNamed(AddPatientScreen.name))
                     ],
