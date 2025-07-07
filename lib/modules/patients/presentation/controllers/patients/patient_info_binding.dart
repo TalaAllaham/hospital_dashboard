@@ -5,6 +5,6 @@ class PatientInfoBinding extends Bindings {
 
   @override
   void dependencies() {
-    Get.put(PatientsController(Get.arguments));
+    Get.put(PatientsController());
   }
 }

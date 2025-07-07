@@ -9,7 +9,7 @@ import '../../../../core/const/colors.dart';
 import '../../data/model/patient_model.dart';
 import '../controllers/patients/patients_controller.dart';
 
-class PatientContainer extends StatelessWidget {
+class PatientContainer extends GetView<PatientsController> {
   const PatientContainer({super.key,required this.patient});
 
   final Patient patient;
@@ -50,7 +50,10 @@ class PatientContainer extends StatelessWidget {
                     CircleAvatar(
                       backgroundColor: Colors.grey.shade400,
                       child: IconButton(
-                        onPressed: () => Get.toNamed(PatientInfoScreen.name),
+                        onPressed: () {
+controller.patient=patient;
+                          Get.to( ()=> PatientInfoScreen());
+                        } ,
                         icon: Icon(
                           Icons.remove_red_eye,
                           color: Colors.black38,

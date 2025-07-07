@@ -6,8 +6,8 @@ import '../../../data/model/patient_model.dart';
 
 class PatientsController extends GetxController {
 
-   final Patient? patient;
-   PatientsController(this.patient);
+    Patient? patient;
+
 
   final TextEditingController firstNameCont = TextEditingController();
   final fatherNameCont = TextEditingController();
