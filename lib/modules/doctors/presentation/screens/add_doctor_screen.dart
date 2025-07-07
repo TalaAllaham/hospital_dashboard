@@ -10,7 +10,7 @@ import '../../../../core/core_component/my_drawer.dart';
 import '../../../../core/core_component/my_dropdown.dart';
 import '../../../patients/presentation/components/patient_text_field.dart';
 
-class AddDoctorScreen extends StatelessWidget {
+class AddDoctorScreen extends GetView<DoctorsController> {
   const AddDoctorScreen({super.key});
 
   static const name = "/adddoctor";
@@ -48,6 +48,36 @@ class AddDoctorScreen extends StatelessWidget {
                       child: SingleChildScrollView(
                         child: Column(
                           children: [
+                            CircleAvatar(
+                              radius: 10.vmin,
+                              backgroundColor: ConstColors.darkBlue,
+                              child: Stack(
+                                children: [
+                                  Icon(
+                                    Icons.person,
+                                    size: 15.vmin,
+                                    color: Colors.white,
+                                  ),
+                                  Positioned(
+                                    bottom: 0,
+                                    right: 0,
+                                    child: CircleAvatar(
+                                      backgroundColor: Colors.white,
+                                      child: IconButton(
+                                        onPressed: () {
+                                          controller.imageCont;
+                                        },
+                                        icon: Icon(
+                                          Icons.camera_alt,
+                                          color: ConstColors.darkBlue,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 3.vmin),
                             Padding(
                               padding: EdgeInsets.all(2.vmin),
                               child: Row(
@@ -62,18 +92,18 @@ class AddDoctorScreen extends StatelessWidget {
                                         MyDropdown(
                                           list: ["ذكر", "أنثى"],
                                           label: "الجنس",
-                                          onChanged: (val) => controller.gender.value = val,
+                                          onChanged: (val) => controller.genderCont.value = val,
                                         ),
                                         PatientTextField(label: "تاريخ الميلاد", controller: controller.birthDateCont),
                                         PatientTextField(label: "الرقم الوطني", controller: controller.nationalNumberCont),
                                         PatientTextField(label: "العنوان", controller: controller.addressCont),
-                                        PatientTextField(label: "رقم الموبايل", controller: controller.phoneCont)
+                                        PatientTextField(label: "رقم الموبايل", controller: controller.phoneCont),
                                       ],
                                     ),
                                   ),
                                   SizedBox(
                                     width: 5.vmin,
-                                    height: 200.vmin,
+                                    height: 130.vmin,
                                     child: VerticalDivider(width: 2.vmin, color: Colors.black),
                                   ),
                                   Expanded(
@@ -96,9 +126,12 @@ class AddDoctorScreen extends StatelessWidget {
                                 height: 3.vmin),
                             AppButton(
                                 text: "حفظ",
-                                onTap: (){
-                                  MySnackBar.show(
-                                      message: "تمت إضافة الطبيب بنجاح");
+                                onTap: () async{
+                                controller.isLoadingDoctor = true;
+                                controller.update();
+                                await controller.storeDoctor();
+                                controller.isLoadingDoctor = false;
+                                controller.update();
                                 },
                                 width: 20.vmin
                             )

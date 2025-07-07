@@ -109,7 +109,6 @@ class LoginScreen extends GetView<LoginController> {
                               text: "تسجيل الدخول",
                               onTap:() async {
                                 if(formKey.currentState!.validate()){
-
                                    await controller.loginFucation();
                                 }
     },

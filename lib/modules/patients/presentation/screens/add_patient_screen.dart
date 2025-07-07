@@ -8,6 +8,7 @@ import 'package:web_project/core/core_component/my_drawer.dart';
 import 'package:web_project/core/core_component/my_dropdown.dart';
 import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/modules/patients/presentation/components/patient_text_field.dart';
+import 'package:web_project/modules/patients/presentation/controllers/patients/patients_binding.dart';
 import 'package:web_project/modules/patients/presentation/controllers/patients/patients_controller.dart';
 
 class AddPatientScreen extends GetView<PatientsController> {
@@ -17,6 +18,7 @@ class AddPatientScreen extends GetView<PatientsController> {
   static final page = GetPage(
     name: name,
     page: () => const AddPatientScreen(),
+    binding: PatientsBinding()
   );
 
   @override
@@ -26,10 +28,6 @@ class AddPatientScreen extends GetView<PatientsController> {
         children: [
           MyDrawer(),
           GetBuilder<PatientsController>(
-            init: PatientsController(),
-            initState: (state) {
-
-            },
             builder: (controller) => Expanded(
               flex: 4,
               child: Column(
@@ -37,10 +35,9 @@ class AddPatientScreen extends GetView<PatientsController> {
                   MyAppbar(
                     text: "إضافة مريض جديد",
                     backButton: IconButton(
-                      onPressed: () {
-                        // controller.();
+                      onPressed: () async{
                         Get.back();
-                      },
+                        await controller.patients();},
                       icon: Icon(Icons.arrow_forward, size: 5.vmin, color: Colors.white),
                     ),
                   ),
@@ -71,8 +68,8 @@ class AddPatientScreen extends GetView<PatientsController> {
                                           list: ["ذكر", "أنثى"],
                                           label: "الجنس",
                                           onChanged: (val) {
-                                            controller.gender.text = val;
-                                            print("${controller.gender.text}");
+                                            controller.genderCont.text = val;
+                                            print("${controller.genderCont.text}");
                                             controller.update();
 
                                           } ,
@@ -87,7 +84,7 @@ class AddPatientScreen extends GetView<PatientsController> {
                                         MyDropdown(
                                           list: ["أعزب", "متزوج"],
                                           label: "الحالة الاجتماعية",
-                                    onChanged: (val) => controller.socialStatus.text = val,
+                                    onChanged: (val) => controller.socialStatusCont.text = val,
                                   ),
                                       ],
                                     ),
@@ -106,47 +103,47 @@ class AddPatientScreen extends GetView<PatientsController> {
                                         MyDropdown(
                                           list: ["نعم", "لا"],
                                           label: "مدخن",
-                                          onChanged: (val) => controller.smoker.text = val,
+                                          onChanged: (val) => controller.smokerCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["A+", "A-", "O+", "O-", "B+", "B-", "AB+", "AB-"],
                                           label: "زمرة الدم",
-                                          onChanged: (val) => controller.bloodType.text = val,
+                                          onChanged: (val) => controller.bloodTypeCont.text = val,
                                         ),
-                                      controller.gender.text.isNotEmpty?   controller.gender.text=="ذكر"? SizedBox():   MyDropdown(
+                                      controller.genderCont.text.isNotEmpty?   controller.genderCont.text=="ذكر"? SizedBox():   MyDropdown(
                                     list: ["نعم", "لا"],
                                     label: "حامل",
-                                    onChanged: (val) => controller.pregnant.text = val,
+                                    onChanged: (val) => controller.pregnantCont.text = val,
                                   ) :SizedBox(),
                                         MyDropdown(
                                           list: ["فقر الدم المنجلي", "متلازمة داون", "لا يوجد"],
                                           label: "أمراض وراثية",
-                                          onChanged: (val) => controller.geneticDisease.text = val,
+                                          onChanged: (val) => controller.geneticDiseaseCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["ضغط", "سكري", "لا يوجد"],
                                           label: "أمراض مزمنة",
-                                          onChanged: (val) => controller.chronicDisease.text = val,
+                                          onChanged: (val) => controller.chronicDiseaseCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["بنسيلين", "لا يوجد"],
                                           label: "مادة تحسسية",
-                                          onChanged: (val) => controller.allergy.text = val,
+                                          onChanged: (val) => controller.drugAllergyCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: [ "لا يوجد"],
                                           label: "عمليات سابقة",
-                                          onChanged: (val) => controller.surgeries.text = val,
+                                          onChanged: (val) => controller.lastOperationsCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: [ "لا يوجد"],
                                           label: "أدوية حالية",
-                                          onChanged: (val) => controller.medications.text = val,
+                                          onChanged: (val) => controller.presentMedicinesCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["موثوق", "غير موثوق"],
                                           label: "الحالة",
-                                          onChanged: (val) => controller.statue.text = val,
+                                          onChanged: (val) => controller.statueCont.text = val,
                                         ),
                                       ],
                                     ),
@@ -155,16 +152,17 @@ class AddPatientScreen extends GetView<PatientsController> {
                               ),
                             ),
                             SizedBox(height: 3.vmin),
-                          controller.isLoading? SizedBox(
-                            height: 20.vmin,
-                            width: 20.vmin,
-                            child: CircularProgressIndicator(),): AppButton(
+                           controller.isLoading ?
+                          SizedBox(
+                            height: 8.vmin,
+                            width: 8.vmin,
+                            child: CircularProgressIndicator(color: ConstColors.darkBlue)): AppButton(
                               text: "حفظ",
                               onTap: () async {
-                                controller.isLoading=true;
+                                controller.isLoading = true;
                                 controller.update();
-                              controller.check()?await controller.storePatient():MySnackBar.show(message: "أدخل الحقول المطلوبة ");
-                                controller.isLoading=false;
+                                controller.check()?await controller.storePatient():MySnackBar.show(message: "أدخل الحقول المطلوبة ");
+                                controller.isLoading = false;
                                 controller.update();
                               },
                               width: 20.vmin,

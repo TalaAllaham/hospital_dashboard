@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/modules/consultations/data/consultations_model.dart';
+import 'package:web_project/modules/consultations/presentation/controllers/consultations_controller.dart';
 import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/my_popup.dart';
 
 class ConsultationContainer extends StatelessWidget {
-  const ConsultationContainer({super.key});
+  const ConsultationContainer({super.key, required this.consultation});
+
+  final ConsultationsModel consultation;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +26,7 @@ class ConsultationContainer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ListTile(
-              title: Text("محمد ياسر البقاعي",style:
+              title: Text("${consultation.patient!.fatherName } ${ consultation.patient?.lastName}",style:
                 TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 12.sp
@@ -30,17 +35,25 @@ class ConsultationContainer extends StatelessWidget {
                 child: Icon(Icons.person, color: Colors.white, size: 4.5.vmin),
                 backgroundColor: ConstColors.darkBlue,
               ),
-              subtitle: Text("عينية",style: TextStyle(fontSize: 6.spa),),
+              subtitle: Text("${consultation.specialty?.name}",style: TextStyle(fontSize: 6.spa),),
               trailing: CircleAvatar(
                 radius: 3.vmin,
                 backgroundColor: Colors.grey.shade400,
-                child: IconButton(
-                  onPressed: () => myPopup(message: "هل أنت متأكد من حذف الاستشارة ؟", onTap: () {  }),
-                  icon: Icon(
-                    Icons.delete,
-                    color: ConstColors.red,
-                    size: 4.vmin,
-                  ),
+                child: GetBuilder<ConsultationsController>(
+                  builder: (controller) {
+                    return IconButton(
+                      onPressed: () => myPopup2(message: "هل أنت متأكد من حذف الاستشارة ؟",
+                      onTap: () {
+
+                       controller.deleteConsultation(consultation.id!);
+                      }),
+                      icon: Icon(
+                        Icons.delete,
+                        color: ConstColors.red,
+                        size: 4.vmin,
+                      ),
+                    );
+                  }
                 ),
               ),
             ),
@@ -56,7 +69,7 @@ class ConsultationContainer extends StatelessWidget {
                 fontSize: 6.spa,
                   fontWeight: FontWeight.bold
               ),),
-              subtitle: Text("هل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم العمرهل عملية المياه البيضاء تؤثر على الرؤية مع تقدم الع عملية المياه",
+              subtitle: Text( consultation.question!,
                 style:
                 TextStyle(
                   fontSize: 6.spa

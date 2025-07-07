@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_drawer.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
 import 'package:web_project/core/core_component/my_floating_button.dart';
 import 'package:web_project/modules/doctors/presentation/controllers/doctors_controller.dart';
 import 'package:web_project/modules/doctors/presentation/screens/add_doctor_screen.dart';
+import '../../../../core/const/colors.dart';
 import '../component/doctor_container.dart';
 import '../controllers/doctors_binding.dart';
 
@@ -35,22 +37,23 @@ class DoctorsScreen extends GetView<DoctorsController> {
                 Expanded(
                   child: Stack(
                    children: [
-                  GetBuilder<DoctorsController>(
-                  builder: (_) => RefreshIndicator(
-                      onRefresh: () async {
-                        // controller.loadData()
-                      } ,
-                      child:
-                      GridView.builder(
-                          itemCount: 2,
-                          // controller.data.length
+                     GetBuilder<DoctorsController>(
+                         builder: (_) => controller.isLoadingDoctor?
+                      Center(child: CircularProgressIndicator(
+                          color: ConstColors.darkBlue,
+                       )): RefreshIndicator(
+                             onRefresh: () async => controller.doctors,
+                             child: GridView.builder(
+                          itemCount: controller.data!.length,
                           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2,
                               childAspectRatio: 1.5
                           ),
                           itemBuilder: (context, i) => DoctorContainer(doctor: controller.data![i])))),
-                    MyFloatingButton(function: () => Get.toNamed(AddDoctorScreen.name))
-                  ]),
+                     Positioned(
+                         right: 5.vmin,
+                         bottom: 5.vmin,
+                         child: MyFloatingButton(function: ()=> Get.toNamed(AddDoctorScreen.name)))                  ]),
                 ),
               ],
             ),

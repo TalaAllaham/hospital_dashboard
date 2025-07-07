@@ -4,18 +4,21 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/app_button.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
 import 'package:web_project/core/core_component/my_dropdown.dart';
+import 'package:web_project/modules/doctors/presentation/controllers/doctors_controller.dart';
+import 'package:web_project/modules/patients/presentation/controllers/patients/patients_binding.dart';
 import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../components/patient_text_field.dart';
 import '../controllers/patients/patients_controller.dart';
 
-class EditPatientScreen extends StatelessWidget {
+class EditPatientScreen extends GetView<PatientsController> {
   const EditPatientScreen({super.key});
 
   static const name = "/editpatient";
   static final page = GetPage(
     name: name,
     page: () => const EditPatientScreen(),
+    binding: PatientsBinding()
   );
 
   @override
@@ -25,15 +28,17 @@ class EditPatientScreen extends StatelessWidget {
         children: [
           MyDrawer(),
           GetBuilder<PatientsController>(
-         builder:(controller)=> Expanded(
+            builder: (controller) => Expanded(
               flex: 4,
               child: Column(
                 children: [
-                  MyAppbar(text: "تعديل معلومات المريض",
-                  backButton: IconButton(
+                  MyAppbar(
+                    text: "تعديل معلومات المريض",
+                    backButton: IconButton(
                       onPressed: () => Get.back(),
-                      icon: Icon(Icons.arrow_forward,size: 5.vmin,color: Colors.white,))
-              ),
+                      icon: Icon(Icons.arrow_forward, size: 5.vmin, color: Colors.white),
+                    ),
+                  ),
                   Expanded(
                     child: Container(
                       margin: EdgeInsets.all(2.vmin),
@@ -41,8 +46,7 @@ class EditPatientScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: ConstColors.grey,
                         borderRadius: BorderRadius.all(Radius.circular(3.vmin)),
-                        border: Border.all(
-                            width: .2.vmin, color: ConstColors.darkBlue),
+                        border: Border.all(width: .2.vmin, color: ConstColors.darkBlue),
                       ),
                       child: SingleChildScrollView(
                         child: Column(
@@ -55,86 +59,93 @@ class EditPatientScreen extends StatelessWidget {
                                   Expanded(
                                     child: Column(
                                       children: [
-                                        PatientTextField(
-                                          label: "الاسم الاول",
-                                          controller:controller.firstNameCont ,
+                                        PatientTextField(label: "الاسم الأول", controller: controller.firstNameCont),
+                                        PatientTextField(label: "اسم الأب", controller: controller.fatherNameCont),
+                                        PatientTextField(label: "الكنية", controller: controller.lastNameCont),
+                                        MyDropdown(
+                                          list: ["ذكر", "أنثى"],
+                                          label: "الجنس",
+                                          onChanged: (val) {
+                                            controller.genderCont.text = val;
+                                            print("${controller.genderCont.text}");
+                                            controller.update();
+                                          },
                                         ),
-                                        PatientTextField(
-                                          label: "الاسم الاب",
-                                          controller: controller.fatherNameCont,
-                                        ),
-                                        PatientTextField(
-                                          label: "الاسم الكنية",
-                                          controller: TextEditingController(
-                                              text: "محمد مهند الرفاعي"),
-                                        ),
-                                        SizedBox(height: .5.vmin),
-                                        PatientTextField(
-                                          label: "تاريخ الميلاد",
-                                          controller: TextEditingController(
-                                              text: "30/6/2004"),
-                                        ),
-                                        SizedBox(height: .5.vmin),
-                                        PatientTextField(
-                                          label: "العنوان",
-                                          controller: TextEditingController(
-                                              text: "ركن الدين"),
-                                        ),
-                                        SizedBox(height: .5.vmin),
-                                        PatientTextField(
-                                          label: "الرقم الوطني",
-                                          keyboardType: TextInputType.number,
-                                          controller: TextEditingController(
-                                              text: "100200587"),
-                                        ),
-                                       MyDropdown(
-                                         hint: "غير موثوق به",
-                                           list: [
-                                         "غير موثوق به",
-                                         "موثوق به"
-                                       ],
-                                           label: "الحالة", onChanged: null,),
-                                        SizedBox(height: .5.vmin),
+                                        PatientTextField(label: "تاريخ الميلاد", controller: controller.birthDateCont),
+                                        PatientTextField(label: "الرقم الوطني", controller: controller.nationalNumberCont),
+                                        PatientTextField(label: "العنوان", controller: controller.addressCont),
+                                        PatientTextField(label: "رقم الموبايل", controller: controller.phoneCont),
+                                        PatientTextField(label: "البريد الإلكتروني", controller: controller.emailCont),
+                                        PatientTextField(label: "كلمة المرور", controller: controller.passwordCont),
+                                        PatientTextField(label: "تأكيد كلمة المرور", controller: controller.confirmPasswordCont),
                                       ],
                                     ),
                                   ),
                                   SizedBox(
                                     width: 5.vmin,
-                                    height: 100.vmin,
-                                    child: VerticalDivider(
-                                      width: 2.vmin,
-                                      color: Colors.black,
-                                    ),
+                                    height: 200.vmin,
+                                    child: VerticalDivider(width: 2.vmin, color: Colors.black),
                                   ),
                                   Expanded(
                                     child: Column(
                                       children: [
-                                        PatientTextField(
-                                          label: "رقم الهاتف",
-                                          hint: "أدخل رقم الهاتف",
-                                          keyboardType: TextInputType.phone,
-                                          controller: TextEditingController(
-                                              text: "09825465"),
+                                        MyDropdown(
+                                          list: ["أعزب", "متزوج"],
+                                          label: "الحالة الاجتماعية",
+                                          onChanged: (val) => controller.socialStatusCont.text = val,
                                         ),
-                                        SizedBox(height: .5.vmin),
-                                        PatientTextField(
-                                          label: "البريد الإلكتروني",
-                                          keyboardType:
-                                              TextInputType.emailAddress,
-                                          controller: TextEditingController(
-                                              text: "sdldfp@gmail.com"),
+                                        PatientTextField(label: "رقم للطوارئ", controller: controller.emergencyNumberCont),
+                                        PatientTextField(label: "شركة التأمين", controller: controller.insuranceCompanyCont),
+                                        PatientTextField(label: "رقم التأمين", controller: controller.insuranceNumberCont),
+                                        MyDropdown(
+                                          list: ["نعم", "لا"],
+                                          label: "مدخن",
+                                          onChanged: (val) => controller.smokerCont.text = val,
                                         ),
-                                        SizedBox(height: .5.vmin),
-                                        MyDropdown(list: [
-                                          "A+",
-                                          "A-",
-                                          "O+",
-                                          "O-",
-                                          "B+",
-                                          "B-",
-                                          "AB+",
-                                          "AB-",
-                                        ], label: "زمرة الدم", hint: "A+", onChanged: null,),
+                                        MyDropdown(
+                                          list: ["A+", "A-", "O+", "O-", "B+", "B-", "AB+", "AB-"],
+                                          label: "زمرة الدم",
+                                          onChanged: (val) => controller.bloodTypeCont.text = val,
+                                        ),
+                                        controller.genderCont.text.isNotEmpty
+                                            ? controller.genderCont.text == "ذكر"
+                                            ? SizedBox()
+                                            : MyDropdown(
+                                          list: ["نعم", "لا"],
+                                          label: "حامل",
+                                          onChanged: (val) => controller.pregnantCont.text = val,
+                                        )
+                                            : SizedBox(),
+                                        MyDropdown(
+                                          list: ["فقر الدم المنجلي", "متلازمة داون", "لا يوجد"],
+                                          label: "أمراض وراثية",
+                                          onChanged: (val) => controller.geneticDiseaseCont.text = val,
+                                        ),
+                                        MyDropdown(
+                                          list: ["ضغط", "سكري", "لا يوجد"],
+                                          label: "أمراض مزمنة",
+                                          onChanged: (val) => controller.chronicDiseaseCont.text = val,
+                                        ),
+                                        MyDropdown(
+                                          list: ["بنسيلين", "لا يوجد"],
+                                          label: "مادة تحسسية",
+                                          onChanged: (val) => controller.drugAllergyCont.text = val,
+                                        ),
+                                        MyDropdown(
+                                          list: ["لا يوجد"],
+                                          label: "عمليات سابقة",
+                                          onChanged: (val) => controller.lastOperationsCont.text = val,
+                                        ),
+                                        MyDropdown(
+                                          list: ["لا يوجد"],
+                                          label: "أدوية حالية",
+                                          onChanged: (val) => controller.presentMedicinesCont.text = val,
+                                        ),
+                                        MyDropdown(
+                                          list: ["موثوق", "غير موثوق"],
+                                          label: "الحالة",
+                                          onChanged: (val) => controller.statueCont.text = val,
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -142,16 +153,17 @@ class EditPatientScreen extends StatelessWidget {
                               ),
                             ),
                             SizedBox(height: 3.vmin),
-                            Row(
+                            controller.isLoadingPatient2
+                                ? CircularProgressIndicator(color: ConstColors.darkBlue)
+                                : Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                GetBuilder<PatientsController>(
-                                  builder:(_)=>  AppButton(
-                                    text: "حفظ",
-                                    onTap: () {
-                                    },
-                                    width: 18.vmin,
-                                  ),
+                                AppButton(
+                                  text: "حفظ",
+                                  onTap: () async {
+                                    await controller.patientUpdate(controller.patient!.id);
+                                  },
+                                  width: 18.vmin,
                                 ),
                                 SizedBox(width: 4.vmin),
                                 AppButton(

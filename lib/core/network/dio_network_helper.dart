@@ -3,10 +3,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../const/const_api.dart';
-import 'dart:developer';
-import '../storage/storage_helper.dart';
-import 'exceptions.dart';
-import 'network_helper.dart';
 
 class DioInstance  {
   Dio? _dio;
@@ -16,11 +12,11 @@ class DioInstance  {
   Dio _instantiate() {
     Dio dio = Dio(
       BaseOptions(
-          connectTimeout: const Duration(seconds: 25),
+          connectTimeout: const Duration(seconds: 30),
           baseUrl: ConstApi.baseUrl,
           receiveDataWhenStatusError: true,
-          sendTimeout: const Duration(seconds: 25),
-          receiveTimeout: const Duration(seconds: 25)),
+          sendTimeout: const Duration(seconds: 30),
+          receiveTimeout: const Duration(seconds: 30)),
     );
 
     if (!kReleaseMode) {

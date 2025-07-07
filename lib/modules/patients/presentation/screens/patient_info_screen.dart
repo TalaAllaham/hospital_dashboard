@@ -2,21 +2,40 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
+import 'package:web_project/modules/patients/data/model/patient_model.dart';
+import 'package:web_project/modules/patients/presentation/controllers/patients/patients_binding.dart';
+import 'package:web_project/modules/patients/presentation/controllers/patients/patients_controller.dart';
 import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../components/patient_list_tile.dart';
+import '../controllers/patients/patient_info_binding.dart';
 
-class PatientInfoScreen extends StatelessWidget {
+class PatientInfoScreen extends GetView<PatientsController> {
   const PatientInfoScreen({super.key});
 
   static const name = "/patientinfo";
   static final page = GetPage(
     name: name,
+    binding: PatientInfoBinding(),
     page: () => const PatientInfoScreen(),
   );
 
+
+
   @override
   Widget build(BuildContext context) {
+     var model = controller.patient!;
+    // if (model == null) {
+    //   return Scaffold(
+    //     body: Center(child: Text("لا توجد معلومات للمريض")),
+    //   );
+    // }
+
+   List<String> fullName = [
+     model.firstName,
+     model.fatherName,
+     model.lastName,
+   ];
     return Scaffold(
        body: Row(
         children: [
@@ -44,7 +63,7 @@ class PatientInfoScreen extends StatelessWidget {
                   child: Column(
                   children: [
                     ListTile(
-                    title: Text( "محمد مهند الرفاعي", style: TextStyle(
+                    title: Text( fullName.toString(), style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 6.5.spa)),
                     leading: CircleAvatar(
@@ -64,26 +83,30 @@ class PatientInfoScreen extends StatelessWidget {
                       Expanded(
                         child: Column(
                           children: [
+                            PatientListTile(
+                                size: 6.5.spa,
+                                title: "الجنس :",
+                                trailing: model.gender),
+                              PatientListTile(
+                                  size: 6.5.spa,
+                                  title: "تاريخ الميلاد :",
+                                  trailing: model.birthDate),
                               PatientListTile(
                                   size: 6.5.spa,
                                   title: "الرقم الوطني :",
-                                  trailing: "100200587"),
+                                  trailing: model.nationalNumber),
                               PatientListTile(
                                   size: 6.5.spa,
-                                  title: "الحالة:",
-                                  trailing: "غير موثوق به"),
+                                  title: "العنوان :",
+                                  trailing: model.address),
                               PatientListTile(
                                   size: 6.5.spa,
-                                  title: "الرقم الوطني :",
-                                  trailing: "100200587"),
+                                  title: "رقم الموبايل :",
+                                  trailing: model.phone),
                               PatientListTile(
                                   size: 6.5.spa,
-                                  title: "الرقم الوطني :",
-                                  trailing: "100200587"),
-                              PatientListTile(
-                                  size: 6.5.spa,
-                                  title: "الرقم الوطني :",
-                                  trailing: "100200587"),
+                                  title: "البريد الإلكتروني :",
+                                  trailing: model.email),
                           ],
                         ),
                       ),
@@ -101,40 +124,56 @@ class PatientInfoScreen extends StatelessWidget {
                           children: [
                           PatientListTile(
                           size: 6.5.spa,
-                          title: "تاريخ الميلاد :",
-                          trailing: "30/6/2004"),
+                          title: "الحالة الاجتماعية :",
+                          trailing: model.socialStatus),
                           PatientListTile(
                           size: 6.5.spa,
-                          title: "العنوان :",
-                          trailing: "ركن الدين"),
+                          title: "رقم للطوارىء :",
+                          trailing: model.emergencyNum),
                           PatientListTile(
                               size: 6.5.spa,
-                          title: "الرقم الوطني :",
-                          trailing: "100200587"),
+                          title: "شركة التأمين :",
+                          trailing: model.insuranceCompany),
                           PatientListTile(
                           size: 6.5.spa,
-                          title: "تاريخ الميلاد :",
-                          trailing: "30/6/2004"),
+                          title: "رقم التأمين :",
+                          trailing: model.insuranceNum),
                           PatientListTile(
                           size: 6.5.spa,
-                          title: "العنوان :",
-                          trailing: "ركن الدين"),
+                          title: "مدخن :",
+                          trailing: model.smoker.toString()),
                           PatientListTile(
                               size: 6.5.spa,
-                          title: "الرقم الوطني :",
-                          trailing: "100200587"),
+                          title: "حامل :",
+                          trailing: model.pregnant.toString()),
                           PatientListTile(
                           size: 6.5.spa,
-                          title: "تاريخ الميلاد :",
-                          trailing: "30/6/2004"),
+                          title: "زمرة الدم :",
+                          trailing: model.bloodType),
                           PatientListTile(
                           size: 6.5.spa,
-                          title: "العنوان :",
-                          trailing: "ركن الدين"),
+                          title: "أمراض وراثية :",
+                          trailing: model.geneticDiseases),
                           PatientListTile(
                               size: 6.5.spa,
-                          title: "الرقم الوطني :",
-                          trailing: "100200587"),
+                          title: "أمراض مزمنة :",
+                          trailing: model.chronicDiseases),
+                          PatientListTile(
+                              size: 6.5.spa,
+                          title: "مادة تحسسية :",
+                          trailing: model.drugAllergy),
+                          PatientListTile(
+                              size: 6.5.spa,
+                          title: "عمليات سابقة :",
+                          trailing: model.lastOperations),
+                          PatientListTile(
+                              size: 6.5.spa,
+                          title: "أدوية حالية :",
+                          trailing: model.presentMedicines),
+                          PatientListTile(
+                              size: 6.5.spa,
+                          title: "الحالة :",
+                          trailing: model.status),
                           ],
                         ),
                       ),

@@ -1,7 +1,6 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/const/colors.dart';
 
 
@@ -12,8 +11,8 @@ class AppToast {
       msg: message,
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
-      timeInSecForIosWeb: 2,
-      fontSize: 16.0,
+      timeInSecForIosWeb: 3,
+      fontSize: 16.spa,
       textColor: Colors.white,
       backgroundColor: color ?? ConstColors.darkBlue,
     );

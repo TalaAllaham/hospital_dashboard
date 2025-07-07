@@ -64,7 +64,32 @@ class PatientContainer extends StatelessWidget {
                       child: IconButton(
                         onPressed: () {
                           final controller=Get.find<PatientsController>();
-                          controller.initData(firstName: patient.firstName, fatherName: patient.fatherName);
+                          controller.initData(
+                              firstName: patient.firstName,
+                              fatherName: patient.fatherName,
+                              lastName: patient.lastName,
+                              gender: patient.gender,
+                              //password: patient.password,
+                              birthDate: patient.birthDate, 
+                              nationalNumber: patient.nationalNumber, 
+                              address: patient.address,
+                              phone: patient.phone,
+                              //passwordConfirmation: patient.,
+                              email: patient.email,
+                              socialStatus: patient.socialStatus,
+                              emergencyNum: patient.emergencyNum,
+                              insuranceCompany: patient.insuranceCompany,
+                              insuranceNum: patient.insuranceNum,
+                              smoker: patient.smoker.toString(),
+                              pregnant: patient.pregnant.toString(),
+                              bloodType: patient.bloodType,
+                              geneticDiseases: patient.geneticDiseases,
+                              chronicDiseases: patient.chronicDiseases,
+                              drugAllergy: patient.drugAllergy,
+                              lastOperations: patient.lastOperations,
+                              presentMedicines: patient.presentMedicines,
+                              status: patient.status
+                          );
                           Get.toNamed(EditPatientScreen.name);
                         } ,
                         icon: Icon(

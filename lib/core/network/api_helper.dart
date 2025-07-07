@@ -1,7 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
-import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,7 +7,6 @@ import 'package:web_project/core/const/colors.dart';
 import 'package:web_project/core/const/const_api.dart';
 import 'package:web_project/core/core_component/app_toast.dart';
 import 'package:web_project/core/storage/storage_helper.dart';
-
 import 'api_enum.dart';
 import 'dio_network_helper.dart';
 import 'network_error.dart';
