@@ -16,9 +16,6 @@ class ConsultationsScreen extends GetView<ConsultationsController> {
     name: name,
     page: () => const ConsultationsScreen(),
     binding: ConsultationsBinding(),
-    // middlewares: [
-    //   LoginMiddleware(),
-    // ]
   );
   @override
   Widget build(BuildContext context) {
@@ -32,9 +29,9 @@ class ConsultationsScreen extends GetView<ConsultationsController> {
                     MyAppbar(text: "الاستشارات"),
                     Expanded(
                       child: GetBuilder<ConsultationsController>(
-                        initState: (state) {
-controller.consultations();
-                        },
+                      initState: (state) {
+                        WidgetsBinding.instance.addPostFrameCallback(
+                         (_) => controller.consultations());},
                       builder: (controller) => controller.isLoadingConsultation ?
                        const Center(child: CircularProgressIndicator( color:ConstColors.darkBlue)) :
                         GridView.builder(

@@ -65,6 +65,7 @@ class EditPatientScreen extends GetView<PatientsController> {
                                         MyDropdown(
                                           list: ["ذكر", "أنثى"],
                                           label: "الجنس",
+                                          hint: controller.genderCont.text,
                                           onChanged: (val) {
                                             controller.genderCont.text = val;
                                             print("${controller.genderCont.text}");
@@ -83,7 +84,7 @@ class EditPatientScreen extends GetView<PatientsController> {
                                   ),
                                   SizedBox(
                                     width: 5.vmin,
-                                    height: 200.vmin,
+                                    height: 185.vmin,
                                     child: VerticalDivider(width: 2.vmin, color: Colors.black),
                                   ),
                                   Expanded(
@@ -92,6 +93,7 @@ class EditPatientScreen extends GetView<PatientsController> {
                                         MyDropdown(
                                           list: ["أعزب", "متزوج"],
                                           label: "الحالة الاجتماعية",
+                                          hint: controller.socialStatusCont.text,
                                           onChanged: (val) => controller.socialStatusCont.text = val,
                                         ),
                                         PatientTextField(label: "رقم للطوارئ", controller: controller.emergencyNumberCont),
@@ -100,11 +102,13 @@ class EditPatientScreen extends GetView<PatientsController> {
                                         MyDropdown(
                                           list: ["نعم", "لا"],
                                           label: "مدخن",
+                                          hint: controller.smokerCont.text,
                                           onChanged: (val) => controller.smokerCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["A+", "A-", "O+", "O-", "B+", "B-", "AB+", "AB-"],
                                           label: "زمرة الدم",
+                                          hint: controller.bloodTypeCont.text,
                                           onChanged: (val) => controller.bloodTypeCont.text = val,
                                         ),
                                         controller.genderCont.text.isNotEmpty
@@ -113,37 +117,44 @@ class EditPatientScreen extends GetView<PatientsController> {
                                             : MyDropdown(
                                           list: ["نعم", "لا"],
                                           label: "حامل",
+                                          hint: controller.pregnantCont.text,
                                           onChanged: (val) => controller.pregnantCont.text = val,
                                         )
                                             : SizedBox(),
                                         MyDropdown(
                                           list: ["فقر الدم المنجلي", "متلازمة داون", "لا يوجد"],
                                           label: "أمراض وراثية",
+                                          hint: controller.geneticDiseaseCont.text,
                                           onChanged: (val) => controller.geneticDiseaseCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["ضغط", "سكري", "لا يوجد"],
                                           label: "أمراض مزمنة",
+                                          hint: controller.chronicDiseaseCont.text,
                                           onChanged: (val) => controller.chronicDiseaseCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["بنسيلين", "لا يوجد"],
                                           label: "مادة تحسسية",
+                                          hint: controller.drugAllergyCont.text,
                                           onChanged: (val) => controller.drugAllergyCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["لا يوجد"],
                                           label: "عمليات سابقة",
+                                          hint: controller.lastOperationsCont.text,
                                           onChanged: (val) => controller.lastOperationsCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["لا يوجد"],
                                           label: "أدوية حالية",
+                                          hint: controller.presentMedicinesCont.text,
                                           onChanged: (val) => controller.presentMedicinesCont.text = val,
                                         ),
                                         MyDropdown(
                                           list: ["موثوق", "غير موثوق"],
                                           label: "الحالة",
+                                          hint: controller.statueCont.text,
                                           onChanged: (val) => controller.statueCont.text = val,
                                         ),
                                       ],
@@ -152,7 +163,7 @@ class EditPatientScreen extends GetView<PatientsController> {
                                 ],
                               ),
                             ),
-                            SizedBox(height: 3.vmin),
+                            SizedBox(height: 1.vmin),
                             controller.isLoadingPatient2
                                 ? CircularProgressIndicator(color: ConstColors.darkBlue)
                                 : Row(
@@ -160,8 +171,8 @@ class EditPatientScreen extends GetView<PatientsController> {
                               children: [
                                 AppButton(
                                   text: "حفظ",
-                                  onTap: () async {
-                                    await controller.patientUpdate(controller.patient!.id);
+                                  onTap: ()  {
+                                    controller.patientUpdate(controller.patient!.id);
                                   },
                                   width: 18.vmin,
                                 ),

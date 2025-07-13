@@ -22,7 +22,7 @@ class Specialty {
 }
 class Doctor {
   final int id;
-  //final int? specialtyId; //
+  final int specialtyId;
   final int userId;
   final String firstName;
   final String fatherName;
@@ -34,18 +34,18 @@ class Doctor {
   final String phone;
   final String email;
   final String licenseNumber;
-  final String? experienceYears;
-  final String? meetCost;
-  final String? image; //
+  final String experienceYears;
+  final String meetCost;
+  final String image;
   final String bio;
   final String createdAt;
   final String updatedAt;
-  final String? imageUrl;
-  //final Specialty? specialty;
+  final String imageUrl;
+  final Specialty specialty;
 
   Doctor({
     required this.id,
-    //required this.specialtyId,
+    required this.specialtyId,
     required this.userId,
     required this.firstName,
     required this.fatherName,
@@ -64,13 +64,13 @@ class Doctor {
     required this.createdAt,
     required this.updatedAt,
     required this.imageUrl,
-    //required this.specialty,
+    required this.specialty,
   });
 
   factory Doctor.fromJson(Map<String, dynamic> json) {
     return Doctor(
       id: json['id'],
-      //specialtyId: json['specialty_id'] ?? " ",
+      specialtyId: json['specialty_id'],
       userId: json['user_id'],
       firstName: json['first_name'],
       fatherName: json['father_name'],
@@ -84,14 +84,12 @@ class Doctor {
       licenseNumber: json['license_number'],
       experienceYears: json['experience_years'],
       meetCost: json['meet_cost'],
-      image: (json['image']?.toString().trim().isNotEmpty ?? false)
-          ? json['image']
-          : null,
+      image: json['image'],
       bio: json['bio'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
-      imageUrl: json['image_url'] ?? "",
-      //specialty: json['specialty'] ?? null ,
+      imageUrl: json['image_url'],
+      specialty: Specialty.fromJson(json['specialty']),
     );
   }
 }

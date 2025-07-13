@@ -7,7 +7,7 @@ import 'package:web_project/core/storage/storage_helper.dart';
 import 'package:web_project/modules/appointments/presentation/screens/appointments_screen.dart';
 import 'package:web_project/modules/consultations/presentation/screens/consultations_screen.dart';
 import 'package:web_project/modules/hospital/presentation/screens/about_hos_screen.dart';
-import '../../modules/appointments requests/presentation/appointments_requests_screen.dart';
+import '../../modules/appointments requests/presentation/screens/appointments_requests_screen.dart';
 import '../../modules/auth/presentation/screens/login_screen.dart';
 import '../../modules/cases/presentation/screens/cases_screen.dart';
 import '../../modules/doctors/presentation/screens/doctors_screen.dart';
@@ -50,16 +50,17 @@ class MyDrawer extends StatelessWidget {
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
-                      title: 'المواعيد',
-                      icon: Icons.access_time_outlined,
-                      name: AppointmentsScreen.name,
-                    ),
-                    Divider(endIndent: 5.vmin),
-                    MyListTile(
                       title: 'طلبات المواعيد',
                       icon: Icons.event_note,
                       name: AppointmentsRequestsScreen.name,
                     ),
+                    Divider(endIndent: 5.vmin),
+                    MyListTile(
+                      title: 'المواعيد',
+                      icon: Icons.access_time_outlined,
+                      name: AppointmentsScreen.name,
+                    ),
+
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'الاختصاصات',
@@ -96,20 +97,11 @@ class MyDrawer extends StatelessWidget {
                         style: TextStyle(
                       color: Colors.white,
                       fontSize: 13.sp,
-                    ),
-              ),
+                    )),
                       leading: Icon(Icons.exit_to_app_outlined, color: Colors.white),
                       onTap: () {
-                        myPopup(message: "هل أنت متأكد من تسجيل الخروج ؟",
-                        onTap: () {
-                          StorageHelper().removeToken();
-                          Get.back();
-                          MySnackBar.show(message: "تم تسجيل الخروج بنجاح");
-                          Get.toNamed(LoginScreen.name);
-                        }
-                        );})
-                        ],
-                        )
+                        logOutPopup();
+                        })])
               ),
             ),
           ],

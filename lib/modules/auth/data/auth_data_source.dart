@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:web_project/core/network/api_helper.dart';
+import 'package:web_project/modules/auth/presentation/screens/login_screen.dart';
 import '../../../core/const/const_api.dart';
 import '../../../core/network/api_enum.dart';
 import '../../../core/storage/storage_helper.dart';
@@ -22,5 +23,17 @@ static ApiHelper apiHelper = ApiHelper();
     final  token = response['token'];
     await StorageHelper().setToken(token);
     Get.offAllNamed(PatientsScreen.name);
+  }
+
+
+  static Future<void> logout() async {
+    var response = await apiHelper.sendRequest(
+        context: Get.context!,
+        endPoint: ConstApi.logout,
+        method: RequestType.post,
+    );
+    print(response["message"].toString());
+    StorageHelper().removeToken();
+    Get.offAllNamed(LoginScreen.name);
   }
 }

@@ -3,9 +3,9 @@ import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/app_button.dart';
 import 'package:web_project/core/core_component/my_snackbar.dart';
-import 'package:web_project/modules/appointments/components/app_drop_down.dart';
 import '../../../../core/core_component/my_appbar.dart';
 import '../../../../core/core_component/my_drawer.dart';
+import '../components/app_drop_down.dart';
 
 class AddAppointmentScreen extends StatefulWidget {
   const AddAppointmentScreen({super.key});

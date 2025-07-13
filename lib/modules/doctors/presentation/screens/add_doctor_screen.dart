@@ -33,7 +33,11 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                 children: [
                   MyAppbar(text: "إضافة طبيب جديد",
                   backButton: IconButton(
-                      onPressed: () => Get.back(),
+                      onPressed: () async {
+                        Get.back();
+                        controller.clearAllFields();
+                        await controller.doctors();
+                      },
                       icon: Icon(Icons.arrow_forward,size: 5.vmin,color: Colors.white,))
                   ),
                   Expanded(
@@ -53,10 +57,19 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                               backgroundColor: ConstColors.darkBlue,
                               child: Stack(
                                 children: [
-                                  Icon(
+                                   controller.imageBytes == null
+                                      ? Icon(
                                     Icons.person,
                                     size: 15.vmin,
                                     color: Colors.white,
+                                  )
+                                      : ClipOval(
+                                    child: Image.memory(
+                                      controller.imageBytes!,
+                                      width: 20.vmin,
+                                      height: 20.vmin,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                   Positioned(
                                     bottom: 0,
@@ -65,7 +78,8 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                       backgroundColor: Colors.white,
                                       child: IconButton(
                                         onPressed: () {
-                                          controller.imageCont;
+
+controller.pickImage();
                                         },
                                         icon: Icon(
                                           Icons.camera_alt,

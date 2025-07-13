@@ -5,7 +5,7 @@ import '../../../../core/core_component/app_button.dart';
 import '../../../../core/core_component/my_appbar.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../../../../core/core_component/my_snackbar.dart';
-import '../../components/app_drop_down.dart';
+import '../components/app_drop_down.dart';
 
 class EditAppointmentScreen extends StatefulWidget {
   final String oldSpecialty;

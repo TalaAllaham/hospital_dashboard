@@ -52,6 +52,7 @@ class _AppTextFormFieldState extends State<AuthTextField> {
             contentPadding: EdgeInsets.symmetric(horizontal: 5.vmin),
             hintText: widget.hint ?? null,
             labelText: widget.label ?? null,
+            errorStyle: TextStyle(fontSize: 12.sp),
             labelStyle: TextStyle(
                 fontSize: 15.sp,
                 fontWeight: FontWeight.bold,

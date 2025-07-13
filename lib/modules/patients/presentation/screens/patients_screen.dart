@@ -35,26 +35,29 @@ class PatientsScreen extends GetView<PatientsController> {
                   child: Stack(
                     children: [
                       GetBuilder<PatientsController>(
+                          initState: (state) {
+                             WidgetsBinding.instance.addPostFrameCallback(
+                             (_) => controller.patients());},
                           builder: (_) => controller.isLoadingPatient?
-                             Center(child: CircularProgressIndicator(
+                             const Center(child: CircularProgressIndicator(
                                color: ConstColors.darkBlue,
-                             )): RefreshIndicator(
-                                onRefresh: () async => controller.patients,
-                                child: GridView.builder(
-                                  itemCount: controller.data!.length,
-                                  gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 3,
-                                    childAspectRatio: 0.13.vmin,
-                                  ),
-                                  padding: EdgeInsets.all(2.vmin),
-                                  itemBuilder: (context, i) => PatientContainer(patient: controller.data![i]),
-                                ),
-                              )),
+                             )): GridView.builder(
+                               itemCount: controller.data!.length,
+                               gridDelegate:
+                               SliverGridDelegateWithFixedCrossAxisCount(
+                                 crossAxisCount: 3,
+                                 childAspectRatio: 0.119.vmin,
+                               ),
+                               padding: EdgeInsets.all(.5.vmin),
+                               itemBuilder: (context, i) => PatientContainer(patient: controller.data![i]),
+                             )),
                       Positioned(
                           right: 5.vmin,
                           bottom: 5.vmin,
-                          child: MyFloatingButton(function: ()=> Get.toNamed(AddPatientScreen.name)))
+                          child: MyFloatingButton(function: () {
+                            controller.clearAllFields();
+                            Get.toNamed(AddPatientScreen.name);
+                          }))
                     ]),
                       ),
                     ],

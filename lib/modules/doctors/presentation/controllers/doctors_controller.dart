@@ -3,12 +3,29 @@ import 'package:get/get.dart';
 import 'package:web_project/modules/doctors/data/data_source/doctors_data_source.dart';
 import '../../../../core/core_component/my_snackbar.dart';
 import '../../data/model/doctors_model.dart';
-
+import 'dart:html' as html;
+import 'dart:typed_data';
 class DoctorsController extends GetxController {
 
-  final Doctor? doctor;
-  DoctorsController(this.doctor);
+  Doctor? doctor;
+  Uint8List? imageBytes;
 
+  void pickImage() {
+    html.FileUploadInputElement uploadInput = html.FileUploadInputElement();
+    uploadInput.accept = 'image/*';
+    uploadInput.click();
+
+    uploadInput.onChange.listen((event) {
+      final file = uploadInput.files!.first;
+      final reader = html.FileReader();
+
+      reader.readAsArrayBuffer(file);
+      reader.onLoadEnd.listen((event) {
+        imageBytes = reader.result as Uint8List;
+        update();
+      });
+    });
+  }
   final firstNameCont = TextEditingController();
   final fatherNameCont = TextEditingController();
   final lastNameCont = TextEditingController();
@@ -139,17 +156,38 @@ class DoctorsController extends GetxController {
     }
   }
 
-
+  bool isLoadingDel = false;
   Future<void> deleteDoctor(int id) async {
+    isLoadingDel = true;
+    update();
     await DoctorsDataSource.deleteDoctor(id: id);
+    isLoadingDel = false;
+    update();
     Get.back();
     doctors();
     update();
   }
 
+  void clearAllFields() {
+    firstNameCont.clear();
+    fatherNameCont.clear();
+    lastNameCont.clear();
+    birthDateCont.clear();
+    nationalNumberCont.clear();
+    addressCont.clear();
+    phoneCont.clear();
+    emailCont.clear();
+    passwordCont.clear();
+    confirmPasswordCont.clear();
+    genderCont.clear();
+    licenseNumberCont.clear();
+    experienceYearsCont.clear();
+    meetCostCont.clear();
+    imageCont.clear();
+    bioCont.clear();
+  }
     @override
     void onInit() {
       super.onInit();
-      doctors();
     }
   }

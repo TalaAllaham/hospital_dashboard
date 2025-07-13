@@ -38,22 +38,26 @@ class DoctorsScreen extends GetView<DoctorsController> {
                   child: Stack(
                    children: [
                      GetBuilder<DoctorsController>(
+                     initState: (state) {
+                       WidgetsBinding.instance.addPostFrameCallback(
+                       (_) => controller.doctors());},
                          builder: (_) => controller.isLoadingDoctor?
                       Center(child: CircularProgressIndicator(
                           color: ConstColors.darkBlue,
-                       )): RefreshIndicator(
-                             onRefresh: () async => controller.doctors,
-                             child: GridView.builder(
-                          itemCount: controller.data!.length,
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              childAspectRatio: 1.5
-                          ),
-                          itemBuilder: (context, i) => DoctorContainer(doctor: controller.data![i])))),
+                       )):
+                      GridView.builder(
+                       itemCount: controller.data!.length,
+                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        childAspectRatio: 1.45
+                       ),
+                     itemBuilder: (context, i) => DoctorContainer(doctor: controller.data![i]))),
                      Positioned(
                          right: 5.vmin,
                          bottom: 5.vmin,
-                         child: MyFloatingButton(function: ()=> Get.toNamed(AddDoctorScreen.name)))                  ]),
+                         child: MyFloatingButton(function: () {
+                         controller.clearAllFields();
+                         Get.toNamed(AddDoctorScreen.name);}))]),
                 ),
               ],
             ),

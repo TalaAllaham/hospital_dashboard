@@ -34,8 +34,9 @@ class DoctorContainer extends StatelessWidget {
                 children: [
                   ListTile(
                     title: Text(
-                      doctor.firstName,
+                      "${doctor.firstName} ${doctor.fatherName} ${doctor.lastName}",
                       style: TextStyle(fontWeight: FontWeight.bold),),
+                    subtitle: Text(doctor.specialty.name),
                     leading: CircleAvatar(child: Icon(
                         Icons.person, color: Colors.white, size: 3.8.vmin),
                         backgroundColor: ConstColors.darkBlue),
@@ -63,12 +64,10 @@ class DoctorContainer extends StatelessWidget {
                                         fatherName: doctor.fatherName,
                                         lastName: doctor.lastName,
                                         gender: doctor.gender,
-                                        //password: doctor.password,
                                         birthDate: doctor.birthDate,
                                         nationalNumber: doctor.nationalNumber,
                                         address: doctor.address,
                                         phone: doctor.phone,
-                                        //passwordConfirmation: doctor.,
                                         email: doctor.email,
                                         //image: doctor.image,
                                         bio: doctor.bio,
@@ -88,11 +87,11 @@ class DoctorContainer extends StatelessWidget {
                               backgroundColor: Colors.grey.shade400,
                               child: IconButton(
                                   onPressed: () {
-                                    myPopup(
-                                        message: "هل أنت متأكد من حذف الطبيب ؟ ",
-                                        onTap: () => controller.deleteDoctor(doctor.id)
-                                    );
-                                  },
+                                    showDialog(
+                                        context: Get.context!,
+                                        builder: (_) => MyPopup3<DoctorsController>(
+                                            message: "هل أنت متأكد من حذف الطبيب ؟",
+                                            onTap: () => controller.deleteDoctor(doctor.id)));},
                                   icon: Icon(Icons.delete,
                                       color: ConstColors.red, size: 3.5.vmin)
                               )
@@ -104,6 +103,10 @@ class DoctorContainer extends StatelessWidget {
                     indent: 2.vmin,
                     endIndent: 3.vmin,
                   ),
+                  // PatientListTile(
+                  //     title: "الجنس :",
+                  //     trailing: doctor.gender
+                  // ),
                   PatientListTile(
                       title: "تاريخ الميلاد :",
                       trailing: doctor.birthDate
@@ -123,6 +126,10 @@ class DoctorContainer extends StatelessWidget {
                   PatientListTile(
                       title: "البريد الإلكتروني :",
                       trailing: doctor.email
+                  ),
+                  PatientListTile(
+                    title: "تاريخ الإضافة :",
+                    trailing: doctor.createdAt,
                   ),
                 ]);
           })));

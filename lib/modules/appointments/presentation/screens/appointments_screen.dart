@@ -1,26 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/modules/appointments/data/model/appointment_model.dart';
+import 'package:web_project/modules/appointments/presentation/controllers/appointment_binding.dart';
+import 'package:web_project/modules/appointments/presentation/controllers/appointment_controller.dart';
 import 'package:web_project/modules/appointments/presentation/screens/add_appointment_screen.dart';
+import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../../../../core/core_component/my_appbar.dart';
 import '../../../../core/core_component/my_floating_button.dart';
-import '../../components/appointment_container.dart';
+import '../components/appointment_container.dart';
 
-class AppointmentsScreen extends StatefulWidget {
+class AppointmentsScreen extends GetView<AppointmentController> {
   const AppointmentsScreen({super.key});
 
   static const name = "/appointments";
   static final page = GetPage(
     name: name,
     page: () => const AppointmentsScreen(),
+    binding: AppointmentBinding()
   );
-
-  @override
-  State<AppointmentsScreen> createState() => _AppointmentsScreenState();
-}
-
-class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
   @override
   Widget build(BuildContext context) {
@@ -36,19 +35,28 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                     Expanded(
                       child: Stack(
                         children: [
-                          GridView.builder(
-                            itemCount: 20,
-                            gridDelegate:
-                            SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              childAspectRatio: 0.13.vmin,
-                            ),
-                            padding: EdgeInsets.all(2.vmin),
-                            itemBuilder: (context, i) => AppointmentContainer(),
+                          GetBuilder<AppointmentController>(
+                            initState: (state) {
+                            WidgetsBinding.instance.addPostFrameCallback(
+                            (_) => controller.appointments());},
+                            builder: (controller) =>
+                              controller.isLoading ?
+                              const Center(child: CircularProgressIndicator( color:ConstColors.darkBlue)) :
+                              GridView.builder(
+                              itemCount: controller.data!.length ,
+                                gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 3,
+                                  childAspectRatio: 0.13.vmin,
+                                ),
+                                padding: EdgeInsets.all(2.vmin),
+                                itemBuilder: (context, i) => AppointmentContainer(controller.data![i] as Appointments),
+                              )
                           ),
-                          MyFloatingButton(function: () {
-                            Get.toNamed(AddAppointmentScreen.name);
-                          })
+                          Positioned(
+                              right: 5.vmin,
+                              bottom: 5.vmin,
+                              child: MyFloatingButton(function: ()=> Get.toNamed(AddAppointmentScreen.name)))
                         ],
                       ),
                     ),

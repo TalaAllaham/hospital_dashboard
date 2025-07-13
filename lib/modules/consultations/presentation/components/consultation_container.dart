@@ -5,6 +5,7 @@ import 'package:web_project/modules/consultations/data/consultations_model.dart'
 import 'package:web_project/modules/consultations/presentation/controllers/consultations_controller.dart';
 import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/my_popup.dart';
+import '../../../patients/presentation/components/patient_list_tile.dart';
 
 class ConsultationContainer extends StatelessWidget {
   const ConsultationContainer({super.key, required this.consultation});
@@ -26,7 +27,7 @@ class ConsultationContainer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ListTile(
-              title: Text("${consultation.patient!.fatherName } ${ consultation.patient?.lastName}",style:
+              title: Text("${consultation.patient!.firstName } ${consultation.patient!.fatherName } ${ consultation.patient?.lastName}",style:
                 TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 12.sp
@@ -42,12 +43,13 @@ class ConsultationContainer extends StatelessWidget {
                 child: GetBuilder<ConsultationsController>(
                   builder: (controller) {
                     return IconButton(
-                      onPressed: () => myPopup2(message: "هل أنت متأكد من حذف الاستشارة ؟",
-                      onTap: () {
-
-                       controller.deleteConsultation(consultation.id!);
-                      }),
-                      icon: Icon(
+                      onPressed: () {
+                        showDialog(
+                            context: Get.context!,
+                            builder: (_) => MyPopup3<ConsultationsController>(
+                                message: "هل أنت متأكد من حذف الاستشارة؟",
+                                onTap: () => controller.deleteConsultation(consultation.id!)));},
+                        icon: Icon(
                         Icons.delete,
                         color: ConstColors.red,
                         size: 4.vmin,
@@ -62,19 +64,22 @@ class ConsultationContainer extends StatelessWidget {
               endIndent: 2.vmin,
               color: Colors.black,
             ),
+            PatientListTile(
+            trailing: consultation.createdAt!, title: '',
+            ),
             ListTile(
               title: Text("الاستشارة :",
                 style:
                 TextStyle(
                 fontSize: 6.spa,
-                  fontWeight: FontWeight.bold
+                  fontWeight: FontWeight.bold,
               ),),
               subtitle: Text( consultation.question!,
                 style:
                 TextStyle(
                   fontSize: 6.spa
                 ),),
-            ),
+            )
           ],
         ),
       ),

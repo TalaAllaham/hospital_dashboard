@@ -14,7 +14,7 @@ import 'package:web_project/modules/doctors/presentation/screens/doctor_info_scr
 import 'package:web_project/modules/doctors/presentation/screens/doctors_screen.dart';
 import 'package:web_project/modules/doctors/presentation/screens/edit_doctor_screen.dart';
 import 'package:web_project/modules/specialties/presentation/screens/specialties_screen.dart';
-import 'modules/appointments requests/presentation/appointments_requests_screen.dart';
+import 'modules/appointments requests/presentation/screens/appointments_requests_screen.dart';
 import 'modules/cases/presentation/screens/cases_screen.dart';
 import 'modules/consultations/presentation/screens/consultations_screen.dart';
 import 'modules/donors/presentation/screens/donors_screen.dart';

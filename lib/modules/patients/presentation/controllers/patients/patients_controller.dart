@@ -45,8 +45,6 @@ class PatientsController extends GetxController {
      required String nationalNumber,
      required String address,
      required String phone,
-     //required String password,
-     //required String passwordConfirmation,
      required String email,
      required String socialStatus,
      required String emergencyNum,
@@ -62,23 +60,26 @@ class PatientsController extends GetxController {
      required String presentMedicines,
      required String status,
   }) {
+     final smokerData=smoker=="1"?"نعم":"لا";
+     final pregnantBool = pregnant ==  0? "نعم" :"لا" ;
+     final gen = gender == "male" ?  "ذكر": "أنثى";
     firstNameCont.text = firstName;
     fatherNameCont.text = fatherName;
     lastNameCont.text = lastName;
     birthDateCont.text = birthDate;
-    genderCont.text = gender;
+    genderCont.text = gen;
     nationalNumberCont.text = nationalNumber;
     addressCont.text = address ;
     phoneCont.text = phone;
     emailCont.text = email;
-    //passwordCont.text = password ;
-    //confirmPasswordCont.text = passwordConfirmation ;
+    passwordCont.text = "" ;
+    confirmPasswordCont.text = "" ;
     emergencyNumberCont.text = emergencyNum ;
     insuranceCompanyCont.text = insuranceCompany ;
     insuranceNumberCont.text = insuranceNum ;
-    smokerCont.text = smoker;
+    smokerCont.text = smokerData;
     bloodTypeCont.text = bloodType ;
-    pregnantCont.text = pregnant;
+    pregnantCont.text = pregnantBool;
     geneticDiseaseCont.text = geneticDiseases;
     chronicDiseaseCont.text = chronicDiseases ;
     drugAllergyCont.text = drugAllergy ;
@@ -158,7 +159,6 @@ class PatientsController extends GetxController {
     final pregnantBool = pregnantCont.text == "نعم" ? 0 : 1;
     final gen = genderCont.text == "ذكر" ? "male" : "female";
 
-
     final data = {
       "first_name": firstNameCont.text,
       "father_name": fatherNameCont.text,
@@ -185,19 +185,28 @@ class PatientsController extends GetxController {
       "status": statueCont.text,
       "social_status": socialStatusCont.text,
     };
-
     try {
+      isLoading = true;
+      update();
       await PatientsDataSource.storePatient(data);
+      isLoading = false;
+      update();
       MySnackBar.show(message: "تمت الإضافة بنجاح", color: Colors.green);
+      Get.back();
+      update();
     }
     catch (e) {
       print("Error: $e");
       MySnackBar.show(message: " فشل الإضافة: $e", color: Colors.red);
     }
   }
-
+  bool isLoadingDel = false;
   Future<void> deletePatient(int id) async {
+    isLoadingDel = true ;
+    update();
     await PatientsDataSource.deletePatient(id: id);
+    isLoadingDel = false ;
+    update();
     Get.back();
     patients();
     update();
@@ -206,6 +215,61 @@ class PatientsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    patients();
   }
+
+    // @override
+    // void onClose() {
+    //   firstNameCont.clear();
+    //   fatherNameCont.clear();
+    //   lastNameCont.clear();
+    //   birthDateCont.clear();
+    //   nationalNumberCont.clear();
+    //   addressCont.clear();
+    //   phoneCont.clear();
+    //   emailCont.clear();
+    //   passwordCont.clear();
+    //   confirmPasswordCont.clear();
+    //   emergencyNumberCont.clear();
+    //   insuranceCompanyCont.clear();
+    //   insuranceNumberCont.clear();
+    //   genderCont.clear();
+    //   socialStatusCont.clear();
+    //   smokerCont.clear();
+    //   bloodTypeCont.clear();
+    //   pregnantCont.clear();
+    //   geneticDiseaseCont.clear();
+    //   chronicDiseaseCont.clear();
+    //   drugAllergyCont.clear();
+    //   lastOperationsCont.clear();
+    //   presentMedicinesCont.clear();
+    //   statueCont.clear();
+    //   super.onClose();
+    // }
+
+    void clearAllFields() {
+      firstNameCont.clear();
+      fatherNameCont.clear();
+      lastNameCont.clear();
+      birthDateCont.clear();
+      nationalNumberCont.clear();
+      addressCont.clear();
+      phoneCont.clear();
+      emailCont.clear();
+      passwordCont.clear();
+      confirmPasswordCont.clear();
+      emergencyNumberCont.clear();
+      insuranceCompanyCont.clear();
+      insuranceNumberCont.clear();
+      genderCont.clear();
+      socialStatusCont.clear();
+      smokerCont.clear();
+      bloodTypeCont.clear();
+      pregnantCont.clear();
+      geneticDiseaseCont.clear();
+      chronicDiseaseCont.clear();
+      drugAllergyCont.clear();
+      lastOperationsCont.clear();
+      presentMedicinesCont.clear();
+      statueCont.clear();
+    }
 }

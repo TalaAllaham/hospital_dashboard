@@ -1,22 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/modules/doctors/presentation/controllers/doctors_binding.dart';
+import 'package:web_project/modules/doctors/presentation/controllers/doctors_controller.dart';
 import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../../../patients/presentation/components/patient_list_tile.dart';
 import '../../../../core/core_component/my_appbar.dart';
 
-class DoctorInfoScreen extends StatelessWidget {
+class DoctorInfoScreen extends GetView<DoctorsController> {
   const DoctorInfoScreen({super.key});
 
   static const name = "/doctorinfo";
   static final page = GetPage(
     name: name,
     page: () => const DoctorInfoScreen(),
+    binding:  DoctorsBinding()
   );
 
   @override
   Widget build(BuildContext context) {
+    var model = controller.doctor!;
     return Scaffold(
       body: Row(
         children: [
@@ -25,7 +29,7 @@ class DoctorInfoScreen extends StatelessWidget {
               flex: 4,
               child: Column(
                 children: [
-                  MyAppbar(text: " ",
+                  MyAppbar(text: "${model.firstName} ${model.fatherName} ${model.lastName}",
                   backButton: IconButton(
                   onPressed: () => Get.back(),
                   icon: Icon(Icons.arrow_forward,size: 5.vmin,color: Colors.white,))
@@ -45,7 +49,7 @@ class DoctorInfoScreen extends StatelessWidget {
                         child: Column(
                           children: [
                             ListTile(
-                              title: Text("محمد مهند الرفاعي",
+                              title: Text( "${model.firstName} ${model.fatherName} ${model.lastName}",
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 6.5.spa)),
@@ -68,20 +72,20 @@ class DoctorInfoScreen extends StatelessWidget {
                                     children: [
                                       PatientListTile(
                                           size: 6.5.spa,
-                                          title: "الرقم الوطني :",
-                                          trailing: "100200587"),
+                                          title: "الاختصاص :",
+                                          trailing: model.specialty.name),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "الجنس :",
+                                          trailing: model.gender == "male" ? "ذكر" : "أنثى"),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "تاريخ الميلاد :",
+                                          trailing: model.birthDate),
                                       PatientListTile(
                                           size: 6.5.spa,
                                           title: "الرقم الوطني :",
-                                          trailing: "100200587"),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "الرقم الوطني :",
-                                          trailing: "100200587"),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "الرقم الوطني :",
-                                          trailing: "100200587"),
+                                          trailing: model.nationalNumber),
                                     ],
                                   ),
                                 ),
@@ -98,41 +102,21 @@ class DoctorInfoScreen extends StatelessWidget {
                                     children: [
                                       PatientListTile(
                                           size: 6.5.spa,
-                                          title: "تاريخ الميلاد :",
-                                          trailing: "30/6/2004"),
+                                          title: "رقم الرخصة :",
+                                          trailing: model.licenseNumber),
                                       PatientListTile(
                                           size: 6.5.spa,
-                                          title: "العنوان :",
-                                          trailing: "ركن الدين"),
+                                          title: "سنوات الخبرة :",
+                                          trailing: model.experienceYears),
                                       PatientListTile(
                                           size: 6.5.spa,
-                                          title: "الرقم الوطني :",
-                                          trailing: "100200587"),
+                                          title: "تاريخ الإضافة :",
+                                          trailing: model.createdAt),
                                       PatientListTile(
                                           size: 6.5.spa,
-                                          title: "تاريخ الميلاد :",
-                                          trailing: "30/6/2004"),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "العنوان :",
-                                          trailing: "ركن الدين"),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "الرقم الوطني :",
-                                          trailing: "100200587"),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "تاريخ الميلاد :",
-                                          trailing: "30/6/2004"),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "العنوان :",
-                                          trailing: "ركن الدين"),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "الرقم الوطني :",
-                                          trailing: "100200587"),
-                                    ],
+                                          title: "نبذة :",
+                                          trailing: model.bio),
+                                     ],
                                   ),
                                 ),
                               ],

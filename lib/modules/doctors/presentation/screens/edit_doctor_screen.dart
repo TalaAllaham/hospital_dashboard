@@ -92,6 +92,7 @@ class EditDoctorScreen extends GetView<DoctorsController> {
                                         MyDropdown(
                                           list: ["ذكر", "أنثى"],
                                           label: "الجنس",
+                                          hint: controller.genderCont.text,
                                           onChanged: (val) => controller.genderCont.value = val,
                                         ),
                                         PatientTextField(label: "تاريخ الميلاد", controller: controller.birthDateCont),

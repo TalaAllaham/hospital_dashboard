@@ -19,10 +19,13 @@ class PatientContainer extends GetView<PatientsController> {
     return InkWell(
       hoverColor: ConstColors.grey,
       borderRadius: BorderRadius.circular(3.vmin),
-      onTap: () => Get.toNamed(PatientInfoScreen.name),
+      onTap: () {
+        controller.patient = patient;
+        Get.toNamed(PatientInfoScreen.name);
+      },
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 3.vmin, vertical: 1.5.vmin),
-        padding: EdgeInsets.symmetric(horizontal : .5.vmin,vertical: 2.vmin),
+        margin: EdgeInsets.symmetric(horizontal: 1.5.vmin, vertical: 1.5.vmin),
+        padding: EdgeInsets.symmetric(horizontal : 0.05.vmin,vertical: 2.vmin),
         decoration: BoxDecoration(
           color: ConstColors.grey,
           borderRadius: BorderRadius.all(Radius.circular(3.vmin)),
@@ -33,7 +36,7 @@ class PatientContainer extends GetView<PatientsController> {
             children: [
               ListTile(
                 title: Text(
-                  patient.firstName,
+                  "${patient.firstName} ${patient.fatherName} ${patient.lastName}",
                   style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12.sp),
                 ),
                 leading: CircleAvatar(
@@ -51,8 +54,8 @@ class PatientContainer extends GetView<PatientsController> {
                       backgroundColor: Colors.grey.shade400,
                       child: IconButton(
                         onPressed: () {
-controller.patient=patient;
-                          Get.to( ()=> PatientInfoScreen());
+                          controller.patient=patient;
+                          Get.toNamed(PatientInfoScreen.name);
                         } ,
                         icon: Icon(
                           Icons.remove_red_eye,
@@ -72,12 +75,10 @@ controller.patient=patient;
                               fatherName: patient.fatherName,
                               lastName: patient.lastName,
                               gender: patient.gender,
-                              //password: patient.password,
                               birthDate: patient.birthDate, 
                               nationalNumber: patient.nationalNumber, 
                               address: patient.address,
                               phone: patient.phone,
-                              //passwordConfirmation: patient.,
                               email: patient.email,
                               socialStatus: patient.socialStatus,
                               emergencyNum: patient.emergencyNum,
@@ -107,10 +108,11 @@ controller.patient=patient;
                       backgroundColor: Colors.grey.shade400,
                       child: IconButton(
                         onPressed: () {
-                        final controller=Get.find<PatientsController>();
-                          myPopup (
-                          message: "هل أنت متأكد من حذف المريض ؟",
-                          onTap: () => controller.deletePatient(patient.id));},
+                         showDialog(
+                        context: Get.context!,
+                        builder: (_) => MyPopup3<PatientsController>(
+                        message: "هل أنت متأكد من حذف المريض ؟",
+                        onTap: () => controller.deletePatient(patient.id)));},
                         icon: Icon(
                           Icons.delete,
                           color: ConstColors.red,
@@ -126,21 +128,21 @@ controller.patient=patient;
                 indent: 2.vmin,
                 endIndent: 3.vmin,
               ),
+              // PatientListTile(
+              //   title: "الجنس :",
+              //   trailing: patient.gender,
+              // ),
               PatientListTile(
                 title: "تاريخ الميلاد :",
                 trailing: patient.birthDate,
               ),
               PatientListTile(
-                title: " العنوان :",
+                title: "العنوان :",
                 trailing: patient.address,
               ),
               PatientListTile(
                 title: "الرقم الوطني :",
                 trailing: patient.nationalNumber,
-              ),
-              PatientListTile(
-                title: "الحالة :",
-                trailing: patient.status,
               ),
               PatientListTile(
                 title: "رقم الهاتف :",
@@ -149,6 +151,14 @@ controller.patient=patient;
               PatientListTile(
                 title: "البريد الإلكتروني :",
                 trailing: patient.email,
+              ),
+              PatientListTile(
+                title: "تاريخ الإضافة :",
+                trailing: patient.createdAt,
+              ),
+              PatientListTile(
+                title: "الحالة :",
+                trailing: patient.status,
               ),
             ],
           ),

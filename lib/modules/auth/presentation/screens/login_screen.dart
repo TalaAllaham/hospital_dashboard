@@ -73,7 +73,7 @@ class LoginScreen extends GetView<LoginController> {
                           icon: const Icon(Icons.email_outlined,size: 25,),
                           keyboardType: TextInputType.emailAddress,
                           controller: controller.emailController,
-                          validator: (value){
+                          validator: (value) {
                             if(value == null || value.isEmpty){
                               return 'البريد الإلكتروني مطلوب !';
                             }
@@ -105,13 +105,15 @@ class LoginScreen extends GetView<LoginController> {
                         ),
                         GetBuilder<LoginController>(
                           builder: (controller) {
-                            return controller.isloading? CircularProgressIndicator():AppButton(
+                            return controller.isloading? const CircularProgressIndicator(
+                              color: ConstColors.darkBlue
+                            ):AppButton(
                               text: "تسجيل الدخول",
                               onTap:() async {
-                                if(formKey.currentState!.validate()){
-                                   await controller.loginFucation();
-                                }
-    },
+                                if(formKey.currentState!.validate()) {
+                                  await controller.loginFucation();
+                                //print(StorageHelper().token);
+                                }},
                               width: 110.vmin,
                             );
                           },

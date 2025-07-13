@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
-import 'package:web_project/modules/patients/data/model/patient_model.dart';
 import 'package:web_project/modules/patients/presentation/controllers/patients/patients_binding.dart';
 import 'package:web_project/modules/patients/presentation/controllers/patients/patients_controller.dart';
 import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../components/patient_list_tile.dart';
-import '../controllers/patients/patient_info_binding.dart';
 
 class PatientInfoScreen extends GetView<PatientsController> {
   const PatientInfoScreen({super.key});
@@ -16,7 +14,7 @@ class PatientInfoScreen extends GetView<PatientsController> {
   static const name = "/patientinfo";
   static final page = GetPage(
     name: name,
-    binding: PatientInfoBinding(),
+    binding: PatientsBinding(),
     page: () => const PatientInfoScreen(),
   );
 
@@ -25,17 +23,6 @@ class PatientInfoScreen extends GetView<PatientsController> {
   @override
   Widget build(BuildContext context) {
      var model = controller.patient!;
-    // if (model == null) {
-    //   return Scaffold(
-    //     body: Center(child: Text("لا توجد معلومات للمريض")),
-    //   );
-    // }
-
-   List<String> fullName = [
-     model.firstName,
-     model.fatherName,
-     model.lastName,
-   ];
     return Scaffold(
        body: Row(
         children: [
@@ -44,14 +31,14 @@ class PatientInfoScreen extends GetView<PatientsController> {
             flex: 4,
             child: Column(
               children: [
-                MyAppbar(text: " ",
+                MyAppbar(text:"${model.firstName} ${model.fatherName} ${model.lastName}",
                 backButton: IconButton(
                 onPressed: () => Get.back(),
                 icon: Icon(Icons.arrow_forward,size: 5.vmin,color: Colors.white,))
             ),
                 Expanded(
                   child: Container(
-                    height: double.infinity,
+                    height: 100.vmin,
                     margin: EdgeInsets.all(2.vmin),
                     padding: EdgeInsets.all(2.vmin),
                     decoration: BoxDecoration(
@@ -63,13 +50,15 @@ class PatientInfoScreen extends GetView<PatientsController> {
                   child: Column(
                   children: [
                     ListTile(
-                    title: Text( fullName.toString(), style: TextStyle(
+                    title: Text("${model.firstName} ${model.fatherName} ${model.lastName}",
+                        style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 6.5.spa)),
                     leading: CircleAvatar(
+                      radius: 5.vmin,
                       backgroundColor: ConstColors.darkBlue,
                       child: Icon(Icons.person,
-                          color: Colors.white, size: 5.vmin),
+                          color: Colors.white, size: 5.5.vmin),
                     ),
                   ),
                     Divider(
@@ -86,7 +75,7 @@ class PatientInfoScreen extends GetView<PatientsController> {
                             PatientListTile(
                                 size: 6.5.spa,
                                 title: "الجنس :",
-                                trailing: model.gender),
+                                trailing: model.gender == "male" ? "ذكر" : "أنثى"),
                               PatientListTile(
                                   size: 6.5.spa,
                                   title: "تاريخ الميلاد :",
@@ -101,18 +90,34 @@ class PatientInfoScreen extends GetView<PatientsController> {
                                   trailing: model.address),
                               PatientListTile(
                                   size: 6.5.spa,
-                                  title: "رقم الموبايل :",
+                                  title: "رقم الهاتف :",
                                   trailing: model.phone),
                               PatientListTile(
                                   size: 6.5.spa,
                                   title: "البريد الإلكتروني :",
                                   trailing: model.email),
+                            PatientListTile(
+                                size: 6.5.spa,
+                                title: "الحالة الاجتماعية :",
+                                trailing: model.socialStatus),
+                            PatientListTile(
+                                size: 6.5.spa,
+                                title: "رقم للطوارىء :",
+                                trailing: model.emergencyNum),
+                            PatientListTile(
+                                size: 6.5.spa,
+                                title: "شركة التأمين :",
+                                trailing: model.insuranceCompany),
+                            PatientListTile(
+                                size: 6.5.spa,
+                                title: "رقم التأمين :",
+                                trailing: model.insuranceNum),
                           ],
                         ),
                       ),
                       SizedBox(
                         width: 2.vmin,
-                        height: 100.vmin,
+                        height: 80.vmin,
                         child:
                         VerticalDivider(
                           width: 2.vmin,
@@ -123,29 +128,15 @@ class PatientInfoScreen extends GetView<PatientsController> {
                         child: Column(
                           children: [
                           PatientListTile(
-                          size: 6.5.spa,
-                          title: "الحالة الاجتماعية :",
-                          trailing: model.socialStatus),
-                          PatientListTile(
-                          size: 6.5.spa,
-                          title: "رقم للطوارىء :",
-                          trailing: model.emergencyNum),
-                          PatientListTile(
                               size: 6.5.spa,
-                          title: "شركة التأمين :",
-                          trailing: model.insuranceCompany),
-                          PatientListTile(
-                          size: 6.5.spa,
-                          title: "رقم التأمين :",
-                          trailing: model.insuranceNum),
-                          PatientListTile(
-                          size: 6.5.spa,
                           title: "مدخن :",
-                          trailing: model.smoker.toString()),
+                          trailing: model.smoker.toString() == 0 ? "نعم" : "لا"),
+                          model.gender == "male" ?
+                          SizedBox() :
                           PatientListTile(
                               size: 6.5.spa,
                           title: "حامل :",
-                          trailing: model.pregnant.toString()),
+                          trailing: model.pregnant.toString() == 0 ? "نعم" : "لا"  ),
                           PatientListTile(
                           size: 6.5.spa,
                           title: "زمرة الدم :",
@@ -170,6 +161,14 @@ class PatientInfoScreen extends GetView<PatientsController> {
                               size: 6.5.spa,
                           title: "أدوية حالية :",
                           trailing: model.presentMedicines),
+                          PatientListTile(
+                              size: 6.5.spa,
+                          title: "تاريخ الإضافة :",
+                          trailing: model.createdAt),
+                          PatientListTile(
+                              size: 6.5.spa,
+                          title: "تاريخ التحديث :",
+                          trailing: model.updatedAt),
                           PatientListTile(
                               size: 6.5.spa,
                           title: "الحالة :",

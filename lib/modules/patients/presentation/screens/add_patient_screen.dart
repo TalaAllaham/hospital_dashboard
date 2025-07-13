@@ -6,7 +6,6 @@ import 'package:web_project/core/core_component/app_button.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
 import 'package:web_project/core/core_component/my_drawer.dart';
 import 'package:web_project/core/core_component/my_dropdown.dart';
-import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/modules/patients/presentation/components/patient_text_field.dart';
 import 'package:web_project/modules/patients/presentation/controllers/patients/patients_binding.dart';
 import 'package:web_project/modules/patients/presentation/controllers/patients/patients_controller.dart';
@@ -23,6 +22,7 @@ class AddPatientScreen extends GetView<PatientsController> {
 
   @override
   Widget build(BuildContext context) {
+    final formKey = GlobalKey<FormState>();
     return Scaffold(
       body: Row(
         children: [
@@ -36,8 +36,10 @@ class AddPatientScreen extends GetView<PatientsController> {
                     text: "إضافة مريض جديد",
                     backButton: IconButton(
                       onPressed: () async{
-                        Get.back();
-                        await controller.patients();},
+                          Get.back();
+                          controller.clearAllFields();
+                          await controller.patients();
+                      },
                       icon: Icon(Icons.arrow_forward, size: 5.vmin, color: Colors.white),
                     ),
                   ),
@@ -51,123 +53,187 @@ class AddPatientScreen extends GetView<PatientsController> {
                         border: Border.all(width: .2.vmin, color: ConstColors.darkBlue),
                       ),
                       child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.all(1.5.vmin),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        PatientTextField(label: "الاسم الأول", controller: controller.firstNameCont),
-                                        PatientTextField(label: "اسم الأب", controller: controller.fatherNameCont),
-                                        PatientTextField(label: "الكنية", controller: controller.lastNameCont),
-                                      MyDropdown(
-                                          list: ["ذكر", "أنثى"],
-                                          label: "الجنس",
-                                          onChanged: (val) {
-                                            controller.genderCont.text = val;
-                                            print("${controller.genderCont.text}");
-                                            controller.update();
-
-                                          } ,
-                                        ),
-                                        PatientTextField(label: "تاريخ الميلاد", controller: controller.birthDateCont),
-                                        PatientTextField(label: "الرقم الوطني", controller: controller.nationalNumberCont),
-                                        PatientTextField(label: "العنوان", controller: controller.addressCont),
-                                        PatientTextField(label: "رقم الموبايل", controller: controller.phoneCont),
-                                        PatientTextField(label: "البريد الإلكتروني", controller: controller.emailCont),
-                                        PatientTextField(label: "كلمة المرور", controller: controller.passwordCont),
-                                        PatientTextField(label: "تأكيد كلمة المرور", controller: controller.confirmPasswordCont),
+                        child: Form(
+                          key: formKey,
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: EdgeInsets.all(1.5.vmin),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        children: [
+                                          PatientTextField(
+                                              label: "الاسم الأول",
+                                              controller: controller.firstNameCont,
+                                              validator: (value) {
+                                                if(value!.isEmpty)
+                                               return "هذا الحقل مطلوب !" ;
+                                              },
+                                          ),
+                                          PatientTextField(
+                                              label: "اسم الأب",
+                                              controller: controller.fatherNameCont,
+                                              validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
+                                          PatientTextField(
+                                              label: "الكنية",
+                                              controller: controller.lastNameCont,
+                                              validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
                                         MyDropdown(
-                                          list: ["أعزب", "متزوج"],
-                                          label: "الحالة الاجتماعية",
-                                    onChanged: (val) => controller.socialStatusCont.text = val,
-                                  ),
-                                      ],
+                                            list: ["ذكر", "أنثى"],
+                                            label: "الجنس",
+                                            onChanged: (val) {
+                                              controller.genderCont.text = val;
+                                              controller.update();
+                                            } ,
+                                          ),
+                                          PatientTextField(
+                                              label: "تاريخ الميلاد",
+                                              controller: controller.birthDateCont,
+                                              validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                              if(! value.isDateTime)
+                                                return "يجب أن يكون الحقل من الشكل يوم-شهر-سنة !";
+                                            },),
+                                          PatientTextField(
+                                              label: "الرقم الوطني",
+                                              controller: controller.nationalNumberCont,
+                                              validator: (value) {
+                                              if(value!.isEmpty)
+                                              return "هذا الحقل مطلوب !" ;
+                                            },),
+                                          PatientTextField(
+                                              label: "العنوان",
+                                              controller: controller.addressCont,
+                                              validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
+                                          PatientTextField(
+                                              label: "رقم الموبايل",
+                                              controller: controller.phoneCont,
+                                              validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
+                                          PatientTextField(
+                                              label: "البريد الإلكتروني",
+                                              controller: controller.emailCont,
+                                              validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                              if(! value.isEmail)
+                                                return "النص غير صالح !";
+                                            },),
+                                          PatientTextField(
+                                              label: "كلمة المرور",
+                                              controller: controller.passwordCont,
+                                              validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                              if(value.length < 8)
+                                                return "كلمة المرور يجب أن تكون على الأقل ٨ محارف !";
+                                            },),
+                                          PatientTextField(
+                                          label: "تأكيد كلمة المرور",
+                                          controller: controller.confirmPasswordCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                              if(value != controller.passwordCont.text)
+                                                return "كلمة المرور غير متطابقة !";
+                                            },),
+                                          MyDropdown(
+                                            list: ["أعزب", "متزوج"],
+                                            label: "الحالة الاجتماعية",
+                                      onChanged: (val) => controller.socialStatusCont.text = val,
+                                    )])),
+                                    SizedBox(
+                                      width: 5.vmin,
+                                      height: 200.vmin,
+                                      child: VerticalDivider(width: 2.vmin, color: Colors.black),
                                     ),
-                                  ),
-                                  SizedBox(
-                                    width: 5.vmin,
-                                    height: 200.vmin,
-                                    child: VerticalDivider(width: 2.vmin, color: Colors.black),
-                                  ),
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        PatientTextField(label: "رقم للطوارئ", controller: controller.emergencyNumberCont),
-                                        PatientTextField(label: "شركة التأمين", controller: controller.insuranceCompanyCont),
-                                        PatientTextField(label: "رقم التأمين", controller: controller.insuranceNumberCont),
-                                        MyDropdown(
-                                          list: ["نعم", "لا"],
-                                          label: "مدخن",
-                                          onChanged: (val) => controller.smokerCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: ["A+", "A-", "O+", "O-", "B+", "B-", "AB+", "AB-"],
-                                          label: "زمرة الدم",
-                                          onChanged: (val) => controller.bloodTypeCont.text = val,
-                                        ),
-                                      controller.genderCont.text.isNotEmpty?   controller.genderCont.text=="ذكر"? SizedBox():   MyDropdown(
-                                    list: ["نعم", "لا"],
-                                    label: "حامل",
-                                    onChanged: (val) => controller.pregnantCont.text = val,
-                                  ) :SizedBox(),
-                                        MyDropdown(
-                                          list: ["فقر الدم المنجلي", "متلازمة داون", "لا يوجد"],
-                                          label: "أمراض وراثية",
-                                          onChanged: (val) => controller.geneticDiseaseCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: ["ضغط", "سكري", "لا يوجد"],
-                                          label: "أمراض مزمنة",
-                                          onChanged: (val) => controller.chronicDiseaseCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: ["بنسيلين", "لا يوجد"],
-                                          label: "مادة تحسسية",
-                                          onChanged: (val) => controller.drugAllergyCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: [ "لا يوجد"],
-                                          label: "عمليات سابقة",
-                                          onChanged: (val) => controller.lastOperationsCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: [ "لا يوجد"],
-                                          label: "أدوية حالية",
-                                          onChanged: (val) => controller.presentMedicinesCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: ["موثوق", "غير موثوق"],
-                                          label: "الحالة",
-                                          onChanged: (val) => controller.statueCont.text = val,
-                                        ),
-                                      ],
+                                    Expanded(
+                                      child: Column(
+                                        children: [
+                                          PatientTextField(label: "رقم للطوارئ", controller: controller.emergencyNumberCont),
+                                          PatientTextField(label: "شركة التأمين", controller: controller.insuranceCompanyCont),
+                                          PatientTextField(label: "رقم التأمين", controller: controller.insuranceNumberCont),
+                                          MyDropdown(
+                                            list: ["نعم", "لا"],
+                                            label: "مدخن",
+                                            onChanged: (val) => controller.smokerCont.text = val,
+                                          ),
+                                          MyDropdown(
+                                            list: ["+A", "-A", "+O", "-O", "+B", "-B", "+AB", "-AB"],
+                                            label: "زمرة الدم",
+                                            onChanged: (val) => controller.bloodTypeCont.text = val,
+                                          ),
+                                        controller.genderCont.text.isNotEmpty? controller.genderCont.text=="ذكر"? SizedBox():   MyDropdown(
+                                      list: ["نعم", "لا"],
+                                      label: "حامل",
+                                      onChanged: (val) => controller.pregnantCont.text = val,
+                                    ) :SizedBox(),
+                                          MyDropdown(
+                                            list: ["فقر الدم المنجلي", "متلازمة داون", "لا يوجد"],
+                                            label: "أمراض وراثية",
+                                            onChanged: (val) => controller.geneticDiseaseCont.text = val,
+                                          ),
+                                          MyDropdown(
+                                            list: ["ضغط", "سكري", "لا يوجد"],
+                                            label: "أمراض مزمنة",
+                                            onChanged: (val) => controller.chronicDiseaseCont.text = val,
+                                          ),
+                                          MyDropdown(
+                                            list: ["بنسيلين", "لا يوجد"],
+                                            label: "مادة تحسسية",
+                                            onChanged: (val) => controller.drugAllergyCont.text = val,
+                                          ),
+                                          MyDropdown(
+                                            list: [ "لا يوجد"],
+                                            label: "عمليات سابقة",
+                                            onChanged: (val) => controller.lastOperationsCont.text = val,
+                                          ),
+                                          MyDropdown(
+                                            list: [ "لا يوجد"],
+                                            label: "أدوية حالية",
+                                            onChanged: (val) => controller.presentMedicinesCont.text = val,
+                                          ),
+                                          MyDropdown(
+                                            list: ["موثوق", "غير موثوق"],
+                                            label: "الحالة",
+                                            onChanged: (val) => controller.statueCont.text = val,
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 3.vmin),
-                           controller.isLoading ?
-                          SizedBox(
-                            height: 8.vmin,
-                            width: 8.vmin,
-                            child: CircularProgressIndicator(color: ConstColors.darkBlue)): AppButton(
-                              text: "حفظ",
-                              onTap: () async {
-                                controller.isLoading = true;
-                                controller.update();
-                                controller.check()?await controller.storePatient():MySnackBar.show(message: "أدخل الحقول المطلوبة ");
-                                controller.isLoading = false;
-                                controller.update();
-                              },
-                              width: 20.vmin,
-                            ),
-                          ],
+                              SizedBox(height: 3.vmin),
+                             controller.isLoading ?
+                            SizedBox(
+                              height: 5.vmin,
+                              width: 5.vmin,
+                              child: CircularProgressIndicator(color: ConstColors.darkBlue)): AppButton(
+                                text: "حفظ",
+                                onTap: () async {
+                                  if(formKey.currentState!.validate())
+                                  { await controller.storePatient();}
+                                },
+                                width: 20.vmin,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

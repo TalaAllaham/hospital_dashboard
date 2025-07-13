@@ -2,13 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/app_button.dart';
-import 'package:web_project/modules/consultations/presentation/controllers/consultations_controller.dart';
+import 'package:web_project/modules/auth/data/auth_data_source.dart';
 import '../const/colors.dart';
 
-void myPopup({
-  required final String message,
-  required final VoidCallback onTap,
-}) {
+void logOutPopup() {
   showDialog(
     context: Get.context!,
     builder: (_) => Dialog(
@@ -43,7 +40,7 @@ void myPopup({
                   color: Colors.white,)),
             SizedBox( height: 5.vmin),
             Text(
-              message,
+              "هل أنت متأكد من تسجيل الخروج ؟",
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 6.5.spa,
@@ -56,7 +53,9 @@ void myPopup({
               children: [
                 AppButton(
                     text: "نعم",
-                    onTap: onTap,
+                    onTap: () {
+                      AuthDataSource.logout();
+                    },
                     width: 13.vmin),
                 AppButton(
                     text: "لا",
@@ -70,13 +69,20 @@ void myPopup({
     ),
   );
 }
-void myPopup2({
-  required final String message,
-  required final VoidCallback onTap,
-}) {
-  showDialog(
-    context: Get.context!,
-    builder: (_) => Dialog(
+
+class MyPopup3<T extends GetxController> extends StatelessWidget {
+  final String message;
+  final VoidCallback onTap;
+
+  const MyPopup3({
+    super.key,
+    required this.message,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
       child: Container(
         height: 55.vmin,
         width: 65.vmin,
@@ -98,15 +104,17 @@ void myPopup2({
                 ),
               ),
             ),
-            SizedBox( height: 2.vmin),
+            SizedBox(height: 2.vmin),
             CircleAvatar(
-                radius: 5.vmin,
-                backgroundColor: ConstColors.darkBlue,
-                child: Icon(
-                  Icons.warning_amber_outlined,
-                  size: 6.vmin,
-                  color: Colors.white,)),
-            SizedBox( height: 5.vmin),
+              radius: 5.vmin,
+              backgroundColor: ConstColors.darkBlue,
+              child: Icon(
+                Icons.warning_amber_outlined,
+                size: 6.vmin,
+                color: Colors.white,
+              ),
+            ),
+            SizedBox(height: 5.vmin),
             Text(
               message,
               style: TextStyle(
@@ -116,27 +124,35 @@ void myPopup2({
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 8.vmin),
-            GetBuilder<ConsultationsController>(builder:(controller) =>controller.isLoadingDel?CircularProgressIndicator() : Row(
+            GetBuilder<T>(
+            builder: (controller) {
+              final dynamic c = controller;
+              return Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
+                  c.isLoadingDel
+                      ? CircularProgressIndicator(
+                        color: ConstColors.darkBlue,
+                      ) :
                   AppButton(
-                      text: "نعم",
-                      onTap: onTap,
-                      width: 13.vmin),
+                    text: "نعم",
+                    onTap: onTap,
+                    width: 13.vmin,
+                  ),
                   AppButton(
-                      text: "لا",
-                      onTap: () => Get.back(),
-                      width: 13.vmin),
+                    text: "لا",
+                    onTap: () => Get.back(),
+                    width: 13.vmin,
+                  ),
                 ],
-              ),
-            )
-          ],
-        ),
-      ),
-    ),
-  );
+              );
+            },
+          ),
+  ]),));
+  }
 }
-void showLoader() => showDialog(
+
+          void showLoader() => showDialog(
   context: Get.context!,
   builder: (_) =>  const Center(
       child: CircularProgressIndicator(
