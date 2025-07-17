@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import '../../../../core/const/colors.dart';
 
-   void popup() => showDialog(
+   void donorCasePopup() => showDialog(
       context: Get.context!,
       builder: (_) => Padding(
         padding: EdgeInsets.symmetric(

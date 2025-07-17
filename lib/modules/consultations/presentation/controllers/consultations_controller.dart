@@ -4,7 +4,7 @@ import '../../data/consultations_model.dart';
 
 class ConsultationsController extends GetxController {
 
-  List<ConsultationsModel>? data;
+  List<ConsultationsModel>? data=[];
 
 
   bool isLoadingConsultation = false;

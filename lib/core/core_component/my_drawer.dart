@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_popup.dart';
-import 'package:web_project/core/core_component/my_snackbar.dart';
-import 'package:web_project/core/storage/storage_helper.dart';
 import 'package:web_project/modules/appointments/presentation/screens/appointments_screen.dart';
 import 'package:web_project/modules/consultations/presentation/screens/consultations_screen.dart';
 import 'package:web_project/modules/hospital/presentation/screens/about_hos_screen.dart';
 import '../../modules/appointments requests/presentation/screens/appointments_requests_screen.dart';
-import '../../modules/auth/presentation/screens/login_screen.dart';
 import '../../modules/cases/presentation/screens/cases_screen.dart';
 import '../../modules/doctors/presentation/screens/doctors_screen.dart';
 import '../../modules/donors/presentation/screens/donors_screen.dart';
+import '../../modules/donors_cases/presentation/screens/donors_cases_screen.dart';
 import '../../modules/patients/presentation/screens/patients_screen.dart';
 import '../../modules/specialties/presentation/screens/specialties_screen.dart';
 import '../const/colors.dart';
@@ -39,20 +36,20 @@ class MyDrawer extends StatelessWidget {
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'المرضى',
-                      icon: Icons.add,
+                      icon: Icons.group,
                       name: PatientsScreen.name,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'الأطباء',
-                      icon: Icons.group,
+                      icon: Icons.health_and_safety,
                       name: DoctorsScreen.name,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
-                      title: 'طلبات المواعيد',
-                      icon: Icons.event_note,
-                      name: AppointmentsRequestsScreen.name,
+                      title: 'المتبرعين',
+                      icon: Icons.volunteer_activism,
+                      name: DonorsScreen.name,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
@@ -60,7 +57,12 @@ class MyDrawer extends StatelessWidget {
                       icon: Icons.access_time_outlined,
                       name: AppointmentsScreen.name,
                     ),
-
+                    Divider(endIndent: 5.vmin),
+                    MyListTile(
+                      title: 'طلبات المواعيد',
+                      icon: Icons.event_note,
+                      name: AppointmentsRequestsScreen.name,
+                    ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'الاختصاصات',
@@ -75,14 +77,14 @@ class MyDrawer extends StatelessWidget {
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
-                      title: 'المتبرعين',
+                      title: 'حالات التبرع',
                       icon: Icons.monetization_on_outlined,
-                      name: DonorsScreen.name,
+                      name: DonorsCasesScreen.name,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'حالات مرضية',
-                      icon: Icons.cases_outlined,
+                      icon: Icons.medical_services_rounded,
                       name: CaseScreen.name,
                     ),
                     Divider(endIndent: 5.vmin),

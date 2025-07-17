@@ -26,6 +26,7 @@ class PatientsDataSource {
       context: Get.context!,
       endPoint: ConstApi.patientInfo(id),
       method: RequestType.get
+
     );
    var data = response['data'];
    var patient = data.map((e) => Patient.fromJson(e));

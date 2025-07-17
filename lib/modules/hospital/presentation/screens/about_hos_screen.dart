@@ -70,26 +70,6 @@ class AboutHosScreen extends GetView<AboutController> {
                             SizedBox(
                               width: 10.vmin
                             ),
-                            CircleAvatar(
-                              radius: 4.5.vmin,
-                              backgroundColor: ConstColors.darkBlue,
-                              child: IconButton(
-                                onPressed: () => SpecialtyPopup.specialityDialog(
-                                  message: "أدخل اسم المشفى:",
-                                  nextField: true,
-                                  context: context,
-                                  error: "الرجاء إدخال اسم المشفى",
-                                  height: 45.vmin,
-                                  width: 50.vmin,
-                                  onAdd: (String name1, String name2) {
-                                    controller.addHospitalName(name1, name2);
-                                  },
-                                ),
-                                icon: Icon(Icons.edit,
-                                    size: 5.vmin, color: ConstColors.white),
-                              ),
-                            ),
-                            SizedBox(width: 10.vmin),
                           ],
                         ),
                       ],

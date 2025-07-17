@@ -94,6 +94,7 @@ class PatientContainer extends GetView<PatientsController> {
                               presentMedicines: patient.presentMedicines,
                               status: patient.status
                           );
+                          controller.patient = patient;
                           Get.toNamed(EditPatientScreen.name);
                         } ,
                         icon: Icon(

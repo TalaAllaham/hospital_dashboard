@@ -127,13 +127,12 @@ class MyPopup3<T extends GetxController> extends StatelessWidget {
             GetBuilder<T>(
             builder: (controller) {
               final dynamic c = controller;
-              return Row(
+                return c.isLoadingDel
+                  ? CircularProgressIndicator(
+                color: ConstColors.darkBlue,
+              ) : Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  c.isLoadingDel
-                      ? CircularProgressIndicator(
-                        color: ConstColors.darkBlue,
-                      ) :
                   AppButton(
                     text: "نعم",
                     onTap: onTap,
@@ -152,7 +151,7 @@ class MyPopup3<T extends GetxController> extends StatelessWidget {
   }
 }
 
-          void showLoader() => showDialog(
+   void showLoader() => showDialog(
   context: Get.context!,
   builder: (_) =>  const Center(
       child: CircularProgressIndicator(

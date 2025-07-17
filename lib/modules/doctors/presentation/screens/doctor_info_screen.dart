@@ -1,3 +1,4 @@
+import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -53,12 +54,15 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 6.5.spa)),
-                              leading: CircleAvatar(
-                                backgroundColor: ConstColors.darkBlue,
-                                child: Icon(Icons.person,
-                                    color: Colors.white, size: 5.vmin),
-                              ),
-                            ),
+                              leading:
+                              model.imageUrl == null
+                                  ? Icon(
+                                Icons.person,
+                                size: 5.vmin,
+                                color: Colors.white,
+                              )
+                                  : ExtendedImage(image: NetworkImage(model.imageUrl!)),
+                                ),
                             Divider(
                               color: Colors.black,
                               indent: 2.vmin,
@@ -86,6 +90,22 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                           size: 6.5.spa,
                                           title: "الرقم الوطني :",
                                           trailing: model.nationalNumber),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "العنوان :",
+                                          trailing: model.address),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "رقم الموبايل :",
+                                          trailing: model.phone),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "البريد الإلكتروني :",
+                                          trailing: model.email),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "رقم الرخصة :",
+                                          trailing: model.licenseNumber),
                                     ],
                                   ),
                                 ),
@@ -102,12 +122,24 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                     children: [
                                       PatientListTile(
                                           size: 6.5.spa,
-                                          title: "رقم الرخصة :",
-                                          trailing: model.licenseNumber),
+                                          title: "أيام الدوام :",
+                                          trailing: ""),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "من الساعة :",
+                                          trailing: ""),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "إلى الساعة :",
+                                          trailing: ""),
                                       PatientListTile(
                                           size: 6.5.spa,
                                           title: "سنوات الخبرة :",
                                           trailing: model.experienceYears),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "كلفة الموعد :",
+                                          trailing: model.meetCost),
                                       PatientListTile(
                                           size: 6.5.spa,
                                           title: "تاريخ الإضافة :",
@@ -116,20 +148,17 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                           size: 6.5.spa,
                                           title: "نبذة :",
                                           trailing: model.bio),
+                                      //TODO :: day from to shifts of doctor and image
                                      ],
                                   ),
                                 ),
                               ],
                             ),
-                          ],
-                        ),
+                        ]),
                       ),
-                    ),
+                    ))]),
                   ),
                 ],
-              )),
-        ],
-      ),
-    );
+              ));
   }
 }

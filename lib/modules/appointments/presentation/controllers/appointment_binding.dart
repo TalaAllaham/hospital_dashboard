@@ -5,6 +5,6 @@ class AppointmentBinding extends Bindings {
 
   @override
   void dependencies() {
-    Get.put(AppointmentController());
+    Get.lazyPut(() => AppointmentController());
   }
 }

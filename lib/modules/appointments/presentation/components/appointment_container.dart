@@ -94,7 +94,7 @@ class AppointmentContainer extends StatelessWidget{
                 ),
                 PatientListTile(
                   title: "الاختصاص :",
-                  trailing: appointments.specialtyId.toString()
+                  trailing: appointments.specialty!.name!
                 ),
                 PatientListTile(
                   title: "في اليوم :",

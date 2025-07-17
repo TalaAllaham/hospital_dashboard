@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
-import 'package:web_project/modules/donors/presentation/components/pop_ups.dart';
-import 'package:web_project/modules/specialties/presentation/components/speciality_popup.dart';
+import 'package:web_project/core/core_component/my_popup.dart';
+import 'package:web_project/modules/donors/data/donor_model.dart';
+import 'package:web_project/modules/patients/presentation/components/patient_list_tile.dart';
 import '../../../../core/const/colors.dart';
+import '../controllers/donors_controllers.dart';
 
-class DonorContainer extends StatefulWidget {
-  const DonorContainer({super.key});
+class DonorContainer extends GetView<DonorsController> {
+  const DonorContainer({super.key,required this.donor});
 
-  @override
-  State<DonorContainer> createState() => _DonorContainerState();
-}
+  final Donor donor;
 
-class _DonorContainerState extends State<DonorContainer> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 2.vmin, vertical: 3.vmin),
+      margin: EdgeInsets.symmetric(horizontal: 1.5.vmin, vertical: 1.5.vmin),
+      padding: EdgeInsets.symmetric(horizontal : 0.05.vmin,vertical: 2.vmin),
       decoration: BoxDecoration(
         color: ConstColors.grey,
         borderRadius: BorderRadius.all(Radius.circular(3.vmin)),
@@ -26,196 +27,73 @@ class _DonorContainerState extends State<DonorContainer> {
           children: [
             ListTile(
               title: Text(
-                "محمد الأحمد",
-                style: TextStyle(fontSize: 5.spa),
+                "${donor.firstName} ${donor.fatherName} ${donor.lastName}",
+                style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12.sp),
               ),
               leading: CircleAvatar(
-                radius: 2.5.vmin,
-                child: Icon(Icons.person, color: Colors.white, size: 3.8.vmin),
-                backgroundColor: ConstColors.darkBlue,
-              ),
-              subtitle: Text(
-                "تبرع للحالة رقم 1080152",
-                style: TextStyle(fontSize: 4.spa),
-              ),
-            ),
-            ListTile(
-              title: Text(
-                "ahmad@gmail.com",
-                style: TextStyle(fontSize: 5.spa),
-              ),
-              leading: CircleAvatar(
-                radius: 2.5.vmin,
                 child: Icon(
-                    Icons.email_outlined, color: Colors.white, size: 3.8.vmin),
+                  Icons.person,
+                  color: Colors.white,
+                  size: 3.8.vmin,
+                ),
                 backgroundColor: ConstColors.darkBlue,
               ),
-            ),
-            ListTile(
-              title: Text(
-                "11115555554",
-                style: TextStyle(fontSize: 5.spa),
-              ),
-              leading: CircleAvatar(
-                radius: 2.5.vmin,
-                child: Icon(Icons.person_pin_rounded, color: Colors.white,
-                    size: 3.8.vmin),
-                backgroundColor: ConstColors.darkBlue,
-              ),
-            ),
-            ListTile(
-              title: Text(
-                "دمشق",
-                style: TextStyle(fontSize: 5.spa),
-              ),
-              leading: CircleAvatar(
-                radius: 2.5.vmin,
-                child: Icon(Icons.my_location_outlined, color: Colors.white,
-                    size: 3.8.vmin),
-                backgroundColor: ConstColors.darkBlue,
-              ),
-            ),
-            ListTile(
-              title: Text(
-                "ركن الدين ، ساحة شمدين , بناء الرفاعي",
-                style: TextStyle(fontSize: 5.spa),
-              ),
-              leading: CircleAvatar(
-                radius: 2.5.vmin,
-                child: Icon(Icons.location_on_outlined, color: Colors.white,
-                    size: 3.8.vmin),
-                backgroundColor: ConstColors.darkBlue,
-              ),
-            ),
-            ListTile(
-              title: Text(
-                "09888544",
-                style: TextStyle(fontSize: 5.spa),
-              ),
-              leading: CircleAvatar(
-                radius: 2.5.vmin,
-                child: Icon(
-                    Icons.phone_outlined, color: Colors.white, size: 3.8.vmin),
-                backgroundColor: ConstColors.darkBlue,
-              ),
-            ),
-            ListTile(
-              title: Text(
-                "10/2/2025",
-                style: TextStyle(fontSize: 5.spa),
-              ),
-              leading: CircleAvatar(
-                radius: 2.5.vmin,
-                child: Icon(Icons.date_range_outlined, color: Colors.white,
-                    size: 3.8.vmin),
-                backgroundColor: ConstColors.darkBlue,
-              ),
-            ),
-            ListTile(
-              onTap: () =>
-                  SpecialtyPopup.specialityDialog(
-                      message: "أدخل المبلغ المدفوع :",
-                      onAdd: _addAmount,
-                      context: context,
-                      error: " الرجاء إدخال المبلغ",
-                      height: 33.vmin,
-                      width: 50.vmin,
-                      nextField: false
-                  ),
-              title: Text(
-                _amount,
-                style: TextStyle(fontSize: 5.spa),
-              ),
-              leading: CircleAvatar(
-                radius: 2.5.vmin,
-                child: Icon(Icons.monetization_on_outlined, color: Colors.white,
-                    size: 3.8.vmin),
-                backgroundColor: ConstColors.darkBlue,
-              ),
-              trailing: Icon(
-                Icons.edit,
-                color: ConstColors.darkBlue,
-                size: 3.8.vmin,
-              ),
-            ),
-            ListTile(
-              onTap: () => popup(),
-              title: Text(
-                "وصل التبرع",
-                style: TextStyle(fontSize: 5.spa),
-              ),
-              trailing: Icon(
-                Icons.ads_click_outlined,
-                color: ConstColors.darkBlue,
-                size: 3.8.vmin,
-              ),
-              leading: CircleAvatar(
-                radius: 2.5.vmin,
-                child: Icon(
-                    Icons.image_outlined, color: Colors.white, size: 3.8.vmin),
-                backgroundColor: ConstColors.darkBlue,
-              ),
-            ),
-            SizedBox(height: 2.vmin),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  ElevatedButton(
-                    onPressed: () {},
-                    child: Text(
-                      "قبول",
-                      style: TextStyle(
-                        color: Colors.green,
-                        fontSize: 5.spa,
-                        fontWeight: FontWeight.bold,
+              trailing: CircleAvatar(
+                    backgroundColor: Colors.grey.shade400,
+                    child: IconButton(
+                      onPressed: () {
+                        showDialog(
+                            context: Get.context!,
+                            builder: (_) => MyPopup3<DonorsController>(
+                                message: "هل أنت متأكد من حذف المريض ؟",
+                                onTap: () => controller.deleteDonor(donor.id)));},
+                      icon: Icon(
+                        Icons.delete,
+                        color: ConstColors.red,
+                        size: 3.5.vmin,
                       ),
                     ),
                   ),
-                  SizedBox(
-                    width: 8.vmin,),
-                  ElevatedButton(
-                    onPressed: () {},
-                    child: Text(
-                      "رفض",
-                      style: TextStyle(
-                        fontSize: 5.spa,
-                        color: Colors.red,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ],
               ),
+            Divider(
+              color: Colors.black,
+              indent: 2.vmin,
+              endIndent: 3.vmin,
             ),
-          ],
-        ),
+            PatientListTile(
+              title: "تاريخ الميلاد :",
+              trailing: donor.birthDate,
+            ),
+            PatientListTile(
+              title: "الجنس :",
+              trailing: donor.gender,
+            ),
+            PatientListTile(
+              title: "العنوان :",
+              trailing: donor.address,
+            ),
+            PatientListTile(
+              title: "الرقم الوطني :",
+              trailing: donor.nationalNumber,
+            ),
+            PatientListTile(
+              title: "رقم الموبايل :",
+              trailing: donor.phone,
+            ),
+            PatientListTile(
+              title: "البريد الإلكتروني :",
+              trailing: donor.email,
+            ),
+            PatientListTile(
+              title: "البلد :",
+              trailing: donor.country,
+            ),
+            PatientListTile(
+              title: "تاريخ الإضافة :",
+              trailing: donor.createdAt,
+            ),
+          ]),
       ),
     );
   }
-  String _amount = "1500ل.س";
-
-  void _addAmount(String value1,String value2) async {
-    //await StorageHelper().setAmount(value1, key: 'val');
-    setState(() {
-      _amount = "$value1\ل.س";
-    });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-  //  _loadAmount();
-  }
-
-  // void _loadAmount() async {
-  //   String? savedAmount = await StorageHelper().getAmount(key: 'val');
-  //   if (savedAmount != null) {
-  //     setState(() {
-  //       _amount = "$savedAmount\$";
-  //     });
-  //   }
-   }
-//TODO :: Controller for money
-
-
+}

@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/const/colors.dart';
 import 'package:web_project/core/core_component/app_button.dart';
-import 'package:web_project/core/core_component/my_popup.dart';
 import 'package:web_project/modules/auth/presentation/controllers/login/login_controller.dart';
 import '../components/auth_text_field.dart';
 import '../controllers/login/login_binding.dart';

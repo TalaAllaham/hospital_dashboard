@@ -40,7 +40,7 @@ class Doctor {
   final String bio;
   final String createdAt;
   final String updatedAt;
-  final String imageUrl;
+  final String? imageUrl;
   final Specialty specialty;
 
   Doctor({
@@ -92,4 +92,9 @@ class Doctor {
       specialty: Specialty.fromJson(json['specialty']),
     );
   }
+}
+class ShiftModel {
+  int? dayId;
+  String? from;
+  String? to;
 }

@@ -11,6 +11,8 @@ class Appointments {
   final String? updatedAt;
   final Doctor? doctor;
   final Patient? patient;
+  final Specialty? specialty;
+
 
   Appointments({
     required this.id,
@@ -24,7 +26,9 @@ class Appointments {
     required this.createdAt,
     required this.updatedAt,
     required this.doctor,
-    required this.patient});
+    required this.patient,
+    this.specialty});
+
 
   factory Appointments.fromJson(Map<String, dynamic> json) {
     return Appointments(
@@ -42,6 +46,7 @@ class Appointments {
     json['doctor'] != null ?  Doctor.fromJson(json['doctor']) : null,
     patient :
     json['patient'] != null ? Patient.fromJson(json['patient']) : null,
+    specialty : json['specialty'] != null ? Specialty.fromJson(json['specialty']) : null
     );
   }
 }
@@ -142,33 +147,32 @@ class Patient {
   String? createdAt;
   String? updatedAt;
 
-  Patient(
-      {required this.id,
-        required this.userId,
-        required this.firstName,
-        required this.fatherName,
-        required this.lastName,
-        required this.gender,
-        required this.birthDate,
-        required this.nationalNumber,
-        required this.address,
-        required this.phone,
-        required this.email,
-        required this.socialStatus,
-        required this.emergencyNum,
-        required this.insuranceCompany,
-        required this.insuranceNum,
-        required this.smoker,
-        required this.pregnant,
-        required this.bloodType,
-        required this.geneticDiseases,
-        required this.chronicDiseases,
-        required this.drugAllergy,
-        required this.lastOperations,
-        required this.presentMedicines,
-        required this.status,
-        required this.createdAt,
-        required this.updatedAt});
+  Patient({required this.id,
+    required this.userId,
+    required this.firstName,
+    required this.fatherName,
+    required this.lastName,
+    required this.gender,
+    required this.birthDate,
+    required this.nationalNumber,
+    required this.address,
+    required this.phone,
+    required this.email,
+    required this.socialStatus,
+    required this.emergencyNum,
+    required this.insuranceCompany,
+    required this.insuranceNum,
+    required this.smoker,
+    required this.pregnant,
+    required this.bloodType,
+    required this.geneticDiseases,
+    required this.chronicDiseases,
+    required this.drugAllergy,
+    required this.lastOperations,
+    required this.presentMedicines,
+    required this.status,
+    required this.createdAt,
+    required this.updatedAt});
 
   Patient.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -199,3 +203,19 @@ class Patient {
     updatedAt = json['updated_at'];
   }
 }
+
+  class Specialty {
+    int? id;
+    String? name;
+    String? createdAt;
+    String? updatedAt;
+
+    Specialty({this.id, this.name, this.createdAt, this.updatedAt});
+
+    Specialty.fromJson(Map<String, dynamic> json) {
+      id = json['id'];
+      name = json['name'];
+      createdAt = json['created_at'];
+      updatedAt = json['updated_at'];
+    }
+  }

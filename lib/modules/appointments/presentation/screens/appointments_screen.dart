@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
-import 'package:web_project/modules/appointments/data/model/appointment_model.dart';
 import 'package:web_project/modules/appointments/presentation/controllers/appointment_binding.dart';
 import 'package:web_project/modules/appointments/presentation/controllers/appointment_controller.dart';
 import 'package:web_project/modules/appointments/presentation/screens/add_appointment_screen.dart';
@@ -39,8 +38,7 @@ class AppointmentsScreen extends GetView<AppointmentController> {
                             initState: (state) {
                             WidgetsBinding.instance.addPostFrameCallback(
                             (_) => controller.appointments());},
-                            builder: (controller) =>
-                              controller.isLoading ?
+                            builder: (controller) => controller.isLoading ?
                               const Center(child: CircularProgressIndicator( color:ConstColors.darkBlue)) :
                               GridView.builder(
                               itemCount: controller.data!.length ,
@@ -50,7 +48,7 @@ class AppointmentsScreen extends GetView<AppointmentController> {
                                   childAspectRatio: 0.13.vmin,
                                 ),
                                 padding: EdgeInsets.all(2.vmin),
-                                itemBuilder: (context, i) => AppointmentContainer(controller.data![i] as Appointments),
+                                itemBuilder: (context, i) => AppointmentContainer(controller.data![i]),
                               )
                           ),
                           Positioned(

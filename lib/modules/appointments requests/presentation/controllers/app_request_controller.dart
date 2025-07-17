@@ -5,7 +5,7 @@ import '../../data/data_source/app_req_data_source.dart';
 
 class AppRequestController extends GetxController {
 
-  List<AppointmentsReq>? data;
+  List<AppointmentsReq>? data=[];
 
   bool isLoadingApp = false;
 

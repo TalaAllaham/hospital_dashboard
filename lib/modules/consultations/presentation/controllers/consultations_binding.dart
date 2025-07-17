@@ -5,6 +5,6 @@ class ConsultationsBinding extends Bindings {
 
   @override
   void dependencies() {
-    Get.put(ConsultationsController());
+    Get.lazyPut(()=>ConsultationsController());
   }
 }

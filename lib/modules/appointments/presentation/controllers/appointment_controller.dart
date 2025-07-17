@@ -4,7 +4,7 @@ import '../../data/model/appointment_model.dart';
 
 class AppointmentController extends GetxController {
 
-  List<Appointments>? data;
+  List<Appointments>? data =[];
 
   bool isLoading = false;
 

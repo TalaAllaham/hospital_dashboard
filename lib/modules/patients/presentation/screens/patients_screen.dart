@@ -38,7 +38,7 @@ class PatientsScreen extends GetView<PatientsController> {
                           initState: (state) {
                              WidgetsBinding.instance.addPostFrameCallback(
                              (_) => controller.patients());},
-                          builder: (_) => controller.isLoadingPatient?
+                          builder: (controller) => controller.isLoadingPatient?
                              const Center(child: CircularProgressIndicator(
                                color: ConstColors.darkBlue,
                              )): GridView.builder(

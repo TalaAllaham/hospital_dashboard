@@ -26,6 +26,7 @@ class AddDoctorScreen extends GetView<DoctorsController> {
         children: [
           MyDrawer(),
           GetBuilder<DoctorsController>(
+            init: DoctorsController(),
             builder: (controller) =>
             Expanded(
               flex: 4,
@@ -78,8 +79,7 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                       backgroundColor: Colors.white,
                                       child: IconButton(
                                         onPressed: () {
-
-controller.pickImage();
+                                          controller.pickImage();
                                         },
                                         icon: Icon(
                                           Icons.camera_alt,
@@ -106,12 +106,18 @@ controller.pickImage();
                                         MyDropdown(
                                           list: ["ذكر", "أنثى"],
                                           label: "الجنس",
-                                          onChanged: (val) => controller.genderCont.value = val,
+                                          onChanged: (val) => controller.genderCont.text = val,
                                         ),
                                         PatientTextField(label: "تاريخ الميلاد", controller: controller.birthDateCont),
                                         PatientTextField(label: "الرقم الوطني", controller: controller.nationalNumberCont),
                                         PatientTextField(label: "العنوان", controller: controller.addressCont),
                                         PatientTextField(label: "رقم الموبايل", controller: controller.phoneCont),
+                                        PatientTextField(label: "البريد الإلكتروني", controller: controller.emailCont),
+                                        PatientTextField(label: "كلمة المرور", controller: controller.passwordCont),
+                                        PatientTextField(label: "تأكيد كلمة المرور", controller: controller.confirmPasswordCont),
+                                        PatientTextField(label: "رقم الرخصة", controller: controller.licenseNumberCont),
+                                        PatientTextField(label: "سنوات الخبرة", controller: controller.experienceYearsCont),
+
                                       ],
                                     ),
                                   ),
@@ -123,13 +129,63 @@ controller.pickImage();
                                   Expanded(
                                     child: Column(
                                       children: [
-                                        PatientTextField(label: "البريد الإلكتروني", controller: controller.emailCont),
-                                        PatientTextField(label: "كلمة المرور", controller: controller.passwordCont),
-                                        PatientTextField(label: "تأكيد كلمة المرور", controller: controller.confirmPasswordCont),
-                                        PatientTextField(label: "رقم الرخصة", controller: controller.licenseNumberCont),
-                                        PatientTextField(label: "سنوات الخبرة", controller: controller.experienceYearsCont),
-                                        PatientTextField(label: "تكلفة الموعد", controller: controller.meetCostCont),
+                                         PatientTextField(label: "تكلفة الموعد", controller: controller.meetCostCont),
                                         PatientTextField(label: "نبذة", controller: controller.bioCont),
+                                        PatientTextField(
+                                          label: "عدد المناوبات",
+                                          controller: controller.shiftsCountCont,
+                                          onChanged: (val) {
+                                            controller.updateShiftsList();
+                                          },
+                                        ),
+                                        Obx(() => ListView.builder(
+                                          shrinkWrap: true,
+                                          physics: NeverScrollableScrollPhysics(),
+                                          itemCount: controller.shifts.length??0,
+                                          itemBuilder: (context, index) {
+                                            final shift = controller.shifts[index];
+                                            return Padding(
+                                              padding: EdgeInsets.symmetric(vertical: 1.vmin),
+                                              child: Container(
+                                                padding: EdgeInsets.all(2.vmin),
+                                                decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  borderRadius: BorderRadius.circular(2.vmin),
+                                                  border: Border.all(color: ConstColors.darkBlue),
+                                                ),
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    MyDropdown(
+                                                      label: "اليوم",
+                                                      list: controller.daysOfWeek.map((e) => e['name'] as String).toList(),
+                                                      onChanged: (val) {
+                                                        final day = controller.daysOfWeek.firstWhere((e) => e['name'] == val);
+                                                        shift.dayId = day['id'] as int;
+                                                      },
+                                                    ),
+                                                    SizedBox(height: 1.vmin),
+                                                    PatientTextField(
+                                                      label: "من",
+                                                      controller: TextEditingController(text: shift.from ?? ''),
+                                                      onChanged: (val) {shift.from = val;
+
+                                                        print(shift.from);} ,
+
+                                                    ),
+                                                    SizedBox(height: 1.vmin),
+                                                    PatientTextField(
+                                                      label: "إلى",
+                                                      controller: TextEditingController(text: shift.to ?? ''),
+                                                      onChanged: (val) => shift.to = val,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            );
+                                          },
+                                        )),
+
                                       ],
                                     ),
                                   ),

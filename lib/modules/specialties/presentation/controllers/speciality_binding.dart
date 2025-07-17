@@ -5,6 +5,6 @@ class SpecialityBinding extends Bindings {
 
   @override
   void dependencies() {
-    Get.put(SpecialityController());
+    Get.lazyPut(()=>SpecialityController());
   }
 }

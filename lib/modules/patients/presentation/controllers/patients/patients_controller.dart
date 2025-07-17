@@ -34,7 +34,7 @@ class PatientsController extends GetxController {
   final presentMedicinesCont = TextEditingController();
   final statueCont = TextEditingController();
 
-  List<Patient>? data;
+  List<Patient>? data =[];
 
    void initData({
     required String firstName,
@@ -149,10 +149,6 @@ class PatientsController extends GetxController {
   bool isLoading = false;
 
 
-  bool check() {
-    if (genderCont.text.isEmpty) return false;
-    return true;
-  }
 
   Future<void> storePatient() async {
     final smokerBool = smokerCont.text == "نعم" ? 0 : 1;

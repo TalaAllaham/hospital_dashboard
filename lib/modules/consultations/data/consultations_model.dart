@@ -1,34 +1,3 @@
-/*
-class ConsultationsModel {
-  int? status;
-  String? message;
-  List<Data>? data;
-
-  ConsultationsModel({this.status, this.message, this.data});
-
-  ConsultationsModel.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    message = json['message'];
-    if (json['data'] != null) {
-      data = <Data>[];
-      json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
-      });
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
-}
-*/
-
 class ConsultationsModel {
   int? id;
   int? specialtyId;
@@ -39,15 +8,14 @@ class ConsultationsModel {
   Patient? patient;
   Specialty? specialty;
 
-  ConsultationsModel(
-      {this.id,
-        this.specialtyId,
-        this.patientId,
-        this.question,
-        this.createdAt,
-        this.updatedAt,
-        this.patient,
-        this.specialty});
+  ConsultationsModel({this.id,
+    this.specialtyId,
+    this.patientId,
+    this.question,
+    this.createdAt,
+    this.updatedAt,
+    this.patient,
+    this.specialty});
 
   ConsultationsModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -61,23 +29,6 @@ class ConsultationsModel {
     specialty = json['specialty'] != null
         ? new Specialty.fromJson(json['specialty'])
         : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['specialty_id'] = this.specialtyId;
-    data['patient_id'] = this.patientId;
-    data['question'] = this.question;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    if (this.patient != null) {
-      data['patient'] = this.patient!.toJson();
-    }
-    if (this.specialty != null) {
-      data['specialty'] = this.specialty!.toJson();
-    }
-    return data;
   }
 }
 
@@ -166,36 +117,6 @@ class Patient {
     updatedAt = json['updated_at'];
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['user_id'] = this.userId;
-    data['first_name'] = this.firstName;
-    data['father_name'] = this.fatherName;
-    data['last_name'] = this.lastName;
-    data['gender'] = this.gender;
-    data['birth_date'] = this.birthDate;
-    data['national_number'] = this.nationalNumber;
-    data['address'] = this.address;
-    data['phone'] = this.phone;
-    data['email'] = this.email;
-    data['social_status'] = this.socialStatus;
-    data['emergency_num'] = this.emergencyNum;
-    data['insurance_company'] = this.insuranceCompany;
-    data['insurance_num'] = this.insuranceNum;
-    data['smoker'] = this.smoker;
-    data['pregnant'] = this.pregnant;
-    data['blood_type'] = this.bloodType;
-    data['genetic_diseases'] = this.geneticDiseases;
-    data['chronic_diseases'] = this.chronicDiseases;
-    data['drug_allergy'] = this.drugAllergy;
-    data['last_operations'] = this.lastOperations;
-    data['present_medicines'] = this.presentMedicines;
-    data['status'] = this.status;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    return data;
-  }
 }
 
 class Specialty {
@@ -211,14 +132,5 @@ class Specialty {
     name = json['name'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    return data;
   }
 }

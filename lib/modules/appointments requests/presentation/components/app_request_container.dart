@@ -36,7 +36,7 @@ class AppRequestContainer extends GetView<AppRequestController> {
                 "${appRequest.patient!.firstName} ${appRequest.patient!.fatherName} ${appRequest.patient!.lastName}",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp),
               ),
-              subtitle:  Text(appRequest!.createdAt!),
+              subtitle:  Text(appRequest.createdAt!),
               leading: CircleAvatar(
                 backgroundColor: ConstColors.darkBlue,
                 child: Icon(Icons.person, color: Colors.white, size: 3.8.vmin),
@@ -44,7 +44,7 @@ class AppRequestContainer extends GetView<AppRequestController> {
             ),
             Divider(color: Colors.black),
             PatientListTile(
-              title: " موعد عند الطبيب :",
+              title: "موعد عند الطبيب :",
               trailing:"${appRequest.doctor!.firstName} ${appRequest.doctor!.fatherName} ${appRequest.doctor!.lastName}",
             ),
             PatientListTile(

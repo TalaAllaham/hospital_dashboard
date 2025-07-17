@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../modules/appointments requests/presentation/screens/appointments_requests_screen.dart';
 import '../../modules/appointments/presentation/screens/add_appointment_screen.dart';
 import '../../modules/appointments/presentation/screens/appointments_screen.dart';
@@ -13,6 +12,7 @@ import '../../modules/doctors/presentation/screens/doctor_info_screen.dart';
 import '../../modules/doctors/presentation/screens/doctors_screen.dart';
 import '../../modules/doctors/presentation/screens/edit_doctor_screen.dart';
 import '../../modules/donors/presentation/screens/donors_screen.dart';
+import '../../modules/donors_cases/presentation/screens/donors_cases_screen.dart';
 import '../../modules/hospital/presentation/screens/about_hos_screen.dart';
 import '../../modules/patients/presentation/screens/add_patient_screen.dart';
 import '../../modules/patients/presentation/screens/edit_patient_screen.dart';
@@ -37,6 +37,7 @@ List<GetPage> pages = [
   CaseScreen.page,
   ConsultationsScreen.page,
   DonorsScreen.page,
+  DonorsCasesScreen.page,
   PatientInfoScreen.page,
   AddPatientScreen.page,
   AddDoctorScreen.page,

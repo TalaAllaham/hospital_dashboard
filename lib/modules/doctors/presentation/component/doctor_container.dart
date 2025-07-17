@@ -9,7 +9,7 @@ import '../../../patients/presentation/components/patient_list_tile.dart';
 import '../../data/model/doctors_model.dart';
 import '../controllers/doctors_controller.dart';
 
-class DoctorContainer extends StatelessWidget {
+class DoctorContainer extends GetView<DoctorsController> {
   const DoctorContainer({super.key,required this.doctor});
 
   final Doctor doctor;
@@ -19,7 +19,9 @@ class DoctorContainer extends StatelessWidget {
     return InkWell(
       hoverColor: ConstColors.grey,
       borderRadius: BorderRadius.circular(3.vmin),
-      onTap: () => Get.toNamed(DoctorInfoScreen.name),
+      onTap: () {
+        controller.doctor = doctor;
+        Get.toNamed(DoctorInfoScreen.name);},
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 3.vmin,vertical: 1.5.vmin),
         padding: EdgeInsets.all(1.5.vmin),
@@ -46,8 +48,10 @@ class DoctorContainer extends StatelessWidget {
                           CircleAvatar(
                             backgroundColor: Colors.grey.shade400,
                             child: IconButton(
-                                onPressed: () =>
-                                    Get.toNamed(DoctorInfoScreen.name),
+                                onPressed: () {
+                                  controller.doctor = doctor;
+                                  Get.toNamed(DoctorInfoScreen.name);
+                                },
                                 icon: Icon(
                                   Icons.remove_red_eye, color: Colors.black38,
                                   size: 3.5.vmin,)),
@@ -69,12 +73,11 @@ class DoctorContainer extends StatelessWidget {
                                         address: doctor.address,
                                         phone: doctor.phone,
                                         email: doctor.email,
-                                        //image: doctor.image,
                                         bio: doctor.bio,
-                                        experienceYears: doctor
-                                            .experienceYears!,
+                                        experienceYears: doctor.experienceYears,
                                         licenseNumber: doctor.licenseNumber,
-                                        meetCost: doctor.meetCost!
+                                        meetCost: doctor.meetCost,
+                                        image:  doctor.imageUrl ==null ? doctor.imageUrl : null
                                     );
                                     Get.toNamed(EditDoctorScreen.name);
                                   },

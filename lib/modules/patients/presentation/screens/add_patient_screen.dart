@@ -101,8 +101,6 @@ class AddPatientScreen extends GetView<PatientsController> {
                                               validator: (value) {
                                               if(value!.isEmpty)
                                                 return "هذا الحقل مطلوب !" ;
-                                              if(! value.isDateTime)
-                                                return "يجب أن يكون الحقل من الشكل يوم-شهر-سنة !";
                                             },),
                                           PatientTextField(
                                               label: "الرقم الوطني",
@@ -183,31 +181,26 @@ class AddPatientScreen extends GetView<PatientsController> {
                                       label: "حامل",
                                       onChanged: (val) => controller.pregnantCont.text = val,
                                     ) :SizedBox(),
-                                          MyDropdown(
-                                            list: ["فقر الدم المنجلي", "متلازمة داون", "لا يوجد"],
-                                            label: "أمراض وراثية",
-                                            onChanged: (val) => controller.geneticDiseaseCont.text = val,
-                                          ),
-                                          MyDropdown(
-                                            list: ["ضغط", "سكري", "لا يوجد"],
-                                            label: "أمراض مزمنة",
-                                            onChanged: (val) => controller.chronicDiseaseCont.text = val,
-                                          ),
-                                          MyDropdown(
-                                            list: ["بنسيلين", "لا يوجد"],
-                                            label: "مادة تحسسية",
-                                            onChanged: (val) => controller.drugAllergyCont.text = val,
-                                          ),
-                                          MyDropdown(
-                                            list: [ "لا يوجد"],
-                                            label: "عمليات سابقة",
-                                            onChanged: (val) => controller.lastOperationsCont.text = val,
-                                          ),
-                                          MyDropdown(
-                                            list: [ "لا يوجد"],
-                                            label: "أدوية حالية",
-                                            onChanged: (val) => controller.presentMedicinesCont.text = val,
-                                          ),
+                                         PatientTextField(
+                                             label: "الأمراض الوراثية",
+                                              hint: "متلازمة داون , فقر الدم الأنيميا",
+                                              controller: controller.geneticDiseaseCont),
+                                          PatientTextField(
+                                             label: "الأمراض المزمنة",
+                                              hint: "ضغط , سكري",
+                                              controller: controller.chronicDiseaseCont),
+                                          PatientTextField(
+                                             label: "مواد تحسسية",
+                                              hint: "بنسلين , مواد التخدير ",
+                                              controller: controller.drugAllergyCont),
+                                          PatientTextField(
+                                              label: "عمليات سابقة",
+                                              hint: "استئصال الزائدة الدودية , اسنئصال المرارة",
+                                              controller: controller.lastOperationsCont),
+                                          PatientTextField(
+                                             label: "الأدوية الحالية",
+                                              hint: "أوغمنتين , أسبيرين",
+                                              controller: controller.presentMedicinesCont),
                                           MyDropdown(
                                             list: ["موثوق", "غير موثوق"],
                                             label: "الحالة",

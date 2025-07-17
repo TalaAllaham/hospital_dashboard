@@ -5,11 +5,30 @@ import '../../../../core/core_component/my_snackbar.dart';
 import '../../data/model/doctors_model.dart';
 import 'dart:html' as html;
 import 'dart:typed_data';
+import 'package:dio/dio.dart' as dio; // تأكد من أنك مستورد هذه الحزمة
+import 'package:http_parser/http_parser.dart'; // لـ MediaType
 class DoctorsController extends GetxController {
 
   Doctor? doctor;
   Uint8List? imageBytes;
+  RxList<ShiftModel> shifts = <ShiftModel>[].obs;
 
+  final daysOfWeek = [
+    {'id': 1, 'name': 'الجمعة'},
+    {'id': 2, 'name': 'السبت'},
+    {'id': 3, 'name': 'الأحد'},
+    {'id': 4, 'name': 'الاثنين'},
+    {'id': 5, 'name': 'الثلاثاء'},
+    {'id': 6, 'name': 'الأربعاء'},
+    {'id': 7, 'name': 'الخميس'},
+  ];
+  void updateShiftsList() {
+    final count = int.tryParse(shiftsCountCont.text) ?? 0;
+    shifts.value = List.generate(
+      count.clamp(0, 7),
+          (index) => ShiftModel(),
+    );
+  }
   void pickImage() {
     html.FileUploadInputElement uploadInput = html.FileUploadInputElement();
     uploadInput.accept = 'image/*';
@@ -42,8 +61,9 @@ class DoctorsController extends GetxController {
   final  meetCostCont = TextEditingController();
   final  imageCont = TextEditingController();
   final  bioCont = TextEditingController();
+  final  shiftsCountCont = TextEditingController();
 
-  List<Doctor>? data;
+  List<Doctor>? data =[];
 
   void initData({
     required String firstName,
@@ -58,7 +78,7 @@ class DoctorsController extends GetxController {
     required String licenseNumber,
     required String experienceYears,
     required String meetCost,
-    //required String image,
+    required String? image,
     required String bio,
   }) {
     firstNameCont.text = firstName;
@@ -73,7 +93,7 @@ class DoctorsController extends GetxController {
     licenseNumberCont.text = licenseNumber;
     experienceYearsCont.text = experienceYears;
     meetCostCont.text = meetCost;
-    //imageCont.text = image;
+    imageCont.text = image ?? "";
     bioCont.text = bio;
     }
 
@@ -124,7 +144,58 @@ class DoctorsController extends GetxController {
     update();
   }
 
+  Future<void> storeDoctor() async {
+    try { final gen = genderCont.text == "ذكر" ? "male" : "female";
+      // تحويل الصورة إلى MultipartFile
+      final imageMultipart = imageBytes != null
+          ? await dio.MultipartFile.fromBytes(
+        imageBytes!,
+        filename: 'doctor_image.jpg',
+        contentType: MediaType('image', 'jpeg'),
+      )
+          : null;
 
+      // إنشاء الـ FormData
+      final dio.FormData formData = dio.FormData.fromMap({
+        "first_name": firstNameCont.text,
+        "father_name": fatherNameCont.text,
+        "last_name": lastNameCont.text,
+        "birth_date": birthDateCont.text,
+        "gender": gen,
+        "specialty_id":3,
+        "national_number": nationalNumberCont.text,
+        "address": addressCont.text,
+        "phone": phoneCont.text,
+        "email": emailCont.text,
+        "password": passwordCont.text,
+        "password_confirmation": confirmPasswordCont.text,
+        "license_number": licenseNumberCont.text,
+        "experience_years": experienceYearsCont.text,
+        "meet_cost": meetCostCont.text,
+        "bio": bioCont.text,
+        if (imageMultipart != null) "image": imageMultipart,
+      });
+
+      // إضافة المناوبات إلى الـ FormData بصيغة shifts[0][day_id] ...
+      for (int i = 0; i < shifts.length; i++) {
+        formData.fields.addAll([
+          MapEntry("shifts[$i][day_id]", shifts[i].dayId.toString()),
+          MapEntry("shifts[$i][from]", shifts[i].from.toString()),
+          MapEntry("shifts[$i][to]", shifts[i].to.toString()),
+        ]);
+      }
+
+      // إرسال البيانات
+      await DoctorsDataSource.storeDoctor(formData!);
+      MySnackBar.show(message: "تمت الإضافة بنجاح", color: Colors.green);
+      Get.back();
+    } catch (e) {
+      print("Error: $e");
+      MySnackBar.show(message: "فشل الإضافة: $e", color: Colors.red);
+    }
+  }
+
+  /*
   Future<void> storeDoctor() async {
     final data = {
       "first_name" : firstNameCont.text,
@@ -155,6 +226,7 @@ class DoctorsController extends GetxController {
       MySnackBar.show(message: " فشل الإضافة: $e", color: Colors.red);
     }
   }
+*/
 
   bool isLoadingDel = false;
   Future<void> deleteDoctor(int id) async {

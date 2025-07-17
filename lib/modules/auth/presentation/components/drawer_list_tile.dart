@@ -23,7 +23,7 @@ class MyListTile extends StatelessWidget {
       child: Container(
         color: isSelected ? Colors.white24 : Colors.transparent,
         child: ListTile(
-          leading: Icon(icon, color: Colors.white),
+          leading: Icon(icon, color: Colors.white,size: 3.7.vmin),
           title: Text(
             title,
             style: TextStyle(

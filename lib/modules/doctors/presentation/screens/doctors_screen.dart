@@ -18,9 +18,6 @@ class DoctorsScreen extends GetView<DoctorsController> {
     name: name,
     page: () => const DoctorsScreen(),
     binding: DoctorsBinding(),
-    //middlewares: [
-    //   LoginMiddleware(),
-    // ]
   );
 
   @override
@@ -41,8 +38,8 @@ class DoctorsScreen extends GetView<DoctorsController> {
                      initState: (state) {
                        WidgetsBinding.instance.addPostFrameCallback(
                        (_) => controller.doctors());},
-                         builder: (_) => controller.isLoadingDoctor?
-                      Center(child: CircularProgressIndicator(
+                         builder: (controller) => controller.isLoadingDoctor?
+                      const Center(child: CircularProgressIndicator(
                           color: ConstColors.darkBlue,
                        )):
                       GridView.builder(

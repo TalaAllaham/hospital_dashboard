@@ -68,7 +68,6 @@ class EditPatientScreen extends GetView<PatientsController> {
                                           hint: controller.genderCont.text,
                                           onChanged: (val) {
                                             controller.genderCont.text = val;
-                                            print("${controller.genderCont.text}");
                                             controller.update();
                                           },
                                         ),
@@ -121,36 +120,26 @@ class EditPatientScreen extends GetView<PatientsController> {
                                           onChanged: (val) => controller.pregnantCont.text = val,
                                         )
                                             : SizedBox(),
-                                        MyDropdown(
-                                          list: ["فقر الدم المنجلي", "متلازمة داون", "لا يوجد"],
-                                          label: "أمراض وراثية",
-                                          hint: controller.geneticDiseaseCont.text,
-                                          onChanged: (val) => controller.geneticDiseaseCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: ["ضغط", "سكري", "لا يوجد"],
-                                          label: "أمراض مزمنة",
-                                          hint: controller.chronicDiseaseCont.text,
-                                          onChanged: (val) => controller.chronicDiseaseCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: ["بنسيلين", "لا يوجد"],
-                                          label: "مادة تحسسية",
-                                          hint: controller.drugAllergyCont.text,
-                                          onChanged: (val) => controller.drugAllergyCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: ["لا يوجد"],
-                                          label: "عمليات سابقة",
-                                          hint: controller.lastOperationsCont.text,
-                                          onChanged: (val) => controller.lastOperationsCont.text = val,
-                                        ),
-                                        MyDropdown(
-                                          list: ["لا يوجد"],
-                                          label: "أدوية حالية",
-                                          hint: controller.presentMedicinesCont.text,
-                                          onChanged: (val) => controller.presentMedicinesCont.text = val,
-                                        ),
+                                        PatientTextField(
+                                            label: "الأمراض الوراثية",
+                                            hint: "متلازمة داون , فقر الدم الأنيميا",
+                                            controller: controller.geneticDiseaseCont),
+                                        PatientTextField(
+                                            label: "الأمراض المزمنة",
+                                            hint: "ضغط , سكري",
+                                            controller: controller.chronicDiseaseCont),
+                                        PatientTextField(
+                                            label: "مواد تحسسية",
+                                            hint: "بنسلين , مواد التخدير ",
+                                            controller: controller.drugAllergyCont),
+                                        PatientTextField(
+                                            label: "عمليات سابقة",
+                                            hint: "استئصال الزائدة الدودية , اسنئصال المرارة",
+                                            controller: controller.lastOperationsCont),
+                                        PatientTextField(
+                                            label: "الأدوية الحالية",
+                                            hint: "أوغمنتين , أسبيرين",
+                                            controller: controller.presentMedicinesCont),
                                         MyDropdown(
                                           list: ["موثوق", "غير موثوق"],
                                           label: "الحالة",
@@ -172,7 +161,11 @@ class EditPatientScreen extends GetView<PatientsController> {
                                 AppButton(
                                   text: "حفظ",
                                   onTap: ()  {
-                                    controller.patientUpdate(controller.patient!.id);
+                                    if (controller.patient != null) {
+                                      controller.patientUpdate(controller.patient!.id);
+                                    } else {
+                                      Get.snackbar("خطأ", "المريض غير موجود أو لم يتم تحميل بياناته بعد.");
+                                    }
                                   },
                                   width: 18.vmin,
                                 ),
