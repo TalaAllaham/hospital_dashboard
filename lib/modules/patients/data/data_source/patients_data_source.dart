@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:web_project/core/core_component/app_toast.dart';
 import 'package:web_project/core/network/api_helper.dart';
 import '../../../../core/const/const_api.dart';
 import '../../../../core/network/api_enum.dart';
@@ -16,8 +17,6 @@ class PatientsDataSource {
     );
     List<dynamic> data = response['data'];
     List<Patient> patients = data.map((e) => Patient.fromJson(e)).toList();
-    //log(response.data.length.toString());
-    //log(jsonEncode(response.data));
     return patients;
   }
 
@@ -39,19 +38,21 @@ class PatientsDataSource {
         method: RequestType.post,
         body: patientData
     );
-    //log(response.data.length.toString());
-    //log(jsonEncode(response.data));
   }
 
-  static Future<void> updatePatient(int id,Map<String,dynamic> patientData) async {
-    await apiHelper.sendRequest(context: Get.context!,
+  static Future<bool> updatePatient(int id,Map<String,dynamic> patientData) async {
+  final response =  await apiHelper.sendRequest(context: Get.context!,
         endPoint: ConstApi.updatePatient(id),
         method: RequestType.put,
         body: patientData
     );
-    //log(response.data.length.toString());
-    //log(jsonEncode(response.data));
+  if( response !=null){
+    AppToast.showToast(message: "مت العملية بنجاح");
+    Get.back();
+    return true;
   }
+  return false;
+    }
 
   static Future<void> deletePatient({required int id}) async =>
       await apiHelper.sendRequest(

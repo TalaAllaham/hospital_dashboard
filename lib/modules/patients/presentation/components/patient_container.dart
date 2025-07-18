@@ -21,7 +21,7 @@ class PatientContainer extends GetView<PatientsController> {
       borderRadius: BorderRadius.circular(3.vmin),
       onTap: () {
         controller.patient = patient;
-        Get.toNamed(PatientInfoScreen.name);
+        Get.toNamed(PatientInfoScreen.name,arguments: patient);
       },
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 1.5.vmin, vertical: 1.5.vmin),
@@ -75,8 +75,8 @@ class PatientContainer extends GetView<PatientsController> {
                               fatherName: patient.fatherName,
                               lastName: patient.lastName,
                               gender: patient.gender,
-                              birthDate: patient.birthDate, 
-                              nationalNumber: patient.nationalNumber, 
+                              birthDate: patient.birthDate,
+                              nationalNumber: patient.nationalNumber,
                               address: patient.address,
                               phone: patient.phone,
                               email: patient.email,
@@ -95,7 +95,7 @@ class PatientContainer extends GetView<PatientsController> {
                               status: patient.status
                           );
                           controller.patient = patient;
-                          Get.toNamed(EditPatientScreen.name);
+                          Get.toNamed(EditPatientScreen.name,arguments: patient);
                         } ,
                         icon: Icon(
                           Icons.edit,

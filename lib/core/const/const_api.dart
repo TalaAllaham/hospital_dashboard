@@ -1,7 +1,7 @@
 class ConstApi {
-  //20 api of 37 api
+  //25 api of 37 api
 
-  static const baseUrl= 'https://ae367e80e11f.ngrok-free.app';
+  static const baseUrl= 'https://2e4c79e9c567.ngrok-free.app';
 
   //Auth
   static const login = '/api/admin/login';
@@ -12,7 +12,7 @@ class ConstApi {
   static String patientInfo(int id) => '/api/admin/patients/$id';
   static const storePatient = '/api/admin/patients/store';
   static String deletePatient(int id) => '/api/admin/patients/delete/$id';
-  static String updatePatient(int id) => 'api/admin/patients/update/$id';
+  static String updatePatient(int id) => '/api/admin/patients/update/$id';
 
   //doctor
   static const doctors = '/api/admin/doctors/';
@@ -32,6 +32,9 @@ class ConstApi {
   //appointments
   static const appointments = '/api/admin/appointments/';
   static String deleteAppointment(int id) => '/api/admin/appointments/delete/$id';
+  static String updateAppointment(int id) => '/api/admin/appointments/update/$id';
+  static const storeAppointment = '/api/admin/appointments/store';
+
 
   //specialities
   static const specialities = '/api/admin/specialties/';

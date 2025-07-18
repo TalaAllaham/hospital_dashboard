@@ -8,7 +8,6 @@ class PatientsController extends GetxController {
 
     Patient? patient;
 
-
   final TextEditingController firstNameCont = TextEditingController();
   final fatherNameCont = TextEditingController();
   final lastNameCont = TextEditingController();
@@ -61,7 +60,7 @@ class PatientsController extends GetxController {
      required String status,
   }) {
      final smokerData=smoker=="1"?"نعم":"لا";
-     final pregnantBool = pregnant ==  0? "نعم" :"لا" ;
+     final pregnantBool = pregnant ==  0 ? "نعم" :"لا" ;
      final gen = gender == "male" ?  "ذكر": "أنثى";
     firstNameCont.text = firstName;
     fatherNameCont.text = fatherName;
@@ -141,7 +140,8 @@ class PatientsController extends GetxController {
     };
       isLoadingPatient2 = true;
       update();
-      await PatientsDataSource.updatePatient(patient!.id,data);
+     bool success = await PatientsDataSource.updatePatient(patient!.id,data);
+     if (success) patients();
       isLoadingPatient2 = false;
       update();
   }
@@ -187,7 +187,8 @@ class PatientsController extends GetxController {
       await PatientsDataSource.storePatient(data);
       isLoading = false;
       update();
-      MySnackBar.show(message: "تمت الإضافة بنجاح", color: Colors.green);
+      patients();
+      update();
       Get.back();
       update();
     }

@@ -61,7 +61,10 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                 size: 5.vmin,
                                 color: Colors.white,
                               )
-                                  : ExtendedImage(image: NetworkImage(model.imageUrl!)),
+                                  : Image.network(model.imageUrl!,headers: {
+                                'ngrok-skip-browser-warning': 'true',
+                                "Access-Control-Allow-Origin": "*"
+                              },)
                                 ),
                             Divider(
                               color: Colors.black,

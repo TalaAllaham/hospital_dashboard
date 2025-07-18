@@ -139,6 +139,7 @@ class ApiHelper {
         ),
         context,
       );
+      AppToast.showToast(message:"${e}" );
       return null;
     } on TimeoutException catch (e) {
       _handleNetworkError(
@@ -150,6 +151,7 @@ class ApiHelper {
         ),
         context,
       );
+      AppToast.showToast(message:"${e}" );
       return null;
     } catch (e, stackTrace) {
       _handleNetworkError(
@@ -161,6 +163,7 @@ class ApiHelper {
         ),
         context,
       );
+      AppToast.showToast(message:"${e}" );
       return null;
     }
   }
@@ -198,20 +201,18 @@ class ApiHelper {
       // Handle 401 Unauthorized
       String message = "انتهت صلاحية الجلسة، يرجى تسجيل الدخول مرة أخرى";
 
-      
 
-      // Clear all stored data
-      // await CacheHelper.clear();
-      // AppToast.showToast(message: message, color: ConstColors.red);
-      // Navigate to login screen
-      // Get.offAllNamed(AppRoute.login);
+
+      AppToast.showToast(message:"${response.data["message"]}" );
+       StorageHelper().removeToken();
+
       return null;
     } else {
       // Handle all other error status codes (400, 403, 404, 422, 500, etc.)
       String message = _getDefaultErrorMessage(response.statusCode!);
-
+      AppToast.showToast(message:"${response.data["message"]}" );
       // Try to extract message from response
-      try {
+      /*try {
         if (response.data is Map<String, dynamic>) {
           if (response.data['message'] != null) {
             message = response.data['message'];
@@ -254,7 +255,7 @@ class ApiHelper {
         }
       } catch (e) {
 
-      }
+      }*/
 
       // final error = NetworkError(
       //   type: _getNetworkErrorType(response.statusCode!),
