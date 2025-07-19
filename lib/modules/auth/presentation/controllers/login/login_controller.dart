@@ -8,7 +8,7 @@ class LoginController extends GetxController{
   final passwordController = TextEditingController();
 
 
-  bool isloading=false;
+  bool isloading = false;
   Future<void> loginFucation()async{
     isloading=true;
     update();
@@ -28,7 +28,4 @@ class LoginController extends GetxController{
     emailController.dispose();
     passwordController.dispose();
   }
-
-
-
 }

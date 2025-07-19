@@ -48,10 +48,7 @@ class AppointmentContainer extends StatelessWidget{
                         child: IconButton(
                           onPressed: () =>
                               Get.toNamed(EditAppointmentScreen.name, arguments: {
-                                'specialty': 'باطنية',
-                                'doctor': 'د. أحمد',
-                                'day': 'السبت',
-                                'time': '9:00 AM',
+                                "id" : appointments.id
                               }),
                           icon: Icon(
                             Icons.edit,

@@ -1,8 +1,79 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../doctors/data/data_source/doctors_data_source.dart';
+import '../../../doctors/data/model/doctors_model.dart' as doc;
+import '../../../patients/data/data_source/patients_data_source.dart';
+import '../../../patients/data/model/patient_model.dart'as pt;
+import '../../../specialties/data/data_source/speciality_data_source.dart';
+import '../../../specialties/data/model/speciality_model.dart';
 import '../../data/data_source/appointment_data_source.dart';
 import '../../data/model/appointment_model.dart';
 
 class AppointmentController extends GetxController {
+  List<SpecialityModel>? spil;
+  List<doc.Doctor>? doct;
+  List<pt.Patient>?      pat;
+  List<doc.Doctor>? filteredDoctors = [];
+  bool isLoadingData=false;
+  void onSpecialitySelected(String? id) {
+    selectedSpecialityId = id;
+    // فلترة الأطباء
+    filteredDoctors = doct
+        ?.where((doc) => doc.specialty.id.toString() == id)
+        .toList();
+    selectedDoctorId = null; // إلغاء الاختيار السابق
+    update();
+  }
+  String? selectedSpecialityId;
+  String? selectedDoctorId;
+  String? selectedPatientId;
+
+
+  List<DropdownMenuItem<String>> get specialityItems {
+    return spil?.map((s) {
+      return DropdownMenuItem(
+        value: s.id.toString(),
+        child: Text(s.name),
+      );
+    }).toList() ?? [];
+  }
+
+  List<DropdownMenuItem<String>> get patientData {
+    return pat?.map((s) {
+      return DropdownMenuItem(
+        value: s.id.toString(),
+        child: Text(s.firstName +s.lastName),
+      );
+    }).toList() ?? [];
+  }
+
+  List<DropdownMenuItem<String>> get doctorItems {
+    return filteredDoctors?.map((d) {
+      return DropdownMenuItem(
+        value: d.id.toString(),
+        child: Text("${d.firstName} ${d.lastName}"),
+      );
+    }).toList() ?? [];
+  }
+
+
+
+Future<void> GetAllData()async {
+               isLoadingData=true;
+               update();
+  spil=await SpecialityDataSource.getAllSpecialities();
+  doct =await DoctorsDataSource.getAllDoctors();
+  pat=await PatientsDataSource.getAllPatients();
+   isLoadingData=false;
+update();
+
+}
+
+
+  bool isUpdating = false;
+
+  // تحميل بيانات الموعد للعرض والتعديل
+
 
   List<Appointments>? data =[];
 
@@ -26,10 +97,5 @@ class AppointmentController extends GetxController {
     Get.back();
     appointments();
     update();
-  }
-
-  @override
-  void onInit() {
-    super.onInit();
   }
 }

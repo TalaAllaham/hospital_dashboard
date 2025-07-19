@@ -71,6 +71,8 @@ class PatientContainer extends GetView<PatientsController> {
                         onPressed: () {
                           final controller=Get.find<PatientsController>();
                           controller.initData(
+                            pass: patient.pass,
+                              confpass: patient.confpass,
                               firstName: patient.firstName,
                               fatherName: patient.fatherName,
                               lastName: patient.lastName,
@@ -92,7 +94,7 @@ class PatientContainer extends GetView<PatientsController> {
                               drugAllergy: patient.drugAllergy,
                               lastOperations: patient.lastOperations,
                               presentMedicines: patient.presentMedicines,
-                              status: patient.status
+                              status: patient.status,
                           );
                           controller.patient = patient;
                           Get.toNamed(EditPatientScreen.name,arguments: patient);

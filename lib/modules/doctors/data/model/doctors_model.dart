@@ -4,6 +4,7 @@ class Specialty {
   final String createdAt;
   final String updatedAt;
 
+
   Specialty({
     required this.id,
     required this.name,
@@ -42,6 +43,7 @@ class Doctor {
   final String updatedAt;
   final String? imageUrl;
   final Specialty specialty;
+  final List<ShiftModel> shifts;
 
   Doctor({
     required this.id,
@@ -65,6 +67,7 @@ class Doctor {
     required this.updatedAt,
     required this.imageUrl,
     required this.specialty,
+    required this.shifts,
   });
 
   factory Doctor.fromJson(Map<String, dynamic> json) {
@@ -90,11 +93,26 @@ class Doctor {
       updatedAt: json['updated_at'],
       imageUrl: json['image_url'],
       specialty: Specialty.fromJson(json['specialty']),
+      shifts: (json['shifts'] ?? [])
+          .map<ShiftModel>((e) => ShiftModel.fromJson(e))
+          .toList(),
     );
   }
 }
+
 class ShiftModel {
   int? dayId;
   String? from;
   String? to;
+
+  ShiftModel({this.dayId, this.from, this.to});
+
+  factory ShiftModel.fromJson(Map<String, dynamic> json) {
+    return ShiftModel(
+      dayId: json['day_id'],
+      from: json['from'],
+      to: json['to'],
+    );
+  }
 }
+

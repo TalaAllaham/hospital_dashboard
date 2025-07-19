@@ -7,8 +7,9 @@ import '../../../data/model/patient_model.dart';
 class PatientsController extends GetxController {
 
     Patient? patient;
+    final formKey = GlobalKey<FormState>();
 
-  final TextEditingController firstNameCont = TextEditingController();
+    final TextEditingController firstNameCont = TextEditingController();
   final fatherNameCont = TextEditingController();
   final lastNameCont = TextEditingController();
   final birthDateCont = TextEditingController();
@@ -58,6 +59,8 @@ class PatientsController extends GetxController {
      required String lastOperations,
      required String presentMedicines,
      required String status,
+     required String pass,
+     required String confpass,
   }) {
      final smokerData=smoker=="1"?"نعم":"لا";
      final pregnantBool = pregnant ==  0 ? "نعم" :"لا" ;
@@ -71,8 +74,8 @@ class PatientsController extends GetxController {
     addressCont.text = address ;
     phoneCont.text = phone;
     emailCont.text = email;
-    passwordCont.text = "" ;
-    confirmPasswordCont.text = "" ;
+    passwordCont.text = pass ;
+    confirmPasswordCont.text = confpass ;
     emergencyNumberCont.text = emergencyNum ;
     insuranceCompanyCont.text = insuranceCompany ;
     insuranceNumberCont.text = insuranceNum ;
@@ -181,7 +184,6 @@ class PatientsController extends GetxController {
       "status": statueCont.text,
       "social_status": socialStatusCont.text,
     };
-    try {
       isLoading = true;
       update();
       await PatientsDataSource.storePatient(data);
@@ -189,13 +191,7 @@ class PatientsController extends GetxController {
       update();
       patients();
       update();
-      Get.back();
-      update();
-    }
-    catch (e) {
-      print("Error: $e");
-      MySnackBar.show(message: " فشل الإضافة: $e", color: Colors.red);
-    }
+
   }
   bool isLoadingDel = false;
   Future<void> deletePatient(int id) async {
@@ -204,7 +200,6 @@ class PatientsController extends GetxController {
     await PatientsDataSource.deletePatient(id: id);
     isLoadingDel = false ;
     update();
-    Get.back();
     patients();
     update();
   }

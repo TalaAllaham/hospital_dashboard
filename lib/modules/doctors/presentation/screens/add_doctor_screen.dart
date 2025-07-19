@@ -141,7 +141,7 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                         Obx(() => ListView.builder(
                                           shrinkWrap: true,
                                           physics: NeverScrollableScrollPhysics(),
-                                          itemCount: controller.shifts.length??0,
+                                          itemCount: controller.shifts.length ??0,
                                           itemBuilder: (context, index) {
                                             final shift = controller.shifts[index];
                                             return Padding(
@@ -149,7 +149,7 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                               child: Container(
                                                 padding: EdgeInsets.all(2.vmin),
                                                 decoration: BoxDecoration(
-                                                  color: Colors.white,
+                                                  color: ConstColors.grey,
                                                   borderRadius: BorderRadius.circular(2.vmin),
                                                   border: Border.all(color: ConstColors.darkBlue),
                                                 ),
@@ -164,16 +164,12 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                                         shift.dayId = day['id'] as int;
                                                       },
                                                     ),
-                                                    SizedBox(height: 1.vmin),
                                                     PatientTextField(
                                                       label: "من",
                                                       controller: TextEditingController(text: shift.from ?? ''),
                                                       onChanged: (val) {shift.from = val;
-
                                                         print(shift.from);} ,
-
                                                     ),
-                                                    SizedBox(height: 1.vmin),
                                                     PatientTextField(
                                                       label: "إلى",
                                                       controller: TextEditingController(text: shift.to ?? ''),
@@ -185,7 +181,6 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                             );
                                           },
                                         )),
-
                                       ],
                                     ),
                                   ),

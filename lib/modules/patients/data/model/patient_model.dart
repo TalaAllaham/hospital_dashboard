@@ -25,8 +25,12 @@ class Patient {
   final String status;
   final String createdAt;
   final String updatedAt;
+  final String pass;
+  final String confpass;
 
   Patient({
+    required this.pass,
+    required this.confpass,
     required this.id,
     required this.user_id,
     required this.firstName,
@@ -57,32 +61,35 @@ class Patient {
 
   factory Patient.fromJson(Map<String, dynamic> json) {
     return Patient(
-      id: json['id'],
-      user_id: json['user_id'],
-      firstName: json['first_name'],
-      fatherName: json['father_name'],
-      lastName: json['last_name'],
-      gender: json['gender'],
-      birthDate: json['birth_date'],
-      nationalNumber: json['national_number'],
-      address: json['address'],
-      phone: json['phone'],
-      email: json['email'],
-      socialStatus: json['social_status'],
-      emergencyNum: json['emergency_num'],
-      insuranceCompany: json['insurance_company'],
-      insuranceNum: json['insurance_num'],
-      smoker: json['smoker'],
-      pregnant: json['pregnant'] ,
-      bloodType: json['blood_type'],
-      geneticDiseases: json['genetic_diseases'],
-      chronicDiseases: json['chronic_diseases'],
-      drugAllergy: json['drug_allergy'],
-      lastOperations: json['last_operations'],
-      presentMedicines: json['present_medicines'],
-      status: json['status'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
+      id: json['id'] ?? 0,
+      user_id: json['user_id'] ?? 0,
+      firstName: json['first_name'] ?? '',
+      fatherName: json['father_name'] ?? '',
+      lastName: json['last_name'] ?? '',
+      gender: json['gender'] ?? '',
+      birthDate: json['birth_date'] ?? '',
+      nationalNumber: json['national_number'] ?? '',
+      address: json['address'] ?? '',
+      phone: json['phone'] ?? '',
+      email: json['email'] ?? '',
+      socialStatus: json['social_status'] ?? '',
+      emergencyNum: json['emergency_num'] ?? '',
+      insuranceCompany: json['insurance_company'] ?? '',
+      insuranceNum: json['insurance_num'] ?? '',
+      smoker: json['smoker'] ?? 0,
+      pregnant: json['pregnant'] ?? 0,
+      bloodType: json['blood_type'] ?? '',
+      geneticDiseases: json['genetic_diseases'] ?? '',
+      chronicDiseases: json['chronic_diseases'] ?? '',
+      drugAllergy: json['drug_allergy'] ?? '',
+      lastOperations: json['last_operations'] ?? '',
+      presentMedicines: json['present_medicines'] ?? '',
+      status: json['status'] ?? '',
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
+      pass: json['password'] ?? '',
+      confpass: json['password_confirmation'] ?? '',
     );
   }
+
 }

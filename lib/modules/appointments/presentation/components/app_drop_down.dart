@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:flutter/material.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class AppDropdown extends StatelessWidget {
   final String? value;
   final String hint;
-  final List<String> items;
+  final List<DropdownMenuItem<String>> items;
   final void Function(String?) onChanged;
 
   const AppDropdown({
@@ -25,12 +27,7 @@ class AppDropdown extends StatelessWidget {
       style: TextStyle(fontSize: 6.5.spa, color: Colors.black),
       value: value,
       hint: Text(hint),
-      items: items
-          .map((item) => DropdownMenuItem(
-        value: item,
-        child: Text(item),
-      ))
-          .toList(),
+      items: items,
       onChanged: onChanged,
     );
   }

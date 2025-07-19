@@ -5,9 +5,11 @@ import '../../../../core/core_component/my_snackbar.dart';
 import '../../data/model/doctors_model.dart';
 import 'dart:html' as html;
 import 'dart:typed_data';
-import 'package:dio/dio.dart' as dio; // تأكد من أنك مستورد هذه الحزمة
-import 'package:http_parser/http_parser.dart'; // لـ MediaType
+import 'package:dio/dio.dart' as dio;
+import 'package:http_parser/http_parser.dart';
 class DoctorsController extends GetxController {
+
+
 
   Doctor? doctor;
   Uint8List? imageBytes;
@@ -185,7 +187,6 @@ class DoctorsController extends GetxController {
         ]);
       }
 
-      // إرسال البيانات
       await DoctorsDataSource.storeDoctor(formData!);
       MySnackBar.show(message: "تمت الإضافة بنجاح", color: Colors.green);
       Get.back();
@@ -194,39 +195,6 @@ class DoctorsController extends GetxController {
       MySnackBar.show(message: "فشل الإضافة: $e", color: Colors.red);
     }
   }
-
-  /*
-  Future<void> storeDoctor() async {
-    final data = {
-      "first_name" : firstNameCont.text,
-      "father_name" : fatherNameCont.text,
-      "last_name": lastNameCont.text,
-      "birth_date": birthDateCont.text,
-      "gender": genderCont.text,
-      "national_number": nationalNumberCont.text,
-      "address": addressCont.text,
-      "phone": phoneCont.text,
-      "email": emailCont.text,
-      "password": passwordCont.text,
-      "password_confirmation": confirmPasswordCont.text,
-      "licenseNumber": licenseNumberCont.text,
-      "experienceYears": experienceYearsCont.text,
-      "meetCost": meetCostCont.text,
-      "image": imageCont.text,
-      "bio": bioCont.text,
-    };
-
-    try {
-      await DoctorsDataSource.storeDoctor(data);
-      MySnackBar.show(message: "تمت الإضافة بنجاح", color: Colors.green);
-      Get.back();
-    }
-    catch (e) {
-      print("Error: $e");
-      MySnackBar.show(message: " فشل الإضافة: $e", color: Colors.red);
-    }
-  }
-*/
 
   bool isLoadingDel = false;
   Future<void> deleteDoctor(int id) async {

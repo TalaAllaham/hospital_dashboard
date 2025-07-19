@@ -94,8 +94,8 @@ class LoginScreen extends GetView<LoginController> {
                             if(value == null || value.isEmpty){
                               return 'كلمة المرور مطلوبة !';
                             }
-                            if(value.length < 6){
-                              return 'كلمة المرور يجب أن تكون على الأقل 6 أحرف !';
+                            if(value.length < 8){
+                              return 'كلمة المرور يجب أن تكون على الأقل 8 أحرف !';
                             }
                           },
                         ),
@@ -111,7 +111,6 @@ class LoginScreen extends GetView<LoginController> {
                               onTap:() async {
                                 if(formKey.currentState!.validate()) {
                                   await controller.loginFucation();
-                                //print(StorageHelper().token);
                                 }},
                               width: 110.vmin,
                             );

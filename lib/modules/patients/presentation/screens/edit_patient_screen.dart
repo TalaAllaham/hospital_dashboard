@@ -40,18 +40,18 @@ class EditPatientScreen extends GetView<PatientsController> {
                       icon: Icon(Icons.arrow_forward, size: 5.vmin, color: Colors.white),
                     ),
                   ),
-                  Expanded(
-                    child: Container(
-                      margin: EdgeInsets.all(2.vmin),
-                      padding: EdgeInsets.all(2.vmin),
-                      decoration: BoxDecoration(
-                        color: ConstColors.grey,
-                        borderRadius: BorderRadius.all(Radius.circular(3.vmin)),
-                        border: Border.all(width: .2.vmin, color: ConstColors.darkBlue),
-                      ),
-                      child: SingleChildScrollView(
-                        child: Form(
-                          key: formKey,
+                  Form(
+                    key: formKey,
+                    child: Expanded(
+                      child: Container(
+                        margin: EdgeInsets.all(2.vmin),
+                        padding: EdgeInsets.all(2.vmin),
+                        decoration: BoxDecoration(
+                          color: ConstColors.grey,
+                          borderRadius: BorderRadius.all(Radius.circular(3.vmin)),
+                          border: Border.all(width: .2.vmin, color: ConstColors.darkBlue),
+                        ),
+                        child: SingleChildScrollView(
                           child: Column(
                             children: [
                               Padding(
@@ -161,9 +161,27 @@ class EditPatientScreen extends GetView<PatientsController> {
                                             hint: controller.socialStatusCont.text,
                                             onChanged: (val) => controller.socialStatusCont.text = val,
                                           ),
-                                          PatientTextField(label: "رقم للطوارئ", controller: controller.emergencyNumberCont),
-                                          PatientTextField(label: "شركة التأمين", controller: controller.insuranceCompanyCont),
-                                          PatientTextField(label: "رقم التأمين", controller: controller.insuranceNumberCont),
+                                          PatientTextField(
+                                            label: "رقم للطوارئ",
+                                              controller: controller.emergencyNumberCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
+                                          PatientTextField(
+                                              label: "شركة التأمين",
+                                              controller: controller.insuranceCompanyCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
+                                          PatientTextField(
+                                              label: "رقم التأمين",
+                                              controller: controller.insuranceNumberCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
                                           MyDropdown(
                                             list: ["نعم", "لا"],
                                             label: "مدخن",
@@ -189,23 +207,43 @@ class EditPatientScreen extends GetView<PatientsController> {
                                           PatientTextField(
                                               label: "الأمراض الوراثية",
                                               hint: "متلازمة داون , فقر الدم الأنيميا",
-                                              controller: controller.geneticDiseaseCont),
+                                              controller: controller.geneticDiseaseCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
                                           PatientTextField(
                                               label: "الأمراض المزمنة",
                                               hint: "ضغط , سكري",
-                                              controller: controller.chronicDiseaseCont),
+                                              controller: controller.chronicDiseaseCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
                                           PatientTextField(
                                               label: "مواد تحسسية",
                                               hint: "بنسلين , مواد التخدير ",
-                                              controller: controller.drugAllergyCont),
+                                              controller: controller.drugAllergyCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
                                           PatientTextField(
                                               label: "عمليات سابقة",
                                               hint: "استئصال الزائدة الدودية , اسنئصال المرارة",
-                                              controller: controller.lastOperationsCont),
+                                              controller: controller.lastOperationsCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
                                           PatientTextField(
                                               label: "الأدوية الحالية",
                                               hint: "أوغمنتين , أسبيرين",
-                                              controller: controller.presentMedicinesCont),
+                                              controller: controller.presentMedicinesCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty)
+                                                return "هذا الحقل مطلوب !" ;
+                                            },),
                                           MyDropdown(
                                             list: ["موثوق", "غير موثوق"],
                                             label: "الحالة",
@@ -216,7 +254,7 @@ class EditPatientScreen extends GetView<PatientsController> {
                                       ),
                                     ),
                               ]),
-                        ),
+                                                  ),
                               SizedBox(height: 1.vmin),
                               controller.isLoadingPatient2
                                   ? CircularProgressIndicator(color: ConstColors.darkBlue)
@@ -242,10 +280,10 @@ class EditPatientScreen extends GetView<PatientsController> {
                               ),
                                   ],
                                 ),
-                              ),
+                            ),
                           ),
                         ),
-                      ),
+                  ),
                     ]),
                   ),
     ),
