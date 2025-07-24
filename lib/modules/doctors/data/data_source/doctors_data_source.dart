@@ -39,7 +39,6 @@ class DoctorsDataSource {
        method: RequestType.post,
        body2: formData,
      headers: {
-
        'Content-Type': 'multipart/form-data',
      },
      isFormData: true,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/core/core_component/formate_date.dart';
 import 'package:web_project/core/core_component/my_popup.dart';
 import 'package:web_project/modules/donors/data/donor_model.dart';
 import 'package:web_project/modules/patients/presentation/components/patient_list_tile.dart';
@@ -90,7 +91,7 @@ class DonorContainer extends GetView<DonorsController> {
             ),
             PatientListTile(
               title: "تاريخ الإضافة :",
-              trailing: donor.createdAt,
+              trailing: formatDate(donor.createdAt),
             ),
           ]),
       ),

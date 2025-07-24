@@ -5,6 +5,7 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/modules/doctors/presentation/controllers/doctors_binding.dart';
 import 'package:web_project/modules/doctors/presentation/controllers/doctors_controller.dart';
 import '../../../../core/const/colors.dart';
+import '../../../../core/core_component/formate_date.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../../../patients/presentation/components/patient_list_tile.dart';
 import '../../../../core/core_component/my_appbar.dart';
@@ -109,6 +110,14 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                           size: 6.5.spa,
                                           title: "رقم الرخصة :",
                                           trailing: model.licenseNumber),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "تاريخ الإضافة :",
+                                          trailing: formatDate(model.createdAt)),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "تاريخ التعديل :",
+                                          trailing: formatDate(model.updatedAt)),
                                     ],
                                   ),
                                 ),
@@ -121,40 +130,37 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                   ),
                                 ),
                                 Expanded(
-                                  child: Column(
-                                    children: [
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "أيام الدوام :",
-                                          trailing: ""),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "من الساعة :",
-                                          trailing: ""),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "إلى الساعة :",
-                                          trailing: ""),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "سنوات الخبرة :",
-                                          trailing: model.experienceYears),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "كلفة الموعد :",
-                                          trailing: model.meetCost),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "تاريخ الإضافة :",
-                                          trailing: model.createdAt),
-                                      PatientListTile(
-                                          size: 6.5.spa,
-                                          title: "نبذة :",
-                                          trailing: model.bio),
-                                      //TODO :: day from to shifts of doctor and image
-                                     ],
+                                  child: controller.shifts.isEmpty
+                                      ? Center(child: Text("لا توجد مناوبات"))
+                                      : ListView.builder(
+                                    itemCount: controller.shifts.length,
+                                    itemBuilder: (context, index) {
+                                      final shift = controller.shifts[index];
+                                      return Card(
+                                        margin: EdgeInsets.symmetric(vertical: 1.vmin),
+                                        child: Padding(
+                                          padding: EdgeInsets.all(1.vmin),
+                                          child: Column(
+                                            children: [
+                                              PatientListTile(
+                                                title: "اليوم :",
+                                                trailing: shift.dayId.toString(),
+                                              ),
+                                              PatientListTile(
+                                                title: "من الساعة :",
+                                                trailing: shift.from.toString(),
+                                              ),
+                                              PatientListTile(
+                                                title: "إلى الساعة :",
+                                                trailing: shift.to.toString(),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
-                                ),
+                                )
                               ],
                             ),
                         ]),

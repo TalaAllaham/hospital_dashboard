@@ -58,22 +58,19 @@ class AppointmentController extends GetxController {
 
 
 
-Future<void> GetAllData()async {
-               isLoadingData=true;
-               update();
+  Future<void> GetAllData()async {
+  isLoadingData=true;
+  update();
   spil=await SpecialityDataSource.getAllSpecialities();
   doct =await DoctorsDataSource.getAllDoctors();
   pat=await PatientsDataSource.getAllPatients();
-   isLoadingData=false;
-update();
+  isLoadingData=false;
+  update();
 
 }
 
 
   bool isUpdating = false;
-
-  // تحميل بيانات الموعد للعرض والتعديل
-
 
   List<Appointments>? data =[];
 

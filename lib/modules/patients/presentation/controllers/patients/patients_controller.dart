@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:web_project/core/core_component/my_snackbar.dart';
 import '../../../data/data_source/patients_data_source.dart';
 import '../../../data/model/patient_model.dart';
 
@@ -9,7 +8,7 @@ class PatientsController extends GetxController {
     Patient? patient;
     final formKey = GlobalKey<FormState>();
 
-    final TextEditingController firstNameCont = TextEditingController();
+  final TextEditingController firstNameCont = TextEditingController();
   final fatherNameCont = TextEditingController();
   final lastNameCont = TextEditingController();
   final birthDateCont = TextEditingController();
@@ -59,8 +58,6 @@ class PatientsController extends GetxController {
      required String lastOperations,
      required String presentMedicines,
      required String status,
-     required String pass,
-     required String confpass,
   }) {
      final smokerData=smoker=="1"?"نعم":"لا";
      final pregnantBool = pregnant ==  0 ? "نعم" :"لا" ;
@@ -74,8 +71,6 @@ class PatientsController extends GetxController {
     addressCont.text = address ;
     phoneCont.text = phone;
     emailCont.text = email;
-    passwordCont.text = pass ;
-    confirmPasswordCont.text = confpass ;
     emergencyNumberCont.text = emergencyNum ;
     insuranceCompanyCont.text = insuranceCompany ;
     insuranceNumberCont.text = insuranceNum ;

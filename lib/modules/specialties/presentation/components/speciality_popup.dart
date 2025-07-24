@@ -10,6 +10,7 @@ class SpecialtyPopup<T extends GetxController> extends StatelessWidget {
   final VoidCallback onTap;
 
    const SpecialtyPopup({
+     super.key,
     required this.message,
     required this.onTap
   });

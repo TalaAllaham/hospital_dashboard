@@ -17,22 +17,33 @@ class PatientListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textSize = size ?? 12.sp;
-    return ListTile(
-        title: Text(
-          title,
-          style: TextStyle(
-            color: ConstColors.darkBlue,
-            fontSize: textSize,
-            fontWeight: FontWeight.bold,
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 2.vmin, vertical: 1.vmin),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              color: ConstColors.darkBlue,
+              fontSize: textSize,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        trailing: Text(
-          trailing,
-          style: TextStyle(
-            fontSize: textSize,
-            color: Colors.black,
+          SizedBox(width: 2.vmin),
+          Expanded(
+            child: Text(
+              trailing,
+              style: TextStyle(
+                fontSize: textSize,
+                color: Colors.black,
+              ),
+              softWrap: true,
+              overflow: TextOverflow.visible,
+            ),
           ),
-        )
+        ],
+      ),
     );
   }
 }

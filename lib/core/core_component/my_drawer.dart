@@ -5,7 +5,7 @@ import 'package:web_project/modules/appointments/presentation/screens/appointmen
 import 'package:web_project/modules/consultations/presentation/screens/consultations_screen.dart';
 import 'package:web_project/modules/hospital/presentation/screens/about_hos_screen.dart';
 import '../../modules/appointments requests/presentation/screens/appointments_requests_screen.dart';
-import '../../modules/cases/presentation/screens/cases_screen.dart';
+import '../../modules/diseases/presentation/screens/diseases_screen.dart';
 import '../../modules/doctors/presentation/screens/doctors_screen.dart';
 import '../../modules/donors/presentation/screens/donors_screen.dart';
 import '../../modules/donors_cases/presentation/screens/donors_cases_screen.dart';
@@ -85,7 +85,7 @@ class MyDrawer extends StatelessWidget {
                     MyListTile(
                       title: 'حالات مرضية',
                       icon: Icons.medical_services_rounded,
-                      name: CaseScreen.name,
+                      name: DiseasesScreen.name,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/core/core_component/formate_date.dart';
 import 'package:web_project/modules/appointments%20requests/data/model/appointments_req_model.dart';
 import '../../../../core/const/colors.dart';
 import '../../../patients/presentation/components/patient_list_tile.dart';
 import '../controllers/app_request_controller.dart';
 
 class AppRequestContainer extends GetView<AppRequestController> {
- // final int index;
-  //final AppointmentRequest request;
+
   final List<String> days = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
   final AppointmentsReq appRequest;
 
@@ -36,7 +36,7 @@ class AppRequestContainer extends GetView<AppRequestController> {
                 "${appRequest.patient!.firstName} ${appRequest.patient!.fatherName} ${appRequest.patient!.lastName}",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp),
               ),
-              subtitle:  Text(appRequest.createdAt!),
+              subtitle:  Text(formatDate(appRequest.createdAt!)),
               leading: CircleAvatar(
                 backgroundColor: ConstColors.darkBlue,
                 child: Icon(Icons.person, color: Colors.white, size: 3.8.vmin),
@@ -52,53 +52,6 @@ class AppRequestContainer extends GetView<AppRequestController> {
               trailing: appRequest.specialty!.name!,
             ),
             SizedBox(height: 1.h),
-            // DropdownButtonFormField<String>(
-            //   value: selectedDay,
-            //   decoration: InputDecoration(labelText: 'اختر اليوم'),
-            //   items: days
-            //       .map((day) => DropdownMenuItem(value: day, child: Text(day)))
-            //       .toList(),
-            //   onChanged: (value) {
-            //     if (value != null) controller.setDay(index, value);
-            //   },
-            // ),
-            // SizedBox(height: 1.h),
-            // ElevatedButton(
-            //   onPressed: () async {
-            //     final picked = await showTimePicker(
-            //       context: context,
-            //       initialTime: TimeOfDay.now(),
-            //     );
-            //     if (picked != null) controller.setTime(index, picked);
-            //   },
-            //   child: Text(selectedTime == null
-            //       ? 'اختر الوقت'
-            //       : 'الوقت: ${selectedTime.format(context)}'),
-            // ),
-            // SizedBox(height: 2.h),
-            // ElevatedButton(
-            //   onPressed: () async {
-            //     final picked = await showDatePicker(
-            //       context: context,
-            //       initialDate: DateTime.now(),
-            //       firstDate: DateTime.now(),
-            //       lastDate: DateTime.now(),
-            //     );
-            //   },
-            //   child: Text(selectedTime == null
-            //       ? 'اختر الوقت'
-            //       : 'الوقت: ${selectedTime.format(context)}'),
-            // ),
-            // Center(
-            //   child: ElevatedButton(
-            //     onPressed: () {
-            //       final day = selectedDay ?? 'غير محدد';
-            //       final time = selectedTime?.format(context) ?? 'غير محدد';
-            //       Get.snackbar('تم الحفظ', 'اليوم: $day - الوقت: $time');
-            //     },
-            //     child: Text("تأكيد الموعد"),
-            //   ),
-           // )
           ],
         ),
       );

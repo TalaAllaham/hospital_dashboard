@@ -9,11 +9,10 @@ import 'package:dio/dio.dart' as dio;
 import 'package:http_parser/http_parser.dart';
 class DoctorsController extends GetxController {
 
-
-
   Doctor? doctor;
   Uint8List? imageBytes;
   RxList<ShiftModel> shifts = <ShiftModel>[].obs;
+
 
   final daysOfWeek = [
     {'id': 1, 'name': 'الجمعة'},
@@ -113,11 +112,11 @@ class DoctorsController extends GetxController {
   Future<void> doctorInfo(int id) async {
     isLoadingDoctor = true;
     update();
-    await DoctorsDataSource.getDoctorInfo(doctor!.id);
+   var response = await DoctorsDataSource.getDoctorInfo(doctor!.id);
     isLoadingDoctor = false;
+    shifts.value = response.shifts;
     update();
   }
-
 
   bool isLoadingDoctor2 = false ;
 

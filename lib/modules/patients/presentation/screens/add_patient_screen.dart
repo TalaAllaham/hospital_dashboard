@@ -140,7 +140,8 @@ class AddPatientScreen extends GetView<PatientsController> {
                                                 return "هذا الحقل مطلوب !" ;
                                               if(value.length < 8)
                                                 return "كلمة المرور يجب أن تكون على الأقل ٨ محارف !";
-                                            },),
+                                            },
+                                              ),
                                           PatientTextField(
                                           label: "تأكيد كلمة المرور",
                                           controller: controller.confirmPasswordCont,
@@ -149,7 +150,8 @@ class AddPatientScreen extends GetView<PatientsController> {
                                                 return "هذا الحقل مطلوب !" ;
                                               if(value != controller.passwordCont.text)
                                                 return "كلمة المرور غير متطابقة !";
-                                            },),
+                                            },
+                                              ),
                                           MyDropdown(
                                             list: ["أعزب", "متزوج"],
                                             label: "الحالة الاجتماعية",

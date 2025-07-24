@@ -1,20 +1,20 @@
 class ConstApi {
-  //25 api of 37 api
+  //29 api of 37 api
 
-  static const baseUrl= 'https://ad75c135e20f.ngrok-free.app';
+  static const baseUrl= 'https://319090136685.ngrok-free.app';
 
   //Auth
   static const login = '/api/admin/login';
   static const logout = '/api/admin/logout';
 
-  //patient
+  //patients
   static const patients = '/api/admin/patients/';
   static String patientInfo(int id) => '/api/admin/patients/$id';
   static const storePatient = '/api/admin/patients/store';
   static String deletePatient(int id) => '/api/admin/patients/delete/$id';
   static String updatePatient(int id) => '/api/admin/patients/update/$id';
 
-  //doctor
+  //doctors
   static const doctors = '/api/admin/doctors/';
   static String doctorInfo(int id) => '/api/admin/doctors/$id';
   static const storeDoctor = '/api/admin/doctors/store';
@@ -42,10 +42,15 @@ class ConstApi {
   static String updateSpeciality(int id) => '/api/admin/specialties/update/$id';
   static const storeSpeciality = '/api/admin/specialties/store';
 
-  //donors_cases
+  //donors
   static const donors = '/api/admin/donors/';
   static String deleteDonor(int id) => '/api/admin/donors/delete/$id';
 
+  //diseases
+  static const diseases = '/api/admin/diseases/';
+  static String diseaseInfo(int id) => '/api/admin/diseases/$id';
+  static String deleteDisease(int id) => '/api/admin/diseases/delete/$id';
+  static String updateDisease(int id) => '/api/admin/diseases/update/$id';
 
 
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/core/core_component/formate_date.dart';
 import 'package:web_project/core/core_component/my_popup.dart';
 import 'package:web_project/modules/patients/presentation/components/patient_list_tile.dart';
 import 'package:web_project/modules/patients/presentation/screens/edit_patient_screen.dart';
@@ -71,8 +72,6 @@ class PatientContainer extends GetView<PatientsController> {
                         onPressed: () {
                           final controller=Get.find<PatientsController>();
                           controller.initData(
-                            pass: patient.pass,
-                              confpass: patient.confpass,
                               firstName: patient.firstName,
                               fatherName: patient.fatherName,
                               lastName: patient.lastName,
@@ -131,10 +130,6 @@ class PatientContainer extends GetView<PatientsController> {
                 indent: 2.vmin,
                 endIndent: 3.vmin,
               ),
-              // PatientListTile(
-              //   title: "الجنس :",
-              //   trailing: patient.gender,
-              // ),
               PatientListTile(
                 title: "تاريخ الميلاد :",
                 trailing: patient.birthDate,
@@ -157,7 +152,7 @@ class PatientContainer extends GetView<PatientsController> {
               ),
               PatientListTile(
                 title: "تاريخ الإضافة :",
-                trailing: patient.createdAt,
+                trailing: formatDate(patient.createdAt),
               ),
               PatientListTile(
                 title: "الحالة :",

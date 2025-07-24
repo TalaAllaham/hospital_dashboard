@@ -93,7 +93,7 @@ class Doctor {
       updatedAt: json['updated_at'],
       imageUrl: json['image_url'],
       specialty: Specialty.fromJson(json['specialty']),
-      shifts: (json['shifts'] ?? [])
+      shifts: (json['shifts'])
           .map<ShiftModel>((e) => ShiftModel.fromJson(e))
           .toList(),
     );

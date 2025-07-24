@@ -5,6 +5,7 @@ import 'package:web_project/core/core_component/my_appbar.dart';
 import 'package:web_project/modules/patients/presentation/controllers/patients/patients_binding.dart';
 import 'package:web_project/modules/patients/presentation/controllers/patients/patients_controller.dart';
 import '../../../../core/const/colors.dart';
+import '../../../../core/core_component/formate_date.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../components/patient_list_tile.dart';
 
@@ -164,11 +165,11 @@ class PatientInfoScreen extends GetView<PatientsController> {
                           PatientListTile(
                               size: 6.5.spa,
                           title: "تاريخ الإضافة :",
-                          trailing: model.createdAt),
+                          trailing: formatDate(model.createdAt)),
                           PatientListTile(
                               size: 6.5.spa,
-                          title: "تاريخ التحديث :",
-                          trailing: model.updatedAt),
+                          title: "تاريخ التعديل :",
+                          trailing: formatDate(model.updatedAt)),
                           PatientListTile(
                               size: 6.5.spa,
                           title: "الحالة :",

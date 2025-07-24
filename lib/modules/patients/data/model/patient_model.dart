@@ -25,12 +25,8 @@ class Patient {
   final String status;
   final String createdAt;
   final String updatedAt;
-  final String pass;
-  final String confpass;
 
   Patient({
-    required this.pass,
-    required this.confpass,
     required this.id,
     required this.user_id,
     required this.firstName,
@@ -87,8 +83,6 @@ class Patient {
       status: json['status'] ?? '',
       createdAt: json['created_at'] ?? '',
       updatedAt: json['updated_at'] ?? '',
-      pass: json['password'] ?? '',
-      confpass: json['password_confirmation'] ?? '',
     );
   }
 

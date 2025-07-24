@@ -190,8 +190,11 @@ class ApiHelper {
     if (response.statusCode == 200 ||
         response.statusCode == 201 ||
         response.statusCode == 204) {
-      final data =
-          response.data is String ? json.decode(response.data) : response.data;
+
+      if (response.statusCode == 204) {
+        return true as T?;
+      }
+      final data = response.data is String ? json.decode(response.data) : response.data;
 
       if (fromJson != null) {
         return fromJson(data);
@@ -200,8 +203,6 @@ class ApiHelper {
     } else if (response.statusCode == 401) {
       // Handle 401 Unauthorized
       String message = "انتهت صلاحية الجلسة، يرجى تسجيل الدخول مرة أخرى";
-
-
 
       AppToast.showToast(message:"${response.data["message"]}" );
        StorageHelper().removeToken();

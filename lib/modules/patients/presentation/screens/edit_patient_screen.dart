@@ -128,23 +128,6 @@ class EditPatientScreen extends GetView<PatientsController> {
                                                 return "هذا الحقل مطلوب !" ;
                                             },
                                           ),
-                                          PatientTextField(
-                                            label: "كلمة المرور",
-                                            controller: controller.passwordCont,
-                                            validator: (value) {
-                                              if (value!.isEmpty)
-                                                return "هذا الحقل مطلوب !" ;
-                                              if(value.length < 8)
-                                                return "كلمة المرور يجب أن تكون على الأقل ٨ محارف !";
-                                             },),
-                                          PatientTextField(
-                                            label: "تأكيد كلمة المرور",
-                                            controller: controller.confirmPasswordCont,
-                                            validator: (value) {
-                                              if (value!.isEmpty)
-                                                return "هذا الحقل مطلوب !" ;
-                                             if(value != controller.passwordCont.text)
-                                                return "كلمة المرور غير متطابقة !";},),
                                     ]),
                                      ),
                                     SizedBox(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/core/core_component/formate_date.dart';
 import 'package:web_project/core/core_component/my_popup.dart';
 import 'package:web_project/modules/doctors/presentation/screens/doctor_info_screen.dart';
 import 'package:web_project/modules/doctors/presentation/screens/edit_doctor_screen.dart';
@@ -50,7 +51,7 @@ class DoctorContainer extends GetView<DoctorsController> {
                                   child: IconButton(
                                       onPressed: () {
                                         controller.doctor = doctor;
-                                        Get.toNamed(DoctorInfoScreen.name);
+                                        Get.toNamed(DoctorInfoScreen.name,arguments: doctor);
                                       },
                                       icon: Icon(
                                         Icons.remove_red_eye, color: Colors.black38,
@@ -126,30 +127,9 @@ class DoctorContainer extends GetView<DoctorsController> {
                             title: "البريد الإلكتروني :",
                             trailing: doctor.email
                         ),
-                        ListView.builder(
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            itemCount: controller.shifts.length,
-                            itemBuilder: (context, index) {
-                              final shift = controller.shifts[index];
-                              return Column(
-                                children: [
-                                  PatientListTile(
-                                      title: "اليوم :",
-                                      trailing: shift.dayId.toString()
-                                  ),
-                                  PatientListTile(
-                                      title: "من الساعة :",
-                                      trailing: shift.from.toString()
-                                  ), PatientListTile(
-                                      title: "إلى الساعة :",
-                                      trailing: shift.to.toString()
-                                  ),
-                                ],);
-                            }),
                         PatientListTile(
                           title: "تاريخ الإضافة :",
-                          trailing: doctor.createdAt,
+                          trailing: formatDate(doctor.createdAt),
                         ),
                       ]);
                 })));

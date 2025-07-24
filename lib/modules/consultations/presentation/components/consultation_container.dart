@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/core/core_component/formate_date.dart';
 import 'package:web_project/modules/consultations/data/consultations_model.dart';
 import 'package:web_project/modules/consultations/presentation/controllers/consultations_controller.dart';
 import '../../../../core/const/colors.dart';
@@ -65,7 +66,7 @@ class ConsultationContainer extends StatelessWidget {
               color: Colors.black,
             ),
             PatientListTile(
-            trailing: consultation.createdAt!, title: '',
+            trailing: formatDate(consultation.createdAt!), title: '',
             ),
             ListTile(
               title: Text("الاستشارة :",

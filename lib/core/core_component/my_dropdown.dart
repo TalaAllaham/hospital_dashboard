@@ -9,6 +9,7 @@ class MyDropdown extends StatefulWidget {
     required this.label,
     required this.onChanged,
     this.hint,
+    this.size
 
   });
 
@@ -16,6 +17,7 @@ class MyDropdown extends StatefulWidget {
   final String label;
   final dynamic onChanged;
   final String? hint;
+  final double? size;
 
 
   @override
@@ -34,7 +36,7 @@ class _MyDropdownState extends State<MyDropdown> {
           widget.label,
           style: TextStyle(
             color: ConstColors.darkBlue,
-            fontSize: 14.sp,
+            fontSize: widget.size ?? 14.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
