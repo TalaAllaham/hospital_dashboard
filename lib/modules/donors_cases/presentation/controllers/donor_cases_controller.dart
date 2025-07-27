@@ -18,7 +18,8 @@ class DonorCasesController extends GetxController {
     required int amount,
     required String status,
   }) {
-    statusCont.text = status == "accepted" ? "مقبول" : "في الإنتظار";
+    statusCont.text = status == "accepted" ? "مقبول" :
+    statusCont.text = status == "rejected" ? "مرفوض" : "في الإنتظار";
     amountCont.text = amount.toString();
   }
 
