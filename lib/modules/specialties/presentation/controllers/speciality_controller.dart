@@ -3,9 +3,6 @@ import 'package:get/get.dart';
 import 'package:web_project/modules/specialties/data/data_source/speciality_data_source.dart';
 import 'package:web_project/modules/specialties/data/model/speciality_model.dart';
 
-import '../../../../core/core_component/my_snackbar.dart';
-
-
 class SpecialityController extends GetxController {
 
   final formKey = GlobalKey<FormState>();

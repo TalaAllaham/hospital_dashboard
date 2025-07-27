@@ -22,9 +22,9 @@ class AddAppointmentScreen extends GetView<AppointmentController> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<AppointmentController>(
-      init:AppointmentController() ,
+      init: AppointmentController() ,
       initState: (state) {
-controller.GetAllData();
+       controller.GetAllData();
       },
       builder:(controller) =>  Scaffold(
         body:

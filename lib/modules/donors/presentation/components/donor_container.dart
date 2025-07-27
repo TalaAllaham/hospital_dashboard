@@ -46,7 +46,7 @@ class DonorContainer extends GetView<DonorsController> {
                         showDialog(
                             context: Get.context!,
                             builder: (_) => MyPopup3<DonorsController>(
-                                message: "هل أنت متأكد من حذف المريض ؟",
+                                message: "هل أنت متأكد من حذف المتبرع ؟",
                                 onTap: () => controller.deleteDonor(donor.id)));},
                       icon: Icon(
                         Icons.delete,

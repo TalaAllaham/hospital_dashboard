@@ -23,7 +23,7 @@ class PatientInfoScreen extends GetView<PatientsController> {
 
   @override
   Widget build(BuildContext context) {
-     var model = controller.patient!;
+    var model = controller.patient!;
     return Scaffold(
        body: Row(
         children: [
@@ -77,23 +77,23 @@ class PatientInfoScreen extends GetView<PatientsController> {
                                 size: 6.5.spa,
                                 title: "الجنس :",
                                 trailing: model.gender == "male" ? "ذكر" : "أنثى"),
-                              PatientListTile(
+                            PatientListTile(
                                   size: 6.5.spa,
                                   title: "تاريخ الميلاد :",
                                   trailing: model.birthDate),
-                              PatientListTile(
+                            PatientListTile(
                                   size: 6.5.spa,
                                   title: "الرقم الوطني :",
                                   trailing: model.nationalNumber),
-                              PatientListTile(
+                            PatientListTile(
                                   size: 6.5.spa,
                                   title: "العنوان :",
                                   trailing: model.address),
-                              PatientListTile(
+                            PatientListTile(
                                   size: 6.5.spa,
                                   title: "رقم الهاتف :",
                                   trailing: model.phone),
-                              PatientListTile(
+                            PatientListTile(
                                   size: 6.5.spa,
                                   title: "البريد الإلكتروني :",
                                   trailing: model.email),

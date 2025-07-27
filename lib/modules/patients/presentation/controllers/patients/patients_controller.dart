@@ -99,7 +99,7 @@ class PatientsController extends GetxController {
   Future<void> patientInfo(int id) async {
     isLoadingPatient = true;
     update();
-    await PatientsDataSource.getPatientInfo(patient!.id);
+    await PatientsDataSource.getPatientInfo(id);
     isLoadingPatient = false;
     update();
   }
@@ -138,7 +138,7 @@ class PatientsController extends GetxController {
     };
       isLoadingPatient2 = true;
       update();
-     bool success = await PatientsDataSource.updatePatient(patient!.id,data);
+     bool success = await PatientsDataSource.updatePatient(id,data);
      if (success) patients();
       isLoadingPatient2 = false;
       update();

@@ -56,7 +56,7 @@ class PatientContainer extends GetView<PatientsController> {
                       child: IconButton(
                         onPressed: () {
                           controller.patient=patient;
-                          Get.toNamed(PatientInfoScreen.name);
+                          Get.toNamed(PatientInfoScreen.name,arguments: patient);
                         } ,
                         icon: Icon(
                           Icons.remove_red_eye,

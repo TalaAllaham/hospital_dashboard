@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../core/core_component/app_toast.dart';
 import '../../data/diseases_data_source.dart';
 import '../../data/diseases_model.dart';
 
@@ -38,7 +37,7 @@ class DiseasesController extends GetxController {
   Future<void> diseaseInfo(int id) async {
     isLoadingDisease = true;
     update();
-    var response = await DiseasesDataSource.getDiseaseInfo(disease!.id!);
+    var response = await DiseasesDataSource.getDiseaseInfo(id);
     isLoadingDisease = false;
     update();
   }
@@ -52,17 +51,14 @@ class DiseasesController extends GetxController {
       "donation_status" : donationStatusCont.text,
       "is_shown" : shown
     };
-    isLoadingDisease2 = true;
-    update();
-    try {
-      await DiseasesDataSource.updateDisease(disease!.id!, data);
+      isLoadingDisease2 = true;
+      update();
+      await DiseasesDataSource.updateDisease(id, data);
       diseases();
       isLoadingDisease2 = false;
       update();
-    } catch (e) {
-      AppToast.showToast(message: "حدث خطأ أثناء التعديل: $e");
     }
-  }
+
 
   bool isLoadingDel = false;
   Future<void> deleteDisease(int id) async {

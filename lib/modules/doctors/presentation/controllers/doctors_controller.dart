@@ -112,7 +112,7 @@ class DoctorsController extends GetxController {
   Future<void> doctorInfo(int id) async {
     isLoadingDoctor = true;
     update();
-   var response = await DoctorsDataSource.getDoctorInfo(doctor!.id);
+   var response = await DoctorsDataSource.getDoctorInfo(id);
     isLoadingDoctor = false;
     shifts.value = response.shifts;
     update();
@@ -140,7 +140,7 @@ class DoctorsController extends GetxController {
     };
     isLoadingDoctor2 = true;
     update();
-    await DoctorsDataSource.updateDoctor(doctor!.id,data);
+    await DoctorsDataSource.updateDoctor(id,data);
     isLoadingDoctor2 = false;
     update();
   }

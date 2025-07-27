@@ -2,17 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
+import 'package:web_project/modules/donors_cases/presentation/controllers/donor_cases_binding.dart';
+import 'package:web_project/modules/donors_cases/presentation/controllers/donor_cases_controller.dart';
+import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../components/donor_case_container.dart';
 
-class DonorsCasesScreen extends StatelessWidget {
+class DonorsCasesScreen extends GetView<DonorCasesController>{
   const  DonorsCasesScreen({super.key});
 
   static const name="/donors_cases";
   static final page = GetPage(
     name: name,
     page: () => const DonorsCasesScreen(),
-    //binding: LoginBinding(),
+    binding: DonorCasesBinding(),
   );
   @override
   Widget build(BuildContext context) {
@@ -26,17 +29,22 @@ class DonorsCasesScreen extends StatelessWidget {
                   children: [
                     MyAppbar(text: "حالات التبرع"),
                     Expanded(
-                      child: GridView.builder(
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              childAspectRatio: 0.1.vmin),
-                          itemCount: 10,
-                          itemBuilder: (context, i) => DonorCaseContainer()),
-                    ),
-                  ],
-                ),
-              ),
-            ])
-    );
+                    child: GetBuilder<DonorCasesController>(
+                      initState: (state) {
+                        WidgetsBinding.instance.addPostFrameCallback(
+                                (_) => controller.donations());},
+                        builder: (controller) => controller.isLoadingDonation ?
+                        const Center(child: CircularProgressIndicator(
+                        color: ConstColors.darkBlue)) :
+                    GridView.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    childAspectRatio: 0.11.vmin),
+                    itemCount: controller.data!.length,
+                    itemBuilder: (context, i) => DonorCaseContainer(donation : controller.data![i])),
+               ))
+               ])
+               )])
+               );
   }
 }
