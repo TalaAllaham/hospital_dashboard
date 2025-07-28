@@ -61,7 +61,8 @@ class DonorCasePopup extends GetView<DonorCasesController> {
                             SizedBox(height: 1.5.vmin),
                             MyDropdown(
                               size: 13.sp,
-                              hint: controller.statusCont.text,
+                              hint: controller.statusCont.text == "accepted" ? "مقبول" :
+                              controller.statusCont.text == "rejected" ? "مرفوض": "في الانتظار",
                               list: ["مقبول" , "في الانتظار", "مرفوض"],
                               label: "حالة التبرع :",
                               onChanged: (val) {

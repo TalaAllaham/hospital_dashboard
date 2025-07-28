@@ -19,8 +19,6 @@ class PatientInfoScreen extends GetView<PatientsController> {
     page: () => const PatientInfoScreen(),
   );
 
-
-
   @override
   Widget build(BuildContext context) {
     var model = controller.patient!;

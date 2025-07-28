@@ -60,11 +60,11 @@ class DiseasePopup extends GetView<DiseasesController> {
                             SizedBox(height: 1.5.vmin),
                             MyDropdown(
                               size: 13.sp,
-                              hint: controller.donationStatusCont.text,
-                              list: ["تمت" , "في الانتظار"],
+                              hint: controller.donationStatusCont.text == "completed" ? "اكتملت" : "في الإنتظار",
+                              list: ["اكتملت" , "في الانتظار"],
                               label: "حالة التبرع :",
                               onChanged: (val) {
-                                controller.donationStatusCont.text = val;
+                                controller.donationStatusCont.text = val == "اكتملت" ? "completed" : "pending";
                                 controller.update();
                               },
                             ),

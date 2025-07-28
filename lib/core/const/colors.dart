@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:web_project/modules/donors_cases/presentation/screens/donor_cases_info_screen.dart';
 import '../../modules/appointments requests/presentation/screens/appointments_requests_screen.dart';
 import '../../modules/appointments/presentation/screens/add_appointment_screen.dart';
 import '../../modules/appointments/presentation/screens/appointments_screen.dart';
@@ -48,5 +49,6 @@ List<GetPage> pages = [
   AboutHosScreen.page,
   AddAppointmentScreen.page,
   EditAppointmentScreen.page,
-  AppointmentsRequestsScreen.page
+  AppointmentsRequestsScreen.page,
+  DonorCasesInfoScreen.page,
 ];

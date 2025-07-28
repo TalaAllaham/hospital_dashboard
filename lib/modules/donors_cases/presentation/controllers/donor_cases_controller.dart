@@ -18,8 +18,7 @@ class DonorCasesController extends GetxController {
     required int amount,
     required String status,
   }) {
-    statusCont.text = status == "accepted" ? "مقبول" :
-    statusCont.text = status == "rejected" ? "مرفوض" : "في الإنتظار";
+    statusCont.text = status ;
     amountCont.text = amount.toString();
   }
 
@@ -33,13 +32,13 @@ class DonorCasesController extends GetxController {
     update();
   }
 
-  // Future<void> donationInfo(int id) async {
-  //   isLoadingDonation = true;
-  //   update();
-  //   await DonorCasesDataSource.getDonorCaseInfo(donation!.id!);
-  //   isLoadingDonation = false;
-  //   update();
-  // }
+  Future<void> donationInfo(int id) async {
+    isLoadingDonation = true;
+    update();
+    await DonorCasesDataSource.getDonorCaseInfo(donation!.id!);
+    isLoadingDonation = false;
+    update();
+  }
 
   bool isAccepting = false;
   Future<void> accept(int id) async {

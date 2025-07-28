@@ -94,7 +94,7 @@ class DiseaseContainer extends GetView<DiseasesController> {
                 PatientListTile(title: "المبلغ المطلوب :", trailing: "${disease.neededAmount ?? 0} ل.س"),
                 PatientListTile(title: "المبلغ المجمع :", trailing: "${disease.collectedAmount ?? 0} ل.س"),
                 PatientListTile(title: "الوقت النهائي :", trailing: formatDate(disease.finalTime ?? '')),
-                PatientListTile(title: "حالة التبرع :", trailing: disease.donationStatus ?? ''),
+                PatientListTile(title: "حالة التبرع :", trailing: disease.donationStatus.toString() == "completed" ? "اكتملت" : "في الإنتظار"),
                 PatientListTile(title: "تاريخ الإضافة :", trailing: formatDate(disease.createdAt ?? '')),
                 PatientListTile(title: "الحالة مرئية :", trailing: disease.isShown == 0 ? "لا" : "نعم"),
               ],

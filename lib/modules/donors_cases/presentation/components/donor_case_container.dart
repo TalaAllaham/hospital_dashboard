@@ -4,6 +4,7 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/modules/donors_cases/presentation/components/donor_case_popup.dart';
 import 'package:web_project/modules/donors_cases/presentation/components/pop_ups.dart';
 import 'package:web_project/modules/donors_cases/presentation/controllers/donor_cases_controller.dart';
+import 'package:web_project/modules/donors_cases/presentation/screens/donor_cases_info_screen.dart';
 import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/formate_date.dart';
 import '../../../../core/core_component/my_popup.dart';
@@ -29,7 +30,6 @@ class _DonorCaseContainerState extends State<DonorCaseContainer> {
   @override
   Widget build(BuildContext context) {
     final donation = widget.donation;
-
     return Container(
       padding: EdgeInsets.all(2.vmin),
       margin: EdgeInsets.symmetric(horizontal: 2.vmin, vertical: 2.vmin),
@@ -54,6 +54,7 @@ class _DonorCaseContainerState extends State<DonorCaseContainer> {
                     child: IconButton(
                       onPressed: () {
                         controller.donation = donation;
+                        Get.toNamed(DonorCasesInfoScreen.name, arguments: {'donation': donation});
                       },
                       icon: Icon(Icons.remove_red_eye, color: Colors.black38, size: 3.5.vmin),
                     ),
