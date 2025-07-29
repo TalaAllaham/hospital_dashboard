@@ -21,12 +21,16 @@ class PatientInfoScreen extends GetView<PatientsController> {
 
   @override
   Widget build(BuildContext context) {
-    var model = controller.patient!;
+    var model = controller.patient;
     return Scaffold(
        body: Row(
         children: [
           MyDrawer(),
-          Expanded(
+          model == null
+              ? const Expanded(
+            child: Center(child: Text("لا توجد بيانات حالياً")),
+          )
+          : Expanded(
             flex: 4,
             child: Column(
               children: [
@@ -61,7 +65,7 @@ class PatientInfoScreen extends GetView<PatientsController> {
                     ),
                   ),
                     Divider(
-                      color: Colors.black,
+                      color: Colors.black38,
                       indent: 2.vmin,
                       endIndent: 3.vmin,
                     ),
@@ -120,7 +124,7 @@ class PatientInfoScreen extends GetView<PatientsController> {
                         child:
                         VerticalDivider(
                           width: 2.vmin,
-                          color: Colors.black,
+                          color: Colors.black38,
                         ),
                       ),
                       Expanded(

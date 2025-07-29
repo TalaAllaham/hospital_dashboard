@@ -26,7 +26,7 @@ class AppButton extends StatelessWidget {
           child: Text(
               text,
               style: TextStyle(
-              fontSize: 7.spa,
+              fontSize: 6.spa,
               color: Colors.white
           ))),
         width: width?? 13.vmin,

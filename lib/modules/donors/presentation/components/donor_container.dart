@@ -70,6 +70,10 @@ class DonorContainer extends GetView<DonorsController> {
               trailing: donor.gender,
             ),
             PatientListTile(
+              title: "البلد :",
+              trailing: donor.country,
+            ),
+            PatientListTile(
               title: "العنوان :",
               trailing: donor.address,
             ),
@@ -84,10 +88,6 @@ class DonorContainer extends GetView<DonorsController> {
             PatientListTile(
               title: "البريد الإلكتروني :",
               trailing: donor.email,
-            ),
-            PatientListTile(
-              title: "البلد :",
-              trailing: donor.country,
             ),
             PatientListTile(
               title: "تاريخ الإضافة :",

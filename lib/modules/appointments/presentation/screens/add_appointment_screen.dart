@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/app_button.dart';
-import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/modules/appointments/presentation/controllers/appointment_binding.dart';
 import 'package:web_project/modules/appointments/presentation/controllers/appointment_controller.dart';
 import '../../../../core/core_component/my_appbar.dart';
@@ -24,11 +23,11 @@ class AddAppointmentScreen extends GetView<AppointmentController> {
     return GetBuilder<AppointmentController>(
       init: AppointmentController() ,
       initState: (state) {
+        WidgetsBinding.instance.addPostFrameCallback((_){
        controller.GetAllData();
-      },
+      });},
       builder:(controller) =>  Scaffold(
-        body:
-               Row(
+        body: Row(
           children: [
             MyDrawer(),
             Expanded(
@@ -54,9 +53,7 @@ class AddAppointmentScreen extends GetView<AppointmentController> {
                             controller.onSpecialitySelected(val);
                           },
                         ),
-
                         SizedBox(height: 2.h),
-
                         AppDropdown(
                           value: controller.selectedDoctorId,
                           hint: "اختر الطبيب",
@@ -81,9 +78,9 @@ class AddAppointmentScreen extends GetView<AppointmentController> {
                         AppDropdown(
                           value: "",
                           hint: "اختر اليوم",
-                          items: [],
+                          items: [
+                          ],
                           onChanged: (val) {
-
                           },
                         ),
                         SizedBox(height: 2.h),

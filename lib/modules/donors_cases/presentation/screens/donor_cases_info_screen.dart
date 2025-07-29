@@ -11,7 +11,7 @@ import '../../../patients/presentation/components/patient_list_tile.dart';
 class DonorCasesInfoScreen extends GetView<DonorCasesController> {
   const DonorCasesInfoScreen({super.key});
 
-  static const name = "/donorinfo";
+  static const name = "/donor_info";
   static final page = GetPage(
     name: name,
     binding: DonorCasesBinding(),
@@ -22,30 +22,21 @@ class DonorCasesInfoScreen extends GetView<DonorCasesController> {
   @override
   Widget build(BuildContext context) {
     final model = controller.donation;
-
     return Scaffold(
       body: Row(
         children: [
-          MyDrawer(),
+          const MyDrawer(),
           Expanded(
             flex: 4,
             child: GetBuilder<DonorCasesController>(
-              initState: (state) {
-                if (model != null) {
-                  controller.donationInfo(model.id!);
-                }
-              },
               builder: (controller) {
                 if (model == null) {
-                  return const Center(child: Text("لا توجد بيانات حالياً"));
-                }
-
+                  return const Center(child: Text("لا توجد بيانات حالياً"));}
                 return Column(
                   children: [
                     MyAppbar(
                       text:
-                      "${model.donor?.firstName ?? ''} ${model.donor
-                          ?.fatherName ?? ''} ${model.donor?.lastName ?? ''}",
+                      "تفاصيل حالة التبرع :",
                       backButton: IconButton(
                         onPressed: () => Get.back(),
                         icon: Icon(Icons.arrow_forward,
@@ -65,62 +56,169 @@ class DonorCasesInfoScreen extends GetView<DonorCasesController> {
                               width: .2.vmin, color: ConstColors.darkBlue),
                         ),
                         child: SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              ListTile(
-                                title: Text(
-                                  "${model.donor?.firstName ?? ''} ${model.donor
-                                      ?.fatherName ?? ''} ${model.donor
-                                      ?.lastName ?? ''}",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 6.5.spa,
-                                  ),
-                                ),
-                                leading: CircleAvatar(
-                                  radius: 5.vmin,
-                                  backgroundColor: ConstColors.darkBlue,
-                                  child: Icon(Icons.person,
-                                      color: Colors.white, size: 5.5.vmin),
-                                ),
-                              ),
-                              Divider(
-                                color: Colors.black,
-                                indent: 2.vmin,
-                                endIndent: 3.vmin,
-                              ),
-                              Row(
+                              child : Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Expanded(
                                     child: Column(
                                       children: [
+                                        ListTile(
+                                          title:
+                                           Text("معلومات المتبرع :",style: TextStyle(
+                                            color: ConstColors.darkBlue,
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.bold)),
+                                          leading: Icon(Icons.info,size: 4.vmin),
+                                        ),
+                                        Divider(color: Colors.black38,
+                                        endIndent: 4.vmin,
+                                        indent: 2.vmin),
                                         PatientListTile(
                                           size: 6.5.spa,
-                                          title: "حالة المرضية",
+                                          title: "اسم المتبرع :",
                                           trailing:
-                                          model.disease?.patientStatus ?? '',
+                                          "${model.donor!.firstName} ${model.donor!.fatherName} ${model.donor!.lastName}",
+                                        ),
+                                        PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "البلد :",
+                                          trailing: model.donor!.country
+                                        ),
+                                        PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "العنوان :",
+                                          trailing: model.donor!.address
+                                        ),
+                                        PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "الرقم الوطني :",
+                                          trailing:
+                                          model.donor!.nationalNumber,
+                                        ),
+                                        PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "رقم الموبايل :",
+                                          trailing:
+                                          model.donor!.phone,
+                                        ),
+                                        PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "البريد الإلكتروني:",
+                                          trailing:
+                                          model.donor!.email,
+                                        ),
+                                        ListTile(
+                                          title:
+                                          Text("معلومات المريض :",style: TextStyle(
+                                              color: ConstColors.darkBlue,
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.bold)),
+                                          leading: Icon(Icons.info,size: 4.vmin),
+                                        ),
+                                        Divider(color: Colors.black38,
+                                            endIndent: 4.vmin,
+                                            indent: 2.vmin),
+                                        PatientListTile(
+                                            size: 6.5.spa,
+                                            title: "اسم المريض :",
+                                            trailing: "${model.disease!.patient!.firstName} ${model.disease!.patient!.fatherName} ${model.disease!.patient!.lastName} "
+                                        ),
+                                        PatientListTile(
+                                            size: 6.5.spa,
+                                            title: "العنوان :",
+                                            trailing: model.disease!.patient!.address
+                                        ),
+                                        PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "الرقم الوطني :",
+                                          trailing:
+                                          model.disease!.patient!.nationalNumber,
+                                        ),
+                                        PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "رقم الموبايل :",
+                                          trailing:
+                                          model.disease!.patient!.phone,
+                                        ),
+                                        PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "البريد الإلكتروني :",
+                                          trailing:
+                                          model.disease!.patient!.email,
+                                        ),
+                                        PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "رقم للطوارئ :",
+                                          trailing:
+                                          model.disease!.patient!.emergencyNum,
                                         ),
                                       ],
                                     ),
                                   ),
                                   SizedBox(
                                     width: 2.vmin,
-                                    height: 80.vmin,
+                                    height: 100.vmin,
                                     child: VerticalDivider(
                                       width: 2.vmin,
-                                      color: Colors.black,
+                                      color: Colors.black38,
                                     ),
                                   ),
-                                  Expanded(child: Column(children: [])),
+                                  Expanded(
+                                      child: Column(
+                                          children: [
+                                            ListTile(
+                                              title:
+                                              Text("معلومات الحالة المرضية :",style: TextStyle(
+                                                  color: ConstColors.darkBlue,
+                                                  fontSize: 14.sp,
+                                                  fontWeight: FontWeight.bold)),
+                                              leading: Icon(Icons.info,size: 4.vmin),
+                                            ),
+                                            Divider(color: Colors.black38,
+                                                endIndent: 4.vmin,
+                                                indent: 2.vmin),
+                                            PatientListTile(
+                                                size: 6.5.spa,
+                                                title: "الحالة المرضية :",
+                                                trailing: model.disease!.patientStatus!
+                                            ),
+                                            PatientListTile(
+                                                size: 6.5.spa,
+                                                title: "المبلغ المتاح :",
+                                                trailing: model.disease!.availableMoney!.toString()
+                                            ),
+                                            PatientListTile(
+                                                size: 6.5.spa,
+                                                title: "المبلغ المطلوب :",
+                                                trailing: model.disease!.neededAmount!.toString()
+                                            ),
+                                            PatientListTile(
+                                              size: 6.5.spa,
+                                              title: "المبلغ المجمع :",
+                                              trailing: model.disease!.collectedAmount!.toString(),
+                                            ),
+                                            PatientListTile(
+                                              size: 6.5.spa,
+                                              title: "درجة الخطورة :",
+                                              trailing: model.disease!.urgencyLevel!,
+                                            ),
+                                            PatientListTile(
+                                              size: 6.5.spa,
+                                              title: "الوقت النهائي :",
+                                              trailing: model.disease!.finalTime!,
+                                            ),
+                                            PatientListTile(
+                                              size: 6.5.spa,
+                                              title: "حالة التبرع :",
+                                              trailing: model.disease!.donationStatus!,
+                                            ),
+                                          ])),
                                 ],
                               ),
-                            ],
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                ]
                 );
               },
             ),

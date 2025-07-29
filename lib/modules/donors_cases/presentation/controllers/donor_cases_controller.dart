@@ -32,13 +32,13 @@ class DonorCasesController extends GetxController {
     update();
   }
 
-  Future<void> donationInfo(int id) async {
-    isLoadingDonation = true;
-    update();
-    await DonorCasesDataSource.getDonorCaseInfo(donation!.id!);
-    isLoadingDonation = false;
-    update();
-  }
+  // Future<void> donationInfo(int id) async {
+  //   isLoadingDonation = true;
+  //   update();
+  //   await DonorCasesDataSource.getDonorCaseInfo(donation!.id!);
+  //   isLoadingDonation = false;
+  //   update();
+  // }
 
   bool isAccepting = false;
   Future<void> accept(int id) async {

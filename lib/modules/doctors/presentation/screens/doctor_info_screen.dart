@@ -1,4 +1,3 @@
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -22,11 +21,16 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
 
   @override
   Widget build(BuildContext context) {
-    var model = controller.doctor!;
+    var model = controller.doctor;
     return Scaffold(
       body: Row(
         children: [
           MyDrawer(),
+          model == null
+              ? const Expanded(
+            child: Center(child: Text("لا توجد بيانات حالياً")),
+          )
+          :
           Expanded(
               flex: 4,
               child: Column(

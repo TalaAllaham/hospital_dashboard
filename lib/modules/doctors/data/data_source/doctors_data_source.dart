@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:web_project/core/const/const_api.dart';
 import 'package:web_project/core/network/api_helper.dart';
-import '../../../../core/core_component/my_snackbar.dart';
+import '../../../../core/core_component/my_snackBar.dart';
 import '../../../../core/network/api_enum.dart';
 import '../model/doctors_model.dart';
 import 'package:dio/dio.dart' as dio;

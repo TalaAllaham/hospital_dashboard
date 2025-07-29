@@ -20,17 +20,18 @@ class DonorCasesDataSource {
     return donations;
   }
 
-  static Future<DonorCase> getDonorCaseInfo(int id) async {
-    var response = await apiHelper.sendRequest(
-        context: Get.context!,
-        endPoint: ConstApi.donationInfo(id),
-        method: RequestType.get
+  // static Future<DonorCase> getDonorCaseInfo(int id) async {
+  //   var response = await apiHelper.sendRequest(
+  //       context: Get.context!,
+  //       endPoint: ConstApi.donationInfo(id),
+  //       method: RequestType.get
+  //
+  //   );
+  //   var data = response['data'];
+  //   var donation = data.map((e) => DonorCase.fromJson(e));
+  //   return donation;
+  // }
 
-    );
-    var data = response['data'];
-    var donation = data.map((e) => DonorCase.fromJson(e));
-    return donation;
-  }
   static Future<bool> acceptDonation(int id,Map<String,dynamic> donationData) async {
     var response = await apiHelper.sendRequest(
         context: Get.context!,

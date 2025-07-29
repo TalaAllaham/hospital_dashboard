@@ -19,4 +19,15 @@ class SpecialityModel {
     updatedAt  : json['updated_at']
     );
   }
+
+ factory SpecialityModel.empty() {
+   return SpecialityModel(
+     id: 0,
+     name: '',
+     createdAt: '',
+     updatedAt: '',
+   );
+ }
+
+
 }

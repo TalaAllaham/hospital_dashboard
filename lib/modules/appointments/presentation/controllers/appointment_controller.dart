@@ -12,16 +12,17 @@ import '../../data/model/appointment_model.dart';
 class AppointmentController extends GetxController {
   List<SpecialityModel>? spil;
   List<doc.Doctor>? doct;
-  List<pt.Patient>?      pat;
+  List<pt.Patient>? pat;
   List<doc.Doctor>? filteredDoctors = [];
-  bool isLoadingData=false;
+  bool isLoadingData = false;
+
   void onSpecialitySelected(String? id) {
     selectedSpecialityId = id;
     // فلترة الأطباء
     filteredDoctors = doct
         ?.where((doc) => doc.specialty.id.toString() == id)
         .toList();
-    selectedDoctorId = null; // إلغاء الاختيار السابق
+    selectedDoctorId = null ; // إلغاء الاختيار السابق
     update();
   }
   String? selectedSpecialityId;
@@ -56,8 +57,6 @@ class AppointmentController extends GetxController {
     }).toList() ?? [];
   }
 
-
-
   Future<void> GetAllData()async {
   isLoadingData=true;
   update();
@@ -68,7 +67,6 @@ class AppointmentController extends GetxController {
   update();
 
 }
-
 
   bool isUpdating = false;
 

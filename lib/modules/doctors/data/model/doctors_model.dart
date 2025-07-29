@@ -1,26 +1,5 @@
-class Specialty {
-  final int id;
-  final String name;
-  final String createdAt;
-  final String updatedAt;
+import 'package:web_project/modules/specialties/data/model/speciality_model.dart';
 
-
-  Specialty({
-    required this.id,
-    required this.name,
-    required this.createdAt,
-    required this.updatedAt,
-  });
-
-  factory Specialty.fromJson(Map<String, dynamic> json) {
-    return Specialty(
-      id: json['id'],
-      name: json['name'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
-    );
-  }
-}
 class Doctor {
   final int id;
   final int specialtyId;
@@ -42,7 +21,7 @@ class Doctor {
   final String createdAt;
   final String updatedAt;
   final String? imageUrl;
-  final Specialty specialty;
+  final SpecialityModel specialty;
   final List<ShiftModel> shifts;
 
   Doctor({
@@ -72,30 +51,33 @@ class Doctor {
 
   factory Doctor.fromJson(Map<String, dynamic> json) {
     return Doctor(
-      id: json['id'],
-      specialtyId: json['specialty_id'],
-      userId: json['user_id'],
-      firstName: json['first_name'],
-      fatherName: json['father_name'],
-      lastName: json['last_name'],
-      gender: json['gender'],
-      birthDate: json['birth_date'],
-      nationalNumber: json['national_number'],
-      address: json['address'],
-      phone: json['phone'],
-      email: json['email'],
-      licenseNumber: json['license_number'],
-      experienceYears: json['experience_years'],
-      meetCost: json['meet_cost'],
-      image: json['image'],
-      bio: json['bio'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
+      id: json['id'] ?? 0,
+      specialtyId: json['specialty_id'] ?? 0,
+      userId: json['user_id'] ?? 0,
+      firstName: json['first_name'] ?? '',
+      fatherName: json['father_name'] ?? '',
+      lastName: json['last_name'] ?? '',
+      gender: json['gender'] ?? '',
+      birthDate: json['birth_date'] ?? '',
+      nationalNumber: json['national_number'] ?? '',
+      address: json['address'] ?? '',
+      phone: json['phone'] ?? '',
+      email: json['email'] ?? '',
+      licenseNumber: json['license_number'] ?? '',
+      experienceYears: json['experience_years'] ?? '',
+      meetCost: json['meet_cost'] ?? '',
+      image: json['image'] ?? '',
+      bio: json['bio'] ?? '',
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
       imageUrl: json['image_url'],
-      specialty: Specialty.fromJson(json['specialty']),
-      shifts: (json['shifts'])
-          .map<ShiftModel>((e) => ShiftModel.fromJson(e))
-          .toList(),
+      specialty: json['specialty'] != null
+          ? SpecialityModel.fromJson(json['specialty'])
+          : SpecialityModel.empty(),
+      shifts: json['shifts'] != null
+          ? List<ShiftModel>.from(
+          json['shifts'].map((e) => ShiftModel.fromJson(e)))
+          : [],
     );
   }
 }
@@ -115,4 +97,3 @@ class ShiftModel {
     );
   }
 }
-
