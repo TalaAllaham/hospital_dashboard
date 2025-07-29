@@ -36,7 +36,7 @@ class DonorCasesInfoScreen extends GetView<DonorCasesController> {
                   children: [
                     MyAppbar(
                       text:
-                      "تفاصيل حالة التبرع :",
+                      "تفاصيل حالة التبرع ",
                       backButton: IconButton(
                         onPressed: () => Get.back(),
                         icon: Icon(Icons.arrow_forward,

@@ -48,7 +48,7 @@ class ConstApi {
 
   //diseases
   static const diseases = '/api/admin/diseases/';
-  static String diseaseInfo(int id) => '/api/admin/diseases/$id';
+  //static String diseaseInfo(int id) => '/api/admin/diseases/$id';
   static String deleteDisease(int id) => '/api/admin/diseases/delete/$id';
   static String updateDisease(int id) => '/api/admin/diseases/update/$id';
 

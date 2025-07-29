@@ -46,7 +46,7 @@ class PatientsScreen extends GetView<PatientsController> {
                                gridDelegate:
                                SliverGridDelegateWithFixedCrossAxisCount(
                                  crossAxisCount: 3,
-                                 childAspectRatio: 0.119.vmin,
+                                 childAspectRatio: 1,
                                ),
                                padding: EdgeInsets.all(.5.vmin),
                                itemBuilder: (context, i) => PatientContainer(patient: controller.data![i]),

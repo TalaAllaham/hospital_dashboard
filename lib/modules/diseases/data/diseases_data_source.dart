@@ -20,16 +20,16 @@ class DiseasesDataSource {
     return diseases;
   }
 
-  static Future<Diseases> getDiseaseInfo(int id) async {
-    var response = await apiHelper.sendRequest(
-        context: Get.context!,
-        endPoint: ConstApi.diseaseInfo(id),
-        method: RequestType.get
-    );
-    var data = response['data'];
-    var disease = data.map((e) => Diseases.fromJson(e));
-    return disease;
-  }
+  // static Future<Diseases> getDiseaseInfo(int id) async {
+  //   var response = await apiHelper.sendRequest(
+  //       context: Get.context!,
+  //       endPoint: ConstApi.diseaseInfo(id),
+  //       method: RequestType.get
+  //   );
+  //   var data = response['data'];
+  //   var disease = data.map((e) => Diseases.fromJson(e));
+  //   return disease;
+  // }
 
   static Future<bool> updateDisease(int id, Map<String, dynamic> diseaseData) async {
     final response = await apiHelper.sendRequest(

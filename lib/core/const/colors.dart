@@ -7,6 +7,7 @@ import '../../modules/appointments/presentation/screens/appointments_screen.dart
 import '../../modules/appointments/presentation/screens/edit_appointment_screen.dart';
 import '../../modules/auth/presentation/screens/login_screen.dart';
 import '../../modules/consultations/presentation/screens/consultations_screen.dart';
+import '../../modules/diseases/presentation/screens/disease_info_screen.dart';
 import '../../modules/diseases/presentation/screens/diseases_screen.dart';
 import '../../modules/doctors/presentation/screens/add_doctor_screen.dart';
 import '../../modules/doctors/presentation/screens/doctor_info_screen.dart';
@@ -51,4 +52,5 @@ List<GetPage> pages = [
   EditAppointmentScreen.page,
   AppointmentsRequestsScreen.page,
   DonorCasesInfoScreen.page,
+  DiseaseInfoScreen.page,
 ];

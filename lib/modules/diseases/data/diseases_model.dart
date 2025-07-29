@@ -1,5 +1,4 @@
 import 'package:web_project/modules/specialties/data/model/speciality_model.dart';
-
 import '../../doctors/data/model/doctors_model.dart';
 import '../../patients/data/model/patient_model.dart';
 

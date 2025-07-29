@@ -120,7 +120,7 @@ class PatientInfoScreen extends GetView<PatientsController> {
                       ),
                       SizedBox(
                         width: 2.vmin,
-                        height: 80.vmin,
+                        height: 70.vmin,
                         child:
                         VerticalDivider(
                           width: 2.vmin,

@@ -12,13 +12,13 @@ class DiseasesController extends GetxController {
   final donationStatusCont = TextEditingController();
   final isShownCont = TextEditingController();
 
-  List<Diseases>? data =[];
+  List<Diseases>? data = [];
 
   void initData({
     required String neededAmount,
     required String donationStatus,
     required String isShown,
-   }) {
+  }) {
     neededAmountCont.text = neededAmount;
     donationStatusCont.text = donationStatus;
     isShownCont.text = isShown;
@@ -27,40 +27,41 @@ class DiseasesController extends GetxController {
   bool isLoadingDisease = false;
 
   Future<void> diseases() async {
-    isLoadingDisease= true;
+    isLoadingDisease = true;
     update();
     data = await DiseasesDataSource.getAllDiseases();
     isLoadingDisease = false;
     update();
   }
 
-  Future<void> diseaseInfo(int id) async {
-    isLoadingDisease = true;
-    update();
-    var response = await DiseasesDataSource.getDiseaseInfo(id);
-    isLoadingDisease = false;
-    update();
-  }
+  // Future<void> diseaseInfo(int id) async {
+  //   isLoadingDisease = true;
+  //   update();
+  //   var response = await DiseasesDataSource.getDiseaseInfo(id);
+  //   isLoadingDisease = false;
+  //   update();
+  // }
 
-  bool isLoadingDisease2 = false ;
+  bool isLoadingDisease2 = false;
 
   Future<void> diseaseUpdate(int id) async {
     final shown = isShownCont.text == "نعم" ? true : false;
     final data = {
-      "needed_amount" : neededAmountCont.text,
-      "donation_status" : donationStatusCont.text,
-      "is_shown" : shown
+      "needed_amount": neededAmountCont.text,
+      "donation_status": donationStatusCont.text,
+      "is_shown": shown
     };
-      isLoadingDisease2 = true;
-      update();
-      await DiseasesDataSource.updateDisease(id, data);
-      diseases();
-      isLoadingDisease2 = false;
-      update();
-    }
+    isLoadingDisease2 = true;
+    update();
+    await DiseasesDataSource.updateDisease(id, data);
+    diseases();
+    isLoadingDisease2 = false;
+    update();
+  }
 
 
   bool isLoadingDel = false;
+
   Future<void> deleteDisease(int id) async {
     isLoadingDel = true;
     update();
