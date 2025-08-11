@@ -69,8 +69,7 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                   : Image.network(model.imageUrl!,headers: {
                                 'ngrok-skip-browser-warning': 'true',
                                 "Access-Control-Allow-Origin": "*"
-                              },)
-                                ),
+                              },)),
                             Divider(
                               color: Colors.black,
                               indent: 2.vmin,

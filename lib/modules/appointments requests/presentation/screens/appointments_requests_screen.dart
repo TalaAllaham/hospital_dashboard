@@ -42,7 +42,7 @@ class AppointmentsRequestsScreen extends GetView<AppRequestController> {
                             padding: EdgeInsets.all(2.h),
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 3,
-                              childAspectRatio: 0.13.vmin,
+                              childAspectRatio: 1.5,
                             ),
                           itemCount: controller.data!.length ,
                           itemBuilder: (context, i) {

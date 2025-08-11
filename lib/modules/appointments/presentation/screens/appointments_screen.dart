@@ -45,7 +45,7 @@ class AppointmentsScreen extends GetView<AppointmentController> {
                                 gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 3,
-                                  childAspectRatio: 0.13.vmin,
+                                  childAspectRatio: 1.1,
                                 ),
                                 padding: EdgeInsets.all(2.vmin),
                                 itemBuilder: (context, i) => AppointmentContainer(controller.data![i]),

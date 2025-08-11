@@ -20,6 +20,7 @@ class Diseases {
   Doctor? doctor;
   Patient? patient;
   SpecialityModel? specialty;
+  //bool isCompleted;
 
   Diseases({
     this.id,
@@ -38,7 +39,9 @@ class Diseases {
     this.isShown,
     this.doctor,
     this.patient,
-    this.specialty});
+    this.specialty,
+    //required this.isCompleted
+  });
 
   Diseases.fromJson(Map<String, dynamic> json) {
     id = json['id'] ?? 0;
@@ -62,5 +65,6 @@ class Diseases {
     specialty = json['specialty'] != null
         ? SpecialityModel.fromJson(json['specialty'])
         : null;
+   // isCompleted = json['is_completed'];
   }
 }

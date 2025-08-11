@@ -143,6 +143,21 @@ class EditPatientScreen extends GetView<PatientsController> {
                                               return null;
                                             },
                                           ),
+                                          MyDropdown(
+                                            list: const ["أعزب", "متزوج"],
+                                            label: "الحالة الاجتماعية",
+                                            hint: controller.socialStatusCont.text,
+                                            onChanged: (val) => controller.socialStatusCont.text = val,
+                                          ),
+                                          PatientTextField(
+                                            label: "رقم للطوارئ",
+                                            controller: controller.emergencyNumberCont,
+                                            validator: (value) {
+                                              if(value!.isEmpty) {
+                                                return "هذا الحقل مطلوب !" ;
+                                              }
+                                              return null;
+                                            },),
                                     ]),
                                      ),
                                     SizedBox(
@@ -153,24 +168,9 @@ class EditPatientScreen extends GetView<PatientsController> {
                                     Expanded(
                                       child: Column(
                                         children: [
-                                          MyDropdown(
-                                            list: const ["أعزب", "متزوج"],
-                                            label: "الحالة الاجتماعية",
-                                            hint: controller.socialStatusCont.text,
-                                            onChanged: (val) => controller.socialStatusCont.text = val,
-                                          ),
                                           PatientTextField(
-                                            label: "رقم للطوارئ",
-                                              controller: controller.emergencyNumberCont,
-                                            validator: (value) {
-                                              if(value!.isEmpty) {
-                                                return "هذا الحقل مطلوب !" ;
-                                              }
-                                              return null;
-                                            },),
-                                          PatientTextField(
-                                              label: "شركة التأمين",
-                                              controller: controller.insuranceCompanyCont,
+                                            label: "شركة التأمين",
+                                            controller: controller.insuranceCompanyCont,
                                             validator: (value) {
                                               if(value!.isEmpty) {
                                                 return "هذا الحقل مطلوب !" ;

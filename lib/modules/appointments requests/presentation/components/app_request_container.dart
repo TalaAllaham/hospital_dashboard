@@ -43,13 +43,21 @@ class AppRequestContainer extends GetView<AppRequestController> {
               ),
             ),
             Divider(color: Colors.black),
-            PatientListTile(
-              title: "موعد عند الطبيب :",
-              trailing:"${appRequest.doctor!.firstName} ${appRequest.doctor!.fatherName} ${appRequest.doctor!.lastName}",
+            ListTile(
+              title: Text("موعد عند الطبيب :", style: TextStyle(
+                color: ConstColors.darkBlue,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.bold,
+              ),),
+              subtitle:Text("${appRequest.doctor!.firstName} ${appRequest.doctor!.fatherName} ${appRequest.doctor!.lastName}",
+                style: TextStyle(
+                color: Colors.black,
+                fontSize: 12.sp,
+              )),
             ),
             PatientListTile(
               title: "الاختصاص :",
-              trailing: appRequest.specialty!.name!,
+              trailing: appRequest.specialty!.name,
             ),
             SizedBox(height: 1.h),
           ],

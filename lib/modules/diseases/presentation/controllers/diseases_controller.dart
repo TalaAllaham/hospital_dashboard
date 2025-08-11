@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/const/const_api.dart';
+import '../../../../core/network/api_enum.dart';
+import '../../../../core/network/api_helper.dart';
 import '../../data/diseases_data_source.dart';
 import '../../data/diseases_model.dart';
 
@@ -12,7 +15,9 @@ class DiseasesController extends GetxController {
   final donationStatusCont = TextEditingController();
   final isShownCont = TextEditingController();
 
-  List<Diseases>? data = [];
+  List<Diseases> data = [];
+  List<Diseases> completedDiseases = [];
+
 
   void initData({
     required String neededAmount,
@@ -34,15 +39,21 @@ class DiseasesController extends GetxController {
     update();
   }
 
-  // Future<void> diseaseInfo(int id) async {
-  //   isLoadingDisease = true;
-  //   update();
-  //   var response = await DiseasesDataSource.getDiseaseInfo(id);
-  //   isLoadingDisease = false;
-  //   update();
+  // Future<void> completeDiseases() async {
+  //   ApiHelper apiHelper = ApiHelper();
+  //   final response = await apiHelper.sendRequest(
+  //       context: Get.context!,
+  //       endPoint: ConstApi.diseases,
+  //       method: RequestType.get
+  //   );
+  //   if (response.statusCode == 200) {
+  //     List data1 = response.data;
+  //     data1 = data1.map((e) => Diseases.fromJson(e)).toList();
+  //     completedDiseases = data.where((d) => d.completed).toList();
+  //   }
   // }
 
-  bool isLoadingDisease2 = false;
+    bool isLoadingDisease2 = false;
 
   Future<void> diseaseUpdate(int id) async {
     final shown = isShownCont.text == "نعم" ? true : false;

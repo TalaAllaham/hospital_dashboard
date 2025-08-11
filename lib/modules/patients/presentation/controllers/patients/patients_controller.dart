@@ -6,7 +6,6 @@ import '../../../data/model/patient_model.dart';
 class PatientsController extends GetxController {
 
     Patient? patient;
-    final formKey = GlobalKey<FormState>();
 
   final TextEditingController firstNameCont = TextEditingController();
   final fatherNameCont = TextEditingController();
@@ -145,8 +144,6 @@ class PatientsController extends GetxController {
   }
 
   bool isLoading = false;
-
-
 
   Future<void> storePatient() async {
     final smokerBool = smokerCont.text == "نعم" ? 0 : 1;

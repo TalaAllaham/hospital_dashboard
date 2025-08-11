@@ -73,6 +73,7 @@ class ConsultationContainer extends StatelessWidget {
                 style:
                 TextStyle(
                 fontSize: 6.spa,
+                  color: ConstColors.darkBlue,
                   fontWeight: FontWeight.bold,
               ),),
               subtitle: Text( consultation.question!,

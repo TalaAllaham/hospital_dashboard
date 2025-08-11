@@ -7,7 +7,6 @@ import 'package:web_project/core/core_component/my_drawer.dart';
 import 'package:web_project/modules/appointments/presentation/controllers/appointment_controller.dart';
 import 'package:web_project/modules/patients/presentation/components/patient_text_field.dart';
 import '../../../../core/const/colors.dart';
-import '../components/app_drop_down.dart';
 import '../controllers/appointment_binding.dart';
 
 class EditAppointmentScreen extends StatelessWidget {

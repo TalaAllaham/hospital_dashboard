@@ -124,7 +124,7 @@ class _DonorCaseContainerState extends State<DonorCaseContainer> {
                   ),
                   PatientListTile(title: "المبلغ :", trailing: "${donation.amount} ل.س"),
                   ListTile(
-                    onTap: () => donorCasePopup(),
+                    onTap: () => donorCasePopup(donation.imageUrl!),
                     title: Text(
                       "وصل التبرع :",
                       style: TextStyle(

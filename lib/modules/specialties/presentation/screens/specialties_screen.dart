@@ -42,14 +42,12 @@ class SpecialtiesScreen extends GetView<SpecialityController> {
                       return Stack(
                         children:[
                           SingleChildScrollView(
-                          child:
-                              controller.isLoadingSpec ?
-                              const Center(child: CircularProgressIndicator(
-                                color: ConstColors.darkBlue)
-                              ):
-                                  Padding(
+                          child: Padding(
                                   padding: EdgeInsets.symmetric(horizontal: 20.vmin, vertical: 3.vmin),
-                                  child: Table(
+                                  child: controller.isLoadingSpec ?
+                                  const Center(child: CircularProgressIndicator(
+                                      color: ConstColors.darkBlue)
+                                  ): Table(
                                     border: TableBorder.all(),
                                     columnWidths: const {
                                       0: FlexColumnWidth(0.75),

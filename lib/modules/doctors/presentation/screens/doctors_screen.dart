@@ -46,7 +46,7 @@ class DoctorsScreen extends GetView<DoctorsController> {
                        itemCount: controller.data!.length,
                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        childAspectRatio: 1.45
+                        childAspectRatio: 1.6
                        ),
                      itemBuilder: (context, i) => DoctorContainer(doctor: controller.data![i]))),
                      Positioned(

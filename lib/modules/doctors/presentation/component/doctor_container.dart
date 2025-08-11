@@ -22,7 +22,7 @@ class DoctorContainer extends GetView<DoctorsController> {
         borderRadius: BorderRadius.circular(3.vmin),
         onTap: () {
           controller.doctor = doctor;
-          Get.toNamed(DoctorInfoScreen.name);},
+          Get.toNamed(DoctorInfoScreen.name ,arguments: doctor);},
         child: Container(
             margin: EdgeInsets.symmetric(horizontal: 3.vmin,vertical: 1.5.vmin),
             padding: EdgeInsets.all(1.5.vmin),
@@ -65,22 +65,25 @@ class DoctorContainer extends GetView<DoctorsController> {
                                     child: IconButton(
                                         onPressed: () {
                                           controller.initData(
-                                              firstName: doctor.firstName,
-                                              fatherName: doctor.fatherName,
-                                              lastName: doctor.lastName,
-                                              gender: doctor.gender,
-                                              birthDate: doctor.birthDate,
-                                              nationalNumber: doctor.nationalNumber,
-                                              address: doctor.address,
-                                              phone: doctor.phone,
-                                              email: doctor.email,
-                                              bio: doctor.bio,
-                                              experienceYears: doctor.experienceYears,
-                                              licenseNumber: doctor.licenseNumber,
-                                              meetCost: doctor.meetCost,
-                                              image:  doctor.imageUrl ==null ? doctor.imageUrl : null
+                                            firstName: doctor.firstName,
+                                            fatherName: doctor.fatherName,
+                                            lastName: doctor.lastName,
+                                            gender: doctor.gender,
+                                            birthDate: doctor.birthDate,
+                                            nationalNumber: doctor.nationalNumber,
+                                            address: doctor.address,
+                                            phone: doctor.phone,
+                                            email: doctor.email,
+                                            bio: doctor.bio,
+                                            experienceYears: doctor.experienceYears.toString(),
+                                            licenseNumber: doctor.licenseNumber,
+                                            meetCost: doctor.meetCost.toString(),
+                                            shifts: RxList<ShiftModel>.from(doctor.shifts),
+                                            image: doctor.imageUrl,
+                                            specialityName: doctor.specialty.name
                                           );
-                                          Get.toNamed(EditDoctorScreen.name);
+                                          controller.doctor = doctor;
+                                          Get.toNamed(EditDoctorScreen.name,arguments: doctor);
                                         },
                                         icon: Icon(Icons.edit, color: Colors.green,
                                           size: 3.5.vmin,))),

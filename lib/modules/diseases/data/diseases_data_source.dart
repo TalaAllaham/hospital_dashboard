@@ -8,7 +8,6 @@ import '../../../../core/network/api_enum.dart';
 class DiseasesDataSource {
 
   static ApiHelper apiHelper = ApiHelper();
-
   static Future<List<Diseases>> getAllDiseases() async {
     var response = await apiHelper.sendRequest(
         context: Get.context!,

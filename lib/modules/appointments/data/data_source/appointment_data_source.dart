@@ -18,12 +18,18 @@ class AppointmentDataSource {
     return appointments;
   }
 
-  static Future<void> storeAppointment(Map<String,dynamic> appointmentData) async {
-    await apiHelper.sendRequest(context: Get.context!,
+  static Future<bool> storeAppointment(Map<String,dynamic> appointmentData) async {
+   final response = await apiHelper.sendRequest(context: Get.context!,
         endPoint: ConstApi.storeAppointment,
         method: RequestType.post,
         body: appointmentData
     );
+    if( response !=null){
+      AppToast.showToast(message: "تمت العملية بنجاح");
+      Get.back();
+      return true;
+    }
+    return false;
   }
 
   static Future<bool> updateAppointment(int id,Map<String,dynamic> appointmentData) async {
@@ -33,7 +39,7 @@ class AppointmentDataSource {
         body: appointmentData
     );
     if( response !=null){
-      AppToast.showToast(message: "مت العملية بنجاح");
+      AppToast.showToast(message: "تمت العملية بنجاح");
       Get.back();
       return true;
     }

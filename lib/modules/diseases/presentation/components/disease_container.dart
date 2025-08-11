@@ -29,8 +29,8 @@ class DiseaseContainer extends GetView<DiseasesController> {
         margin: EdgeInsets.symmetric(horizontal: 2.vmin, vertical: 3.vmin),
         width: double.infinity,
         decoration: BoxDecoration(
-          color: ConstColors.grey,
-          borderRadius: BorderRadius.circular(3.vmin),
+          color: getUrgencyColor(),
+        borderRadius: BorderRadius.circular(3.vmin),
           border: Border.all(width: .2.vmin, color: ConstColors.darkBlue),
         ),
         child: SingleChildScrollView(
@@ -130,4 +130,20 @@ class DiseaseContainer extends GetView<DiseasesController> {
       ),
     );
   }
+  Color getUrgencyColor() {
+    final level = controller.disease?.urgencyLevel?.toLowerCase() ?? '';
+    switch(level) {
+      case 'high':
+        return Colors.red.shade300;
+      case 'medium':
+        return Colors.yellow.shade300;
+      case 'low':
+        return Colors.green.shade300;
+      default:
+        return ConstColors.grey;
+    }
+  }
+
 }
+
+

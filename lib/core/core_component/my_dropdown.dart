@@ -46,7 +46,6 @@ class _MyDropdownState extends State<MyDropdown> {
             contentPadding: EdgeInsets.symmetric(vertical: 1.5.vmin, horizontal: 3.vmin),
             fillColor: Colors.white70,
             filled: true,
-            hintText: widget.hint ?? " ",
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(5.vmin),
               borderSide: BorderSide(color: ConstColors.darkBlue, width: 0.2.vmin),
@@ -57,6 +56,9 @@ class _MyDropdownState extends State<MyDropdown> {
             ),
           ),
           value: selectedItem,
+          hint: Text(widget.hint ?? "" ,style : TextStyle(
+              color: Colors.black,
+            fontSize: 12.sp)),
           items: widget.list.map((item) {
             return DropdownMenuItem<String>(
               value: item,

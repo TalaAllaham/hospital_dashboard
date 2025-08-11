@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/core/const/colors.dart';
 import 'package:web_project/core/core_component/app_button.dart';
 import 'package:web_project/modules/appointments/presentation/controllers/appointment_binding.dart';
 import 'package:web_project/modules/appointments/presentation/controllers/appointment_controller.dart';
+import 'package:web_project/modules/auth/presentation/components/auth_text_field.dart';
 import '../../../../core/core_component/my_appbar.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../components/app_drop_down.dart';
@@ -20,6 +23,7 @@ class AddAppointmentScreen extends GetView<AppointmentController> {
 
   @override
   Widget build(BuildContext context) {
+    final formKey = GlobalKey<FormState>();
     return GetBuilder<AppointmentController>(
       init: AppointmentController() ,
       initState: (state) {
@@ -39,81 +43,101 @@ class AddAppointmentScreen extends GetView<AppointmentController> {
                       onPressed: () => Get.back(),
                       icon: Icon(Icons.arrow_forward,size: 5.vmin,color: Colors.white,))
               ),
-                  Padding(
-                    padding: EdgeInsets.all(4.w),
-                    child:controller.isLoadingData?
-                    Center(child: CircularProgressIndicator()):  Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppDropdown(
-                          value: controller.selectedSpecialityId,
-                          hint: "اختر الاختصاص",
-                          items: controller.specialityItems,
-                          onChanged: (val) {
-                            controller.onSpecialitySelected(val);
-                          },
-                        ),
-                        SizedBox(height: 2.h),
-                        AppDropdown(
-                          value: controller.selectedDoctorId,
-                          hint: "اختر الطبيب",
-                          items: controller.doctorItems,
-                          onChanged: (val) {
-                            controller.selectedDoctorId = val;
-                            controller.update();
-                          },
-                        ),
-                        SizedBox(height: 2.h),
-                        AppDropdown(
-                          value: controller.selectedPatientId,
-                          hint: "اختر المريض",
-                          items: controller.patientData,
-                          onChanged: (val) {
-                            controller.selectedPatientId = val;
-                            print(controller.selectedPatientId);
-                            controller.update();
-                          },
-                        ),
-                        SizedBox(height: 2.h),
-                        AppDropdown(
-                          value: "",
-                          hint: "اختر اليوم",
-                          items: [
+                  Form(
+                    key: formKey,
+                    child: Expanded(
+                      child: controller.isLoadingData
+                          ? const Center(child: CircularProgressIndicator(color: ConstColors.darkBlue))
+                          : SingleChildScrollView(
+                        padding: EdgeInsets.all(3.vmin),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            AppDropdown(
+                              size: 120.vmin,
+                              value: controller.selectedSpecialityId,
+                              hint: "اختر الاختصاص",
+                              items: controller.specialityItems,
+                              onChanged: (val) {
+                                controller.onSpecialitySelected(val);
+                              },
+                            ),
+                            AppDropdown(
+                              size: 120.vmin,
+                              value: controller.selectedDoctorId,
+                              hint: "اختر الطبيب",
+                              items: controller.doctorItems,
+                              onChanged: (val) {
+                                controller.selectedDoctorId = val;
+                                controller.update();
+                              },
+                            ),
+                            AppDropdown(
+                              size: 120.vmin,
+                              value: controller.selectedPatientId,
+                              hint: "اختر المريض",
+                              items: controller.patientData,
+                              onChanged: (val) {
+                                controller.selectedPatientId = val;
+                                controller.update();
+                              },
+                            ),
+                            SizedBox(
+                              height: 2.5.vmin,
+                            ),
+                            AuthTextField(
+                              width: 120.vmin,
+                              hint: "اختر اليوم",
+                              controller: controller.dateCont,
+                              validator: (value) {
+                               if(value == null || value.isEmpty){
+                               return 'هذا الحقل مطلوب !';}
+                               try {
+                                 DateFormat("yyyy-M-d").parseStrict(value);
+                               } catch (e) {
+                                 return "يجب أن يكون التاريخ بالشكل yyyy-m-d !";
+                               }
+                               return null;
+                              },
+                            ),
+                            SizedBox(
+                              height: 2.5.vmin,
+                            ),
+                            AuthTextField(
+                              width: 120.vmin,
+                              hint: "اختر الوقت",
+                              controller: controller.timeCont,
+                              validator: (value) {
+                               if(value == null || value.isEmpty){
+                               return 'هذا الحقل مطلوب !';}
+                               try {
+                                 DateFormat("HH:mm").parseStrict(value);
+                               } catch (e) {
+                                 return "يجب أن يكون الوقت بالشكل hh:mm";
+                               }
+                               return null;
+                              },
+                              ),
+                            SizedBox(
+                              height: 5.vmin,
+                            ),
+                            controller.isLoading2 ? CircularProgressIndicator(color: ConstColors.darkBlue) :
+                            Center(
+                              child: AppButton(
+                                text: "حفظ الموعد",
+                                width: 20.vmin,
+                                onTap: () {
+                                 if(formKey.currentState!.validate()){
+                                   controller.storeAppointment();
+                                 }
+                                },
+                              ),
+                            ),
                           ],
-                          onChanged: (val) {
-                          },
                         ),
-                        SizedBox(height: 2.h),
-                        AppDropdown(
-                          value: "",
-                          hint: "اختر الوقت",
-                          items: [],
-                          onChanged: (val) {
-
-                          },
-                        ),
-                        SizedBox(height: 4.h),
-                        Center(
-                          child: AppButton(
-                            onTap: () {
-                              // if (selectedSpecialty != null &&
-                              //     selectedDoctor != null &&
-                              //     selectedDay != null &&
-                              //     selectedTime != null) {
-                              //   MySnackBar.show(message: "تم حفظ الموعد بنجاح");
-                              //   Get.back();
-                              // } else {
-                              //   MySnackBar.show( message: "يرجى تعبئة جميع الحقول");
-                              // }
-                            },
-                            text: "حفظ الموعد",
-                            width: 20.vmin,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
-
-                  ),
+                  )
                 ],
               ),
             ),
@@ -122,11 +146,4 @@ class AddAppointmentScreen extends GetView<AppointmentController> {
       ),
     );
   }
-}
-
-class TimeRange {
-  final TimeOfDay start;
-  final TimeOfDay end;
-
-  TimeRange({required this.start, required this.end});
 }

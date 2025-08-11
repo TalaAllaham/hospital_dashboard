@@ -28,7 +28,8 @@ class AppointmentController extends GetxController {
   String? selectedSpecialityId;
   String? selectedDoctorId;
   String? selectedPatientId;
-
+  final dateCont = TextEditingController();
+  final timeCont = TextEditingController();
 
   List<DropdownMenuItem<String>> get specialityItems {
     return spil?.map((s) {
@@ -43,7 +44,7 @@ class AppointmentController extends GetxController {
     return pat?.map((s) {
       return DropdownMenuItem(
         value: s.id.toString(),
-        child: Text(s.firstName +s.lastName),
+        child: Text("${s.firstName} ${s.fatherName} ${s.lastName}"),
       );
     }).toList() ?? [];
   }
@@ -52,7 +53,7 @@ class AppointmentController extends GetxController {
     return filteredDoctors?.map((d) {
       return DropdownMenuItem(
         value: d.id.toString(),
-        child: Text("${d.firstName} ${d.lastName}"),
+        child: Text("${d.firstName} ${d.fatherName} ${d.lastName}"),
       );
     }).toList() ?? [];
   }
@@ -67,6 +68,26 @@ class AppointmentController extends GetxController {
   update();
 
 }
+
+  bool isLoading2 = false;
+
+  Future<void> storeAppointment() async {
+    final data = {
+      "work_day": dateCont.text,
+      "work_time": timeCont.text,
+      "patient_id": selectedPatientId,
+      "specialty_id": selectedSpecialityId,
+      "doctor_id": selectedDoctorId,
+    };
+    isLoading2 = true;
+    update();
+    await AppointmentDataSource.storeAppointment(data);
+    isLoading2 = false;
+    update();
+    appointments();
+    update();
+
+  }
 
   bool isUpdating = false;
 
@@ -92,5 +113,9 @@ class AppointmentController extends GetxController {
     Get.back();
     appointments();
     update();
+  }
+  @override
+  void dispose() {
+    super.dispose();
   }
 }
