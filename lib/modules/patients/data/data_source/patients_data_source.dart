@@ -46,15 +46,14 @@ class PatientsDataSource {
     return false;
   }
 
-  static Future<bool> updatePatient(int id,
-      Map<String, dynamic> patientData) async {
+  static Future<bool> updatePatient(int id,Map<String, dynamic> patientData) async {
     final response = await apiHelper.sendRequest(context: Get.context!,
         endPoint: ConstApi.updatePatient(id),
         method: RequestType.put,
         body: patientData
     );
     if (response != null) {
-      AppToast.showToast(message: "تم تعديل المريض بنجاح");
+      AppToast.showToast(message: "تم تعديل معلومات المريض بنجاح");
       Get.back();
       return true;
     }

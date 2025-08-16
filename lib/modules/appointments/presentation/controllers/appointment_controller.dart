@@ -10,6 +10,16 @@ import '../../data/data_source/appointment_data_source.dart';
 import '../../data/model/appointment_model.dart';
 
 class AppointmentController extends GetxController {
+
+  Appointments? appointment;
+
+  String? selectedSpecialityId;
+  String? selectedDoctorId;
+  String? selectedPatientId;
+  final dateCont = TextEditingController();
+  final timeCont = TextEditingController();
+  final statusCont = TextEditingController();
+
   List<SpecialityModel>? spil;
   List<doc.Doctor>? doct;
   List<pt.Patient>? pat;
@@ -22,14 +32,9 @@ class AppointmentController extends GetxController {
     filteredDoctors = doct
         ?.where((doc) => doc.specialty.id.toString() == id)
         .toList();
-    selectedDoctorId = null ; // إلغاء الاختيار السابق
+    selectedDoctorId = null; // إلغاء الاختيار السابق
     update();
   }
-  String? selectedSpecialityId;
-  String? selectedDoctorId;
-  String? selectedPatientId;
-  final dateCont = TextEditingController();
-  final timeCont = TextEditingController();
 
   List<DropdownMenuItem<String>> get specialityItems {
     return spil?.map((s) {
@@ -58,16 +63,15 @@ class AppointmentController extends GetxController {
     }).toList() ?? [];
   }
 
-  Future<void> GetAllData()async {
-  isLoadingData=true;
-  update();
-  spil=await SpecialityDataSource.getAllSpecialities();
-  doct =await DoctorsDataSource.getAllDoctors();
-  pat=await PatientsDataSource.getAllPatients();
-  isLoadingData=false;
-  update();
-
-}
+  Future<void> GetAllData() async {
+    isLoadingData = true;
+    update();
+    spil = await SpecialityDataSource.getAllSpecialities();
+    doct = await DoctorsDataSource.getAllDoctors();
+    pat = await PatientsDataSource.getAllPatients();
+    isLoadingData = false;
+    update();
+  }
 
   bool isLoading2 = false;
 
@@ -86,12 +90,25 @@ class AppointmentController extends GetxController {
     update();
     appointments();
     update();
-
   }
 
   bool isUpdating = false;
 
-  List<Appointments>? data =[];
+  Future<void> updateAppointment(int id) async {
+    final data = {
+      "work_day": dateCont.text,
+      "work_time": timeCont.text,
+      "meet_status": statusCont.text    };
+    isUpdating = true;
+    update();
+    await AppointmentDataSource.updateAppointment(id, data);
+    isUpdating = false;
+    update();
+    appointments();
+    update();
+  }
+
+  List<Appointments>? data = [];
 
   bool isLoading = false;
 
@@ -104,6 +121,7 @@ class AppointmentController extends GetxController {
   }
 
   bool isLoadingDel = false;
+
   Future<void> deleteAppointment(int id) async {
     isLoadingDel = true;
     update();
@@ -114,8 +132,14 @@ class AppointmentController extends GetxController {
     appointments();
     update();
   }
-  @override
-  void dispose() {
-    super.dispose();
+
+  void initData({
+    required String workDay,
+    required String workTime,
+    required String status,
+  }) {
+    dateCont.text = workDay;
+    timeCont.text = workTime;
+    statusCont.text = status;
   }
 }

@@ -37,9 +37,9 @@ class DonorsCasesScreen extends GetView<DonorCasesController>{
                         const Center(child: CircularProgressIndicator(
                         color: ConstColors.darkBlue)) :
                     GridView.builder(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
-                    childAspectRatio: 0.11.vmin),
+                    childAspectRatio: 0.8),
                     itemCount: controller.data!.length,
                     itemBuilder: (context, i) => DonorCaseContainer(donation : controller.data![i])),
                ))

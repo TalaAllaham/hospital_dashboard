@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
 import 'package:web_project/modules/donors_cases/presentation/controllers/donor_cases_binding.dart';
@@ -205,13 +206,11 @@ class DonorCasesInfoScreen extends GetView<DonorCasesController> {
                                             PatientListTile(
                                               size: 6.5.spa,
                                               title: "الوقت النهائي :",
-                                              trailing: model.disease!.finalTime!,
-                                            ),
+                                              trailing: DateFormat('d/M/y').format(DateTime.parse(model.disease!.finalTime!.split("T").first))),
                                             PatientListTile(
                                               size: 6.5.spa,
-                                              title: "حالة التبرع :",
-                                              trailing: model.disease!.donationStatus!,
-                                            ),
+                                              title: "حالة الحالة المرضية :",
+                                              trailing: model.disease!.donationStatus! == "completed" ? "اكتملت" : "في الإنتظار"),
                                           ])),
                                 ],
                               ),

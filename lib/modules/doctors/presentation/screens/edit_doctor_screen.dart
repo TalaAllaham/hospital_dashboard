@@ -41,11 +41,9 @@ class EditDoctorScreen extends GetView<DoctorsController> {
                     MyAppbar(
                       text: "تعديل معلومات الطبيب",
                       backButton: IconButton(
-                        onPressed: () async {
+                        onPressed: () {
                           Get.back();
-                          controller.clearAllFields();
-                          await controller.doctors();
-                        },
+                          controller.clearAllFields();},
                         icon: Icon(Icons.arrow_forward, size: 5.vmin, color: Colors.white),
                       ),
                     ),
@@ -194,6 +192,7 @@ class EditDoctorScreen extends GetView<DoctorsController> {
                                           ),
                                           PatientTextField(
                                             label: "عدد المناوبات",
+                                            hint: controller.shiftsCountCont.text,
                                             controller: controller.shiftsCountCont,
                                             validator: (val) => val!.isEmpty ? "هذا الحقل مطلوب" : null,
                                             onChanged: (val) => controller.updateShiftsList(),
@@ -217,6 +216,9 @@ class EditDoctorScreen extends GetView<DoctorsController> {
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
                                                       MyDropdown(
+                                                        validator: (val) {
+                                                          if (val == null || val.isEmpty) {
+                                                            return "هذا الحقل مطلوب !";}},
                                                         label: "اليوم",
                                                         list: controller.daysOfWeek
                                                             .map((e) => e['name'] as String)

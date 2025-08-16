@@ -3,8 +3,6 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_popup.dart';
 import 'package:web_project/modules/appointments/presentation/screens/appointments_screen.dart';
 import 'package:web_project/modules/consultations/presentation/screens/consultations_screen.dart';
-import 'package:web_project/modules/hospital/presentation/screens/about_hos_screen.dart';
-import '../../modules/appointments requests/presentation/screens/appointments_requests_screen.dart';
 import '../../modules/diseases/presentation/screens/diseases_screen.dart';
 import '../../modules/doctors/presentation/screens/doctors_screen.dart';
 import '../../modules/donors/presentation/screens/donors_screen.dart';
@@ -59,12 +57,6 @@ class MyDrawer extends StatelessWidget {
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
-                      title: 'طلبات المواعيد',
-                      icon: Icons.event_note,
-                      name: AppointmentsRequestsScreen.name,
-                    ),
-                    Divider(endIndent: 5.vmin),
-                    MyListTile(
                       title: 'الاختصاصات',
                       icon: Icons.library_add_sharp,
                       name: SpecialtiesScreen.name,
@@ -86,12 +78,6 @@ class MyDrawer extends StatelessWidget {
                       title: 'حالات مرضية',
                       icon: Icons.medical_services_rounded,
                       name: DiseasesScreen.name,
-                    ),
-                    Divider(endIndent: 5.vmin),
-                    MyListTile(
-                      title: 'حول المشفى',
-                      icon: Icons.question_mark_outlined,
-                      name: AboutHosScreen.name,
                     ),
                     Divider(endIndent: 5.vmin),
                     ListTile(

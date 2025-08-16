@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_popup.dart';
-import 'package:web_project/modules/appointments/presentation/controllers/appointment_controller.dart';
 import 'package:web_project/modules/patients/presentation/components/patient_list_tile.dart';
 import '../../../../core/const/colors.dart';
 import '../../data/model/appointment_model.dart';
+import '../controllers/appointment_controller.dart';
 import '../screens/edit_appointment_screen.dart';
 
-class AppointmentContainer extends StatelessWidget{
-  const AppointmentContainer(this.appointments, {super.key});
+class AppointmentContainer extends GetView<AppointmentController>{
+  const AppointmentContainer(this.appointment, {super.key});
 
-  final Appointments appointments;
+  final Appointments appointment;
+  
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -29,16 +30,16 @@ class AppointmentContainer extends StatelessWidget{
               children: [
                 ListTile(
                   title: Text(
-            "${appointments.patient!.firstName} ${appointments.patient!.fatherName} ${appointments.patient!.lastName}",
+            "${appointment.patient!.firstName} ${appointment.patient!.fatherName} ${appointment.patient!.lastName}",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp),
                   ),
                   leading: CircleAvatar(
                     child: Icon(
                       Icons.person,
-                      color: Colors.white,
-                      size: 3.8.vmin,
+                      color: ConstColors.darkBlue,
+                      size: 4.vmin,
                     ),
-                    backgroundColor: ConstColors.darkBlue,
+                    backgroundColor: Colors.grey.shade400,
                   ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -46,10 +47,18 @@ class AppointmentContainer extends StatelessWidget{
                       CircleAvatar(
                         backgroundColor: Colors.grey.shade400,
                         child: IconButton(
-                          onPressed: () =>
-                              Get.toNamed(EditAppointmentScreen.name, arguments: {
-                                "id" : appointments.id
-                              }),
+                          onPressed: () {
+                            controller.initData(
+                                workDay: appointment.workDay!,
+                                workTime: appointment.workTime!.substring(0,5),
+                                status: appointment.meetStatus! == "scheduled" ? "مجدول" :
+                                appointment.meetStatus! == "done" ? "مكتمل" :
+                                appointment.meetStatus! == "rescheduled" ? "إعادة جدولة" :
+                                appointment.meetStatus! == "rejected" ? "مرفوض" : "مقبول",
+                            );
+                            controller.appointment = appointment;
+                            Get.toNamed(EditAppointmentScreen.name,arguments: appointment);
+                          },
                           icon: Icon(
                             Icons.edit,
                             color: Colors.green,
@@ -68,7 +77,7 @@ class AppointmentContainer extends StatelessWidget{
                               MyPopup3<AppointmentController>(
                               message: "هل أنت متأكد من حذف الموعد ؟",
                               onTap: () {
-                                controller.deleteAppointment(appointments.id);
+                                controller.deleteAppointment(appointment.id);
                               })),
                           icon: Icon(
                             Icons.delete,
@@ -87,27 +96,30 @@ class AppointmentContainer extends StatelessWidget{
                 ),
                 PatientListTile(
                   title: "موعد عند الطبيب :",
-                  trailing: "${appointments.doctor!.firstName} ${appointments.doctor!.fatherName} ${appointments.doctor!.lastName} "
+                  trailing: "${appointment.doctor!.firstName} ${appointment.doctor!.fatherName} ${appointment.doctor!.lastName} "
                 ),
                 PatientListTile(
                   title: "الاختصاص :",
-                  trailing: appointments.specialty!.name!
+                  trailing: appointment.specialty!.name
                 ),
                 PatientListTile(
                   title: "في اليوم :",
-                  trailing: appointments.workDay!,
+                  trailing: appointment.workDay!,
                 ),
                 PatientListTile(
                   title: "في الساعة :",
-                  trailing: appointments.workTime!,
+                  trailing: appointment.workTime!.substring(0,5),
                 ),
                 PatientListTile(
                   title: "كلفة الموعد :",
-                  trailing: "${appointments.meetCost!.toString()} ل.س ",
+                  trailing: "${appointment.meetCost!.toString()} ل.س ",
                 ),
                 PatientListTile(
                   title: "الحالة :",
-                  trailing: appointments.meetStatus!,
+                  trailing: appointment.meetStatus! == "scheduled" ? "مجدول" :
+                  appointment.meetStatus! == "done" ? "مكتمل" :
+                  appointment.meetStatus! == "rescheduled" ? "إعادة جدولة" :
+                  appointment.meetStatus! == "rejected" ? "مرفوض" : "مقبول",
                 ),
               ],
             );

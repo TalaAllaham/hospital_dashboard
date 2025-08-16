@@ -1,3 +1,4 @@
+import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -59,17 +60,10 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 6.5.spa)),
-                              leading:
-                              model.imageUrl == null
-                                  ? Icon(
-                                Icons.person,
-                                size: 5.vmin,
-                                color: Colors.white,
-                              )
-                                  : Image.network(model.imageUrl!,headers: {
-                                'ngrok-skip-browser-warning': 'true',
-                                "Access-Control-Allow-Origin": "*"
-                              },)),
+                            leading: Icon(
+                              Icons.person,
+                              size: 5.5.vmin,
+                              color: ConstColors.darkBlue)),
                             Divider(
                               color: Colors.black,
                               indent: 2.vmin,
@@ -116,11 +110,13 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                       PatientListTile(
                                           size: 6.5.spa,
                                           title: "تاريخ الإضافة :",
-                                          trailing: formatDate(model.createdAt)),
+                                          trailing: formatDate(
+                                            DateTime.parse(model.createdAt).subtract(const Duration(hours: 3)).toString())),
                                       PatientListTile(
                                           size: 6.5.spa,
                                           title: "تاريخ التعديل :",
-                                          trailing: formatDate(model.updatedAt)),
+                                          trailing: formatDate(
+                                            DateTime.parse(model.updatedAt).subtract(const Duration(hours: 3)).toString())),
                                     ],
                                   ),
                                 ),
@@ -133,9 +129,9 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                   ),
                                 ),
                                 Expanded(
-                                  child: controller.shifts.isEmpty
-                                      ? Center(child: Text("لا توجد مناوبات"))
-                                      : ListView.builder(
+                                  child: ListView.builder(
+                                    shrinkWrap: true,
+                                    physics: NeverScrollableScrollPhysics(),
                                     itemCount: controller.shifts.length,
                                     itemBuilder: (context, index) {
                                       final shift = controller.shifts[index];

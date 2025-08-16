@@ -118,6 +118,9 @@ class _DonorCaseContainerState extends State<DonorCaseContainer> {
                   Divider(color: Colors.black, indent: 2.vmin, endIndent: 3.vmin),
                   PatientListTile(title: "تبرع للحالة :", trailing: donation.disease!.patientStatus!),
                   PatientListTile(
+                      title: "حالة الحالة المرضية :",
+                      trailing: donation.disease!.donationStatus! == "completed" ? "اكتملت" : "في الإنتظار"),
+                  PatientListTile(
                     title: "المتبرع :",
                     trailing:
                     "${donation.donor!.firstName} ${donation.donor!.fatherName} ${donation.donor!.lastName}",
@@ -145,9 +148,11 @@ class _DonorCaseContainerState extends State<DonorCaseContainer> {
                   ),
                   PatientListTile(
                     title: "تاريخ الإضافة :",
-                    trailing: formatDate(donation.createdAt!),
+                    trailing: formatDate(
+                      DateTime.parse(donation.createdAt!).subtract(const Duration(hours: 3)).toString(),
+                    ),
                   ),
-                  SizedBox(height: 3.vmin),
+                  SizedBox(height: 8.vmin),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [

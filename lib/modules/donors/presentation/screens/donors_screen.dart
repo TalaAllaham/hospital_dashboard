@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
 import 'package:web_project/modules/donors/presentation/controllers/donors_binding.dart';
 import 'package:web_project/modules/donors/presentation/controllers/donors_controllers.dart';
@@ -41,7 +40,7 @@ class DonorsScreen extends GetView<DonorsController> {
                           child: GridView.builder(
                               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 3,
-                                  childAspectRatio: 0.113.vmin),
+                                  childAspectRatio: 1),
                               itemCount: controller.data!.length,
                               itemBuilder: (context, i) => DonorContainer(donor: controller.data![i])),
                         )

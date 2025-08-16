@@ -20,7 +20,8 @@ class DoctorContainer extends GetView<DoctorsController> {
     return InkWell(
         hoverColor: ConstColors.grey,
         borderRadius: BorderRadius.circular(3.vmin),
-        onTap: () {
+        onTap: () async{
+          await controller.doctorInfo(doctor.id);
           controller.doctor = doctor;
           Get.toNamed(DoctorInfoScreen.name ,arguments: doctor);},
         child: Container(
@@ -37,19 +38,22 @@ class DoctorContainer extends GetView<DoctorsController> {
                       children: [
                         ListTile(
                           title: Text(
-                            "${doctor.firstName} ${doctor.fatherName} ${doctor.lastName}",
+                            "د.${doctor.firstName} ${doctor.fatherName} ${doctor.lastName}",
                             style: TextStyle(fontWeight: FontWeight.bold),),
                           subtitle: Text(doctor.specialty.name),
-                          leading: CircleAvatar(child: Icon(
-                              Icons.person, color: Colors.white, size: 3.8.vmin),
-                              backgroundColor: ConstColors.darkBlue),
+                          leading: CircleAvatar(
+                              child: Icon(
+                              Icons.person,
+                              color: ConstColors.darkBlue, size: 4.vmin),
+                              backgroundColor: Colors.grey.shade400),
                           trailing: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 CircleAvatar(
                                   backgroundColor: Colors.grey.shade400,
                                   child: IconButton(
-                                      onPressed: () {
+                                      onPressed: () async {
+                                        await controller.doctorInfo(doctor.id);
                                         controller.doctor = doctor;
                                         Get.toNamed(DoctorInfoScreen.name,arguments: doctor);
                                       },
@@ -63,7 +67,8 @@ class DoctorContainer extends GetView<DoctorsController> {
                                 CircleAvatar(
                                     backgroundColor: Colors.grey.shade400,
                                     child: IconButton(
-                                        onPressed: () {
+                                        onPressed: () async{
+                                          await controller.doctorInfo(doctor.id);
                                           controller.initData(
                                             firstName: doctor.firstName,
                                             fatherName: doctor.fatherName,
@@ -78,7 +83,7 @@ class DoctorContainer extends GetView<DoctorsController> {
                                             experienceYears: doctor.experienceYears.toString(),
                                             licenseNumber: doctor.licenseNumber,
                                             meetCost: doctor.meetCost.toString(),
-                                            shifts: RxList<ShiftModel>.from(doctor.shifts),
+                                            shiftsBack: doctor.shifts,
                                             image: doctor.imageUrl,
                                             specialityName: doctor.specialty.name
                                           );
@@ -132,8 +137,9 @@ class DoctorContainer extends GetView<DoctorsController> {
                         ),
                         PatientListTile(
                           title: "تاريخ الإضافة :",
-                          trailing: formatDate(doctor.createdAt),
-                        ),
+                          trailing: formatDate(
+                  DateTime.parse(doctor.createdAt).subtract(const Duration(hours: 3)).toString(),
+                        )),
                       ]);
                 })));
   }

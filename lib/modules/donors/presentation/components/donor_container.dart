@@ -34,10 +34,10 @@ class DonorContainer extends GetView<DonorsController> {
               leading: CircleAvatar(
                 child: Icon(
                   Icons.person,
-                  color: Colors.white,
+                  color: ConstColors.darkBlue,
                   size: 3.8.vmin,
                 ),
-                backgroundColor: ConstColors.darkBlue,
+                backgroundColor: Colors.grey.shade400,
               ),
               trailing: CircleAvatar(
                     backgroundColor: Colors.grey.shade400,
@@ -91,7 +91,9 @@ class DonorContainer extends GetView<DonorsController> {
             ),
             PatientListTile(
               title: "تاريخ الإضافة :",
-              trailing: formatDate(donor.createdAt),
+              trailing: formatDate(
+                DateTime.parse(donor.createdAt).subtract(const Duration(hours: 3)).toString(),
+              ),
             ),
           ]),
       ),

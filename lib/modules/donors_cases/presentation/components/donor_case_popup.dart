@@ -77,6 +77,7 @@ class DonorCasePopup extends StatelessWidget {
                       SizedBox(height: 1.5.vmin),
                     if (showStatusDropdown) ...[
                       MyDropdown(
+                        w: 48.vmin,
                         size: 13.sp,
                         hint: controller.statusCont.text == "accepted"
                             ? "مقبول"

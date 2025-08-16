@@ -34,8 +34,10 @@ class ConsultationContainer extends StatelessWidget {
                   fontSize: 12.sp
                 ),),
               leading: CircleAvatar(
-                child: Icon(Icons.person, color: Colors.white, size: 4.5.vmin),
-                backgroundColor: ConstColors.darkBlue,
+                child: Icon(
+                    Icons.person,
+                    color: ConstColors.darkBlue, size: 4.5.vmin),
+                backgroundColor: Colors.grey.shade400,
               ),
               subtitle: Text("${consultation.specialty?.name}",style: TextStyle(fontSize: 6.spa),),
               trailing: CircleAvatar(
@@ -66,7 +68,9 @@ class ConsultationContainer extends StatelessWidget {
               color: Colors.black,
             ),
             PatientListTile(
-            trailing: formatDate(consultation.createdAt!), title: '',
+            trailing: formatDate(
+              DateTime.parse(consultation.createdAt!).subtract(const Duration(hours: 3)).toString(),
+            ), title: '',
             ),
             ListTile(
               title: Text("الاستشارة :",

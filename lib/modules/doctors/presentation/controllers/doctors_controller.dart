@@ -15,6 +15,7 @@ class DoctorsController extends GetxController {
   Uint8List? imageBytes;
   List<SpecialityModel>? speciality;
   RxList<ShiftModel> shifts = <ShiftModel>[].obs;
+  List<ShiftModel> shiftsB = [];
   String? selectedSpecialityId;
 
   final daysOfWeek = [
@@ -96,7 +97,7 @@ class DoctorsController extends GetxController {
     required String? image,
     required String bio,
     required String specialityName,
-    required RxList<ShiftModel>? shifts
+    required List<ShiftModel>? shiftsBack
   }) {
     firstNameCont.text = firstName;
     fatherNameCont.text = fatherName;
@@ -112,10 +113,10 @@ class DoctorsController extends GetxController {
     meetCostCont.text = meetCost;
     imageCont.text = image ?? "";
     bioCont.text = bio;
-    specialityCont.text = specialityName;
-    this.shifts.value = shifts ?? <ShiftModel>[];
-    shiftsCountCont.text = shifts?.length.toString() ?? "0";
-    }
+    shiftsB = shiftsBack!;
+    shiftsCountCont.text = shifts.length.toString();
+    update();
+  }
 
 
   bool isLoadingDoctor = false;
@@ -144,11 +145,8 @@ class DoctorsController extends GetxController {
     final imageMultipart = imageBytes != null
         ? await dio.MultipartFile.fromBytes(
       imageBytes!,
-      filename: 'doctor_image.jpg',
-      contentType: MediaType('image', 'jpeg'),
     )
         : null;
-
     final dio.FormData formData = dio.FormData.fromMap({
       "first_name": firstNameCont.text,
       "father_name": fatherNameCont.text,
@@ -175,7 +173,7 @@ class DoctorsController extends GetxController {
     }
     isLoadingDoctor2 = true;
     update();
-    final success = await DoctorsDataSource.updateDoctor(id,formData);
+    bool success = await DoctorsDataSource.updateDoctor(id,formData);
     if (success) doctors();
     isLoadingDoctor2 = false;
     update();

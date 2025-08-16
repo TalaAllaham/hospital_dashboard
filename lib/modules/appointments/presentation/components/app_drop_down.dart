@@ -11,6 +11,8 @@ class AppDropdown extends StatelessWidget {
   final double? size;
   final List<DropdownMenuItem<String>> items;
   final void Function(String?) onChanged;
+  final FormFieldValidator<String>? validator;
+
 
   const AppDropdown({
     super.key,
@@ -20,6 +22,7 @@ class AppDropdown extends StatelessWidget {
     required this.onChanged,
     this.label,
     this.size,
+    this.validator
   });
 
   @override
@@ -39,6 +42,7 @@ class AppDropdown extends StatelessWidget {
     SizedBox(
       width: size ?? 80.vmin,
       child: DropdownButtonFormField<String>(
+        validator: validator,
         icon: Icon(Icons.arrow_drop_down, size: 5.vmin),
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(vertical: 1.5.vmin, horizontal: 3.vmin),
@@ -54,7 +58,7 @@ class AppDropdown extends StatelessWidget {
           ),
         ),
         value: value,
-        hint: Text(hint,style: TextStyle(color: Colors.black,
+        hint: Text(hint,style: TextStyle(color: Colors.black87,
           fontSize: 12.sp)),
         items: items,
         onChanged: onChanged,

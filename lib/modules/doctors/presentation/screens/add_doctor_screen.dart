@@ -189,6 +189,9 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                             },
                                           ),
                                           AppDropdown(
+                                            validator: (val) {
+                                              if (val == null || val.isEmpty) {
+                                                return "هذا الحقل مطلوب !";}},
                                             label: "الاختصاص",
                                             items: controller.specialityItems,
                                             value: controller.selectedSpecialityId,
@@ -329,6 +332,9 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
                                                       MyDropdown(
+                                                        validator: (val) {
+                                                          if (val == null || val.isEmpty) {
+                                                            return "هذا الحقل مطلوب !";}},
                                                         label: "اليوم",
                                                         list: controller.daysOfWeek
                                                             .map((e) => e['name'] as String)
@@ -340,6 +346,9 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                                         },
                                                       ),
                                                       PatientTextField(
+                                                        validator: (val) {
+                                                          if (val == null || val.isEmpty) {
+                                                            return "هذا الحقل مطلوب !";}},
                                                         label: "من",
                                                         controller: TextEditingController(text: shift.from ?? ''),
                                                         onChanged: (val) {
@@ -347,6 +356,9 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                                         },
                                                       ),
                                                       PatientTextField(
+                                                        validator: (val) {
+                                                          if (val == null || val.isEmpty) {
+                                                            return "هذا الحقل مطلوب !";}},
                                                         label: "إلى",
                                                         controller: TextEditingController(text: shift.to ?? ''),
                                                         onChanged: (val) => shift.to = val,

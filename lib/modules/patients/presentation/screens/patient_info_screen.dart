@@ -57,12 +57,8 @@ class PatientInfoScreen extends GetView<PatientsController> {
                         style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 6.5.spa)),
-                    leading: CircleAvatar(
-                      radius: 5.vmin,
-                      backgroundColor: ConstColors.darkBlue,
-                      child: Icon(Icons.person,
-                          color: Colors.white, size: 5.5.vmin),
-                    ),
+                    leading: Icon(Icons.person,
+                        color: ConstColors.darkBlue, size: 5.5.vmin),
                   ),
                     Divider(
                       color: Colors.black38,
@@ -167,11 +163,13 @@ class PatientInfoScreen extends GetView<PatientsController> {
                           PatientListTile(
                               size: 6.5.spa,
                           title: "تاريخ الإضافة :",
-                          trailing: formatDate(model.createdAt)),
+                          trailing: formatDate(
+                            DateTime.parse(model.createdAt).subtract(const Duration(hours: 9)).toString())),
                           PatientListTile(
                               size: 6.5.spa,
                           title: "تاريخ التعديل :",
-                          trailing: formatDate(model.updatedAt)),
+                          trailing: formatDate(
+                            DateTime.parse(model.updatedAt).subtract(const Duration(hours: 9)).toString())),
                           PatientListTile(
                               size: 6.5.spa,
                           title: "الحالة :",

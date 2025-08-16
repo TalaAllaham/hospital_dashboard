@@ -36,7 +36,9 @@ class AppRequestContainer extends GetView<AppRequestController> {
                 "${appRequest.patient!.firstName} ${appRequest.patient!.fatherName} ${appRequest.patient!.lastName}",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp),
               ),
-              subtitle:  Text(formatDate(appRequest.createdAt!)),
+              subtitle:  Text(formatDate(
+                DateTime.parse(appRequest.createdAt!).subtract(const Duration(hours: 3)).toString(),
+              )),
               leading: CircleAvatar(
                 backgroundColor: ConstColors.darkBlue,
                 child: Icon(Icons.person, color: Colors.white, size: 3.8.vmin),

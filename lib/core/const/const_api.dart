@@ -1,7 +1,6 @@
 class ConstApi {
-  //25 api of 37 api
 
-  static const baseUrl= 'https://bea8bbd96f1a.ngrok-free.app';
+  static const baseUrl= 'https://5bf28f7b4427.ngrok-free.app';
 
   //Auth
   static const login = '/api/admin/login';

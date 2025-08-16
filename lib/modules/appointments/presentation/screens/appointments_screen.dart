@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/modules/appointments%20requests/presentation/screens/appointments_requests_screen.dart';
 import 'package:web_project/modules/appointments/presentation/controllers/appointment_binding.dart';
 import 'package:web_project/modules/appointments/presentation/controllers/appointment_controller.dart';
 import 'package:web_project/modules/appointments/presentation/screens/add_appointment_screen.dart';
@@ -30,7 +31,11 @@ class AppointmentsScreen extends GetView<AppointmentController> {
                 flex: 4,
                 child: Column(
                   children: [
-                    MyAppbar(text: "المواعيد"),
+                    MyAppbar(
+                      action: true,
+                      text: "المواعيد",
+                      txt: "طلبات المواعيد",
+                      onTap: () => Get.toNamed(AppointmentsRequestsScreen.name)),
                     Expanded(
                       child: Stack(
                         children: [
@@ -41,7 +46,7 @@ class AppointmentsScreen extends GetView<AppointmentController> {
                             builder: (controller) => controller.isLoading ?
                               const Center(child: CircularProgressIndicator( color:ConstColors.darkBlue)) :
                               GridView.builder(
-                              itemCount: controller.data!.length ,
+                              itemCount: controller.data!.length,
                                 gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 3,

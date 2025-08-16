@@ -15,7 +15,6 @@ import '../../modules/doctors/presentation/screens/doctors_screen.dart';
 import '../../modules/doctors/presentation/screens/edit_doctor_screen.dart';
 import '../../modules/donors/presentation/screens/donors_screen.dart';
 import '../../modules/donors_cases/presentation/screens/donors_cases_screen.dart';
-import '../../modules/hospital/presentation/screens/about_hos_screen.dart';
 import '../../modules/patients/presentation/screens/add_patient_screen.dart';
 import '../../modules/patients/presentation/screens/edit_patient_screen.dart';
 import '../../modules/patients/presentation/screens/patient_info_screen.dart';
@@ -47,7 +46,6 @@ List<GetPage> pages = [
   EditDoctorScreen.page,
   AppointmentsScreen.page,
   SpecialtiesScreen.page,
-  AboutHosScreen.page,
   AddAppointmentScreen.page,
   EditAppointmentScreen.page,
   AppointmentsRequestsScreen.page,

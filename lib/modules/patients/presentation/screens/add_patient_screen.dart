@@ -192,6 +192,9 @@ class AddPatientScreen extends GetView<PatientsController> {
                                             onChanged: (val) => controller.smokerCont.text = val,
                                           ),
                                           MyDropdown(
+                                            validator: (val) {
+                                              if (val == null || val.isEmpty) {
+                                                return "هذا الحقل مطلوب !";}},
                                             list: ["+A", "-A", "+O", "-O", "+B", "-B", "+AB", "-AB"],
                                             label: "زمرة الدم",
                                             onChanged: (val) => controller.bloodTypeCont.text = val,
@@ -199,6 +202,9 @@ class AddPatientScreen extends GetView<PatientsController> {
                                         controller.genderCont.text.isNotEmpty? controller.genderCont.text=="ذكر"?
                                         SizedBox():
                                         MyDropdown(
+                                      validator: (val) {
+                                            if (val == null || val.isEmpty) {
+                                              return "هذا الحقل مطلوب !";}},
                                       list: ["نعم", "لا"],
                                       label: "حامل",
                                       onChanged: (val) => controller.pregnantCont.text = val,
@@ -244,6 +250,9 @@ class AddPatientScreen extends GetView<PatientsController> {
                                                 return "هذا الحقل مطلوب !" ;
                                             },),
                                           MyDropdown(
+                                            validator: (val) {
+                                              if (val == null || val.isEmpty) {
+                                                return "هذا الحقل مطلوب !";}},
                                             list: ["موثوق", "غير موثوق"],
                                             label: "الحالة",
                                             onChanged: (val) => controller.statueCont.text = val,

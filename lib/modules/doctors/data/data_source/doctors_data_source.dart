@@ -5,13 +5,14 @@ import '../../../../core/core_component/app_toast.dart';
 import '../../../../core/network/api_enum.dart';
 import '../model/doctors_model.dart';
 import 'package:dio/dio.dart' as dio;
-class DoctorsDataSource {
 
- static ApiHelper apiHelper = ApiHelper();
+class DoctorsDataSource {
+  static ApiHelper apiHelper = ApiHelper();
 
   static Future<List<Doctor>> getAllDoctors() async {
-    var response = await apiHelper.sendRequest(context: Get.context!,
-    endPoint: ConstApi.doctors,
+    var response = await apiHelper.sendRequest(
+      context: Get.context!,
+      endPoint: ConstApi.doctors,
       method: RequestType.get,
     );
     List data = response['data'];
@@ -19,59 +20,61 @@ class DoctorsDataSource {
     return doctors;
   }
 
+  static Future<Doctor> getDoctorInfo(int id) async {
+    var response = await apiHelper.sendRequest(
+      context: Get.context!,
+      endPoint: ConstApi.doctorInfo(id),
+      method: RequestType.get,
+    );
 
- static Future<Doctor> getDoctorInfo(int id) async {
-   var  response = await apiHelper.sendRequest(
-       context: Get.context!,
-       endPoint: ConstApi.doctorInfo(id),
-       method: RequestType.get
-   );
-   var data = response['data'];
-   var doctor = data.map((e) => Doctor.fromJson(e));
-   return doctor;
- }
-
-
- static Future<bool> storeDoctor(dio.FormData formData) async {
- final respo =  await apiHelper.sendRequest(context: Get.context!,
-       endPoint: ConstApi.storeDoctor,
-       method: RequestType.post,
-       body2: formData,
-     headers: {
-       'Content-Type': 'multipart/form-data',
-     },
-     isFormData: true,
-   );
- if (respo != null) {
-   AppToast.showToast(message: "تم إضافة الطبيب بنجاح");
-   Get.back();
-   return true;
- }
- return false;
- }
-
- static Future<bool> updateDoctor(int id,dio.FormData formData) async {
-   final respo = await apiHelper.sendRequest(context: Get.context!,
-       endPoint: ConstApi.updateDoctor(id),
-       method: RequestType.put,
-       body2: formData,
-       headers: {
-     'Content-Type': 'multipart/form-data',
-     },
-     isFormData: true,
-   );
-   if (respo!= null) {
-     AppToast.showToast(message: "تم إضافة الطبيب بنجاح");
-     Get.back();
-     return true;
-   }
-   return false;
- }
-
- static Future<void> deleteDoctor({required int id}) async =>
-  await apiHelper.sendRequest(
-       context: Get.context!,
-       endPoint: ConstApi.deleteDoctor(id),
-       method: RequestType.delete
-   );
+    var data = response['data'];
+    Doctor doctor = Doctor.fromJson(data);
+    return doctor;
   }
+
+  static Future<bool> storeDoctor(dio.FormData formData) async {
+    final respo = await apiHelper.sendRequest(
+      context: Get.context!,
+      endPoint: ConstApi.storeDoctor,
+      method: RequestType.post,
+      body2: formData,
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      isFormData: true,
+    );
+    if (respo != null) {
+      AppToast.showToast(message: "تم إضافة الطبيب بنجاح");
+      Get.back();
+      return true;
+    }
+    return false;
+  }
+
+  static Future<bool> updateDoctor(int id, dio.FormData formData) async {
+    final respo = await apiHelper.sendRequest(
+      context: Get.context!,
+      endPoint: ConstApi.updateDoctor(id),
+      method: RequestType.put,
+      body2: formData,
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      isFormData: true,
+    );
+    if (respo != null) {
+      AppToast.showToast(message: "تم تعديل معلومات الطبيب بنجاح");
+      Get.back();
+      return true;
+    }
+    return false;
+  }
+
+  static Future<void> deleteDoctor({required int id}) async {
+    await apiHelper.sendRequest(
+      context: Get.context!,
+      endPoint: ConstApi.deleteDoctor(id),
+      method: RequestType.delete,
+    );
+  }
+}

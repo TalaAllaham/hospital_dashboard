@@ -8,8 +8,8 @@ void donorCasePopup(String image) {
     context: Get.context!,
     builder: (_) => Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: 30.vmin,
-        vertical: 10.vmin,
+        horizontal: 20.vmin,
+        vertical: 9.vmin,
       ),
       child: Container(
         decoration: BoxDecoration(
@@ -23,19 +23,7 @@ void donorCasePopup(String image) {
                 borderRadius: BorderRadius.circular(2.h),
                 child: ExtendedImage.network(
                   image,
-                  fit: BoxFit.cover,
-                  headers: {
-                    'ngrok-skip-browser-warning': 'true',
-                    "Access-Control-Allow-Origin": "*",
-                    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-                    "Access-Control-Allow-Headers": "*",
-                    "Origin": "http://localhost:4048",
-                    "Referer": "http://localhost:4048",
-                    "User-Agent": "Mozilla/5.0 (compatible; Flutter)",
-                    "Accept": "image/*",
-                    "Cache-Control": "no-cache",
-                    "Pragma": "no-cache",
-                  },
+                  fit: BoxFit.contain,
                 ),
               ),
             ),

@@ -46,96 +46,114 @@ class AddAppointmentScreen extends GetView<AppointmentController> {
                   Form(
                     key: formKey,
                     child: Expanded(
-                      child: controller.isLoadingData
-                          ? const Center(child: CircularProgressIndicator(color: ConstColors.darkBlue))
-                          : SingleChildScrollView(
-                        padding: EdgeInsets.all(3.vmin),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            AppDropdown(
-                              size: 120.vmin,
-                              value: controller.selectedSpecialityId,
-                              hint: "اختر الاختصاص",
-                              items: controller.specialityItems,
-                              onChanged: (val) {
-                                controller.onSpecialitySelected(val);
-                              },
-                            ),
-                            AppDropdown(
-                              size: 120.vmin,
-                              value: controller.selectedDoctorId,
-                              hint: "اختر الطبيب",
-                              items: controller.doctorItems,
-                              onChanged: (val) {
-                                controller.selectedDoctorId = val;
-                                controller.update();
-                              },
-                            ),
-                            AppDropdown(
-                              size: 120.vmin,
-                              value: controller.selectedPatientId,
-                              hint: "اختر المريض",
-                              items: controller.patientData,
-                              onChanged: (val) {
-                                controller.selectedPatientId = val;
-                                controller.update();
-                              },
-                            ),
-                            SizedBox(
-                              height: 2.5.vmin,
-                            ),
-                            AuthTextField(
-                              width: 120.vmin,
-                              hint: "اختر اليوم",
-                              controller: controller.dateCont,
-                              validator: (value) {
-                               if(value == null || value.isEmpty){
-                               return 'هذا الحقل مطلوب !';}
-                               try {
-                                 DateFormat("yyyy-M-d").parseStrict(value);
-                               } catch (e) {
-                                 return "يجب أن يكون التاريخ بالشكل yyyy-m-d !";
-                               }
-                               return null;
-                              },
-                            ),
-                            SizedBox(
-                              height: 2.5.vmin,
-                            ),
-                            AuthTextField(
-                              width: 120.vmin,
-                              hint: "اختر الوقت",
-                              controller: controller.timeCont,
-                              validator: (value) {
-                               if(value == null || value.isEmpty){
-                               return 'هذا الحقل مطلوب !';}
-                               try {
-                                 DateFormat("HH:mm").parseStrict(value);
-                               } catch (e) {
-                                 return "يجب أن يكون الوقت بالشكل hh:mm";
-                               }
-                               return null;
-                              },
-                              ),
-                            SizedBox(
-                              height: 5.vmin,
-                            ),
-                            controller.isLoading2 ? CircularProgressIndicator(color: ConstColors.darkBlue) :
-                            Center(
-                              child: AppButton(
-                                text: "حفظ الموعد",
-                                width: 20.vmin,
-                                onTap: () {
-                                 if(formKey.currentState!.validate()){
-                                   controller.storeAppointment();
-                                 }
+                          child : Container(
+                            width: double.infinity,
+                            margin: EdgeInsets.all(3.vmin),
+                            padding: EdgeInsets.all(1.vmin),
+                            decoration: BoxDecoration(
+                            color: ConstColors.grey,
+                            borderRadius: BorderRadius.circular(3.vmin),
+                            border: Border.all(width: .2.vmin, color: ConstColors.darkBlue),
+                          ),
+                           child: controller.isLoadingData
+                           ? const Center(child: CircularProgressIndicator(color: ConstColors.darkBlue)) :
+                           SingleChildScrollView(
+                            child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              AppDropdown(
+                                validator: (val) {
+                                  if (val == null || val.isEmpty) {
+                                    return "هذا الحقل مطلوب !";}},
+                                size: 120.vmin,
+                                value: controller.selectedSpecialityId,
+                                hint: "اختر الاختصاص",
+                                items: controller.specialityItems,
+                                onChanged: (val) {
+                                  controller.onSpecialitySelected(val);
                                 },
                               ),
+                              AppDropdown(
+                                validator: (val) {
+                                  if (val == null || val.isEmpty) {
+                                    return "هذا الحقل مطلوب !";}},
+                                size: 120.vmin,
+                                value: controller.selectedDoctorId,
+                                hint: "اختر الطبيب",
+                                items: controller.doctorItems,
+                                onChanged: (val) {
+                                  controller.selectedDoctorId = val;
+                                  controller.update();
+                                },
+                              ),
+                              AppDropdown(
+                                validator: (val) {
+                                  if (val == null || val.isEmpty) {
+                                    return "هذا الحقل مطلوب !";}},
+                                size: 120.vmin,
+                                value: controller.selectedPatientId,
+                                hint: "اختر المريض",
+                                items: controller.patientData,
+                                onChanged: (val) {
+                                  controller.selectedPatientId = val;
+                                  controller.update();
+                                },
+                              ),
+                              SizedBox(
+                                height: 2.5.vmin,
+                              ),
+                              AuthTextField(
+                                width: 120.vmin,
+                                hint: "ادخل التاريخ",
+                                controller: controller.dateCont,
+                                validator: (value) {
+                                 if(value == null || value.isEmpty){
+                                 return 'هذا الحقل مطلوب !';}
+                                 try {
+                                   DateFormat("yyyy-M-d").parseStrict(value);
+                                 } catch (e) {
+                                   return "يجب أن يكون التاريخ بالشكل yyyy-m-d !";
+                                 }
+                                 return null;
+                                },
+                              ),
+                              SizedBox(
+                                height: 2.5.vmin,
+                              ),
+                              AuthTextField(
+                                width: 120.vmin,
+                                hint: "ادخل الوقت",
+                                controller: controller.timeCont,
+                                validator: (value) {
+                                 if(value == null || value.isEmpty){
+                                 return 'هذا الحقل مطلوب !';}
+                                 try {
+                                   DateFormat("HH:mm").parseStrict(value);
+                                 } catch (e) {
+                                   return "يجب أن يكون الوقت بالشكل hh:mm";
+                                 }
+                                 return null;
+                                },
+                                ),
+                              SizedBox(
+                                height: 2.5.vmin,
+                              ),
+                              controller.isLoading2 ? CircularProgressIndicator(color: ConstColors.darkBlue) :
+                              Center(
+                                child: AppButton(
+                                  text: "إضافة الموعد",
+                                  width: 20.vmin,
+                                  onTap: () {
+                                   if(formKey.currentState!.validate()){
+                                     controller.storeAppointment();
+                                   }
+                                  },
+                                ),
+                              ),
+                            ],
                             ),
-                          ],
-                        ),
-                      ),
+                           ),
+                          ),
                     ),
                   )
                 ],

@@ -43,10 +43,10 @@ class PatientContainer extends GetView<PatientsController> {
                 leading: CircleAvatar(
                   child: Icon(
                     Icons.person,
-                    color: Colors.white,
-                    size: 3.8.vmin,
+                    color: ConstColors.darkBlue,
+                    size: 4.vmin,
                   ),
-                  backgroundColor: ConstColors.darkBlue,
+                  backgroundColor: Colors.grey.shade400,
                 ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -70,7 +70,6 @@ class PatientContainer extends GetView<PatientsController> {
                       backgroundColor: Colors.grey.shade400,
                       child: IconButton(
                         onPressed: () {
-                          final controller=Get.find<PatientsController>();
                           controller.initData(
                               firstName: patient.firstName,
                               fatherName: patient.fatherName,
@@ -152,8 +151,9 @@ class PatientContainer extends GetView<PatientsController> {
               ),
               PatientListTile(
                 title: "تاريخ الإضافة :",
-                trailing: formatDate(patient.createdAt),
-              ),
+                trailing: formatDate(
+                    DateTime.parse(patient.createdAt).subtract(const Duration(hours: 9)).toString(),
+              )),
               PatientListTile(
                 title: "الحالة :",
                 trailing: patient.status,

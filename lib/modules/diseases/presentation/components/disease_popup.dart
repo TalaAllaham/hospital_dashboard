@@ -61,8 +61,8 @@ class DiseasePopup extends GetView<DiseasesController> {
                             MyDropdown(
                               size: 13.sp,
                               hint: controller.donationStatusCont.text == "completed" ? "اكتملت" : "في الإنتظار",
-                              list: ["اكتملت" , "في الانتظار"],
-                              label: "حالة التبرع :",
+                              list: ["اكتملت" , "في الإنتظار"],
+                              label: "حالة الحالة المرضية :",
                               onChanged: (val) {
                                 controller.donationStatusCont.text = val == "اكتملت" ? "completed" : "pending";
                                 controller.update();

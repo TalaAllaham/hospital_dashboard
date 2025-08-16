@@ -28,7 +28,7 @@ class DiseasesScreen extends GetView<DiseasesController>{
           flex: 4,
           child: Column(
             children: [
-              MyAppbar(text: "الحالات المرضية"),
+              MyAppbar(text: "حالات مرضية"),
               Expanded(
                 child: GetBuilder<DiseasesController>(
                     initState: (state) {
@@ -40,10 +40,10 @@ class DiseasesScreen extends GetView<DiseasesController>{
                     )): GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 3,
-                          childAspectRatio: 0.68
+                          childAspectRatio: 0.75
                       ),
-                      itemCount: controller.data!.length,
-                      itemBuilder: (context, i) => DiseaseContainer(disease: controller.data![i]))
+                      itemCount: controller.data.length,
+                      itemBuilder: (context, i) => DiseaseContainer(disease: controller.data[i]))
                 ),
               ),
             ],

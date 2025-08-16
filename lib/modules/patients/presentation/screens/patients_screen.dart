@@ -57,7 +57,7 @@ class PatientsScreen extends GetView<PatientsController> {
                           child: MyFloatingButton(function: () {
                             controller.clearAllFields();
                             Get.toNamed(AddPatientScreen.name);
-                          }))
+                          })),
                     ]),
                       ),
                     ],
