@@ -30,7 +30,7 @@ class DiseaseContainer extends GetView<DiseasesController> {
         margin: EdgeInsets.symmetric(horizontal: 2.vmin, vertical: 3.vmin),
         width: double.infinity,
         decoration: BoxDecoration(
-          color: getUrgencyColor(),
+          color: ConstColors.grey,
         borderRadius: BorderRadius.circular(3.vmin),
           border: Border.all(width: .2.vmin, color: ConstColors.darkBlue),
         ),
@@ -101,15 +101,22 @@ class DiseaseContainer extends GetView<DiseasesController> {
                     trailing:
                     "${disease.doctor?.firstName ?? ''} ${disease.doctor?.fatherName ?? ''} ${disease.doctor?.lastName ?? ''}",
                   ),
-                  PatientListTile(title: "درجة الخطورة :", trailing: disease.urgencyLevel ?? ''),
                   PatientListTile(title: "المبلغ المتاح :", trailing: "${disease.availableMoney ?? 0} ل.س"),
                   PatientListTile(title: "المبلغ المطلوب :", trailing: "${disease.neededAmount ?? 0} ل.س"),
                   PatientListTile(title: "المبلغ المجمع :", trailing: "${disease.collectedAmount ?? 0} ل.س"),
                   PatientListTile(title: "الوقت النهائي :", trailing: DateFormat('d/M/y').format(DateTime.parse(disease.finalTime!.split("T").first))),
-                  PatientListTile(title: "حالة الحالة المرضية :", trailing: disease.donationStatus.toString() == "completed" ? "اكتملت" : "في الإنتظار"),
+                  PatientListTile(
+                      title: "حالة الحالة المرضية :",
+                      trailing: disease.donationStatus.toString() == "completed" ? "اكتملت" : "في الإنتظار",
+                      leading: disease.donationStatus.toString() == "completed" ? Icon(Icons.check_box,color: Colors.green,size: 3.8.vmin,) : null,
+                  ),
                   PatientListTile(title: "تاريخ الإضافة :", trailing: formatDate(
               DateTime.parse(disease.createdAt!).subtract(const Duration(hours: 3)).toString(),
               )),
+                  Container(
+                      margin: EdgeInsets.symmetric(horizontal:1.vmin),
+                      color: getUrgencyColor(),
+                      child: PatientListTile(title: "درجة الخطورة :", trailing: disease.urgencyLevel!)),
                   PatientListTile(title: "الحالة مرئية :", trailing: disease.isShown == 0 ? "لا" : "نعم"),
                 ],
               );
@@ -134,16 +141,14 @@ class DiseaseContainer extends GetView<DiseasesController> {
     );
   }
   Color getUrgencyColor() {
-    final level = controller.disease?.urgencyLevel?.toLowerCase() ?? '';
+    final level = disease.urgencyLevel;
     switch(level) {
       case 'high':
-        return Colors.red.shade300;
-      case 'medium':
-        return Colors.yellow.shade300;
+        return Colors.red.shade200;
       case 'low':
-        return Colors.green.shade300;
-      default:
-        return ConstColors.grey;
+        return Colors.green.shade200;
+      default :
+      return Colors.yellow.shade100;
     }
   }
 

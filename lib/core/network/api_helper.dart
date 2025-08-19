@@ -3,9 +3,8 @@ import 'dart:convert';
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:web_project/core/const/colors.dart';
 import 'package:web_project/core/const/const_api.dart';
-import 'package:web_project/core/core_component/app_toast.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/core/storage/storage_helper.dart';
 import 'api_enum.dart';
 import 'dio_network_helper.dart';
@@ -139,7 +138,7 @@ class ApiHelper {
         ),
         context,
       );
-      AppToast.showToast(message:"${e}" );
+      MySnackBar.show(message:"${e}" );
       return null;
     } on TimeoutException catch (e) {
       _handleNetworkError(
@@ -151,7 +150,7 @@ class ApiHelper {
         ),
         context,
       );
-      AppToast.showToast(message:"${e}" );
+      MySnackBar.show(message:"${e}" );
       return null;
     } catch (e, stackTrace) {
       _handleNetworkError(
@@ -163,7 +162,7 @@ class ApiHelper {
         ),
         context,
       );
-      AppToast.showToast(message:"${e}" );
+      MySnackBar.show(message:"${e}" );
       return null;
     }
   }
@@ -204,14 +203,14 @@ class ApiHelper {
       // Handle 401 Unauthorized
       String message = "انتهت صلاحية الجلسة، يرجى تسجيل الدخول مرة أخرى";
 
-      AppToast.showToast(message:"${response.data["message"]}" );
+      MySnackBar.show(message:"${response.data["message"]}" );
        StorageHelper().removeToken();
 
       return null;
     } else {
       // Handle all other error status codes (400, 403, 404, 422, 500, etc.)
       String message = _getDefaultErrorMessage(response.statusCode!);
-      AppToast.showToast(message:"${response.data["message"]}" );
+      MySnackBar.show(message:"${response.data["message"]}" );
       // Try to extract message from response
       /*try {
         if (response.data is Map<String, dynamic>) {
@@ -357,7 +356,7 @@ class ApiHelper {
     }
 
     // عرض رسالة الخطأ
-    AppToast.showToast(message: message, color: Colors.red);
+    MySnackBar.show(message: message, color: Colors.red);
 
     // تسجيل الخطأ في نظام التسجيل
 

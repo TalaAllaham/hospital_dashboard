@@ -20,8 +20,7 @@ class DoctorContainer extends GetView<DoctorsController> {
     return InkWell(
         hoverColor: ConstColors.grey,
         borderRadius: BorderRadius.circular(3.vmin),
-        onTap: () async{
-          await controller.doctorInfo(doctor.id);
+        onTap: () {
           controller.doctor = doctor;
           Get.toNamed(DoctorInfoScreen.name ,arguments: doctor);},
         child: Container(
@@ -52,8 +51,7 @@ class DoctorContainer extends GetView<DoctorsController> {
                                 CircleAvatar(
                                   backgroundColor: Colors.grey.shade400,
                                   child: IconButton(
-                                      onPressed: () async {
-                                        await controller.doctorInfo(doctor.id);
+                                      onPressed: () {
                                         controller.doctor = doctor;
                                         Get.toNamed(DoctorInfoScreen.name,arguments: doctor);
                                       },

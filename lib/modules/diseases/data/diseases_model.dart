@@ -40,7 +40,6 @@ class Diseases {
     this.doctor,
     this.patient,
     this.specialty,
-    //required this.isCompleted
   });
 
   Diseases.fromJson(Map<String, dynamic> json) {
@@ -52,7 +51,7 @@ class Diseases {
     availableMoney = json['available_money'] ?? 0;
     neededAmount = json['needed_amount'] ?? 0;
     collectedAmount = json['collected_amount'] ?? 0;
-    urgencyLevel = json['urgency_level'] ?? "";
+    urgencyLevel = json['urgency_level'];
     finalTime = json['final_time'] ?? " ";
     donationStatus = json['donation_status'] ?? "";
     createdAt = json['created_at'] ?? "";
@@ -65,6 +64,5 @@ class Diseases {
     specialty = json['specialty'] != null
         ? SpecialityModel.fromJson(json['specialty'])
         : null;
-   // isCompleted = json['is_completed'];
   }
 }

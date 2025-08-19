@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:web_project/core/const/const_api.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/core/network/api_helper.dart';
-import '../../../../core/core_component/app_toast.dart';
 import '../../../../core/network/api_enum.dart';
 import '../model/doctors_model.dart';
 import 'package:dio/dio.dart' as dio;
@@ -44,7 +44,7 @@ class DoctorsDataSource {
       isFormData: true,
     );
     if (respo != null) {
-      AppToast.showToast(message: "تم إضافة الطبيب بنجاح");
+      MySnackBar.show(message: "تم إضافة الطبيب بنجاح !");
       Get.back();
       return true;
     }
@@ -63,7 +63,7 @@ class DoctorsDataSource {
       isFormData: true,
     );
     if (respo != null) {
-      AppToast.showToast(message: "تم تعديل معلومات الطبيب بنجاح");
+      MySnackBar.show(message: "تم تعديل معلومات الطبيب بنجاح !");
       Get.back();
       return true;
     }

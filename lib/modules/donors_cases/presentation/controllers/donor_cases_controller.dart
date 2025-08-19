@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/modules/donors_cases/data/donor_cases_data_source.dart';
 import '../../data/donor_cases_model.dart';
 
@@ -79,6 +80,8 @@ class DonorCasesController extends GetxController {
     await DonorCasesDataSource.deleteDonorCase(id: id);
     isLoadingDel = false ;
     update();
+    Get.back();
+    MySnackBar.show(message: "تم حذف حالة التبرع بنجاح !");
     donations();
     update();
   }

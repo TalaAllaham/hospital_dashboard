@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
 import 'package:web_project/modules/donors_cases/presentation/controllers/donor_cases_binding.dart';
 import 'package:web_project/modules/donors_cases/presentation/controllers/donor_cases_controller.dart';

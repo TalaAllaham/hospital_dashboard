@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../../core/core_component/my_snackbar.dart';
 import '../../../data/data_source/patients_data_source.dart';
 import '../../../data/model/patient_model.dart';
 
@@ -137,8 +138,7 @@ class PatientsController extends GetxController {
     };
       isLoadingPatient2 = true;
       update();
-     bool success = await PatientsDataSource.updatePatient(id,data);
-     if (success) patients();
+     await PatientsDataSource.updatePatient(id,data);
       isLoadingPatient2 = false;
       update();
   }
@@ -192,6 +192,8 @@ class PatientsController extends GetxController {
     await PatientsDataSource.deletePatient(id: id);
     isLoadingDel = false ;
     update();
+    Get.back();
+    MySnackBar.show(message: "تم حذف المريض بنجاح !");
     patients();
     update();
   }

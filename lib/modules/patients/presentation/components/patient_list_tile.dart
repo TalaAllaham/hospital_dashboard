@@ -8,10 +8,12 @@ class PatientListTile extends StatelessWidget {
     required this.title,
     required this.trailing,
     this.size,
+    this.leading,
   });
 
   final String title;
   final String trailing;
+  final Widget? leading;
   final double? size;
 
   @override
@@ -42,6 +44,8 @@ class PatientListTile extends StatelessWidget {
               overflow: TextOverflow.visible,
             ),
           ),
+          SizedBox(width: 4.vmin),
+          leading ?? SizedBox(),
         ],
       ),
     );

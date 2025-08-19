@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../core/const/const_api.dart';
-import '../../../../core/network/api_enum.dart';
-import '../../../../core/network/api_helper.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import '../../data/diseases_data_source.dart';
 import '../../data/diseases_model.dart';
 
@@ -79,6 +77,8 @@ class DiseasesController extends GetxController {
     await DiseasesDataSource.deleteDisease(id: id);
     isLoadingDel = false;
     update();
+    Get.back();
+    MySnackBar.show(message: "تم حذف الحالة المرضية بنجاح !");
     diseases();
     update();
   }

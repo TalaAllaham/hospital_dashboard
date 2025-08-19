@@ -42,8 +42,7 @@ class EditDoctorScreen extends GetView<DoctorsController> {
                       text: "تعديل معلومات الطبيب",
                       backButton: IconButton(
                         onPressed: () {
-                          Get.back();
-                          controller.clearAllFields();},
+                          Get.back();},
                         icon: Icon(Icons.arrow_forward, size: 5.vmin, color: Colors.white),
                       ),
                     ),

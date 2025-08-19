@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import '../../../../core/core_component/my_snackbar.dart';
 import '../../data/donor_model.dart';
 import '../../data/donors_data_source.dart';
 
@@ -28,6 +29,7 @@ class DonorsController extends GetxController {
     isLoadingDel = false ;
     update();
     Get.back();
+    MySnackBar.show(message: "تم حذف المتبرع بنجاح !");
     donors();
     update();
   }

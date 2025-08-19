@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:web_project/core/core_component/app_toast.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/core/network/api_helper.dart';
 import '../../../../core/const/const_api.dart';
 import '../../../../core/network/api_enum.dart';
@@ -39,38 +40,29 @@ class PatientsDataSource {
         body: patientData
     );
     if (response != null) {
-      AppToast.showToast(message: "تمت إضافة المريض بنجاح");
+      MySnackBar.show(message: "تمت إضافة المريض بنجاح !");
       Get.back();
       return true;
     }
     return false;
   }
 
-  static Future<bool> updatePatient(int id,Map<String, dynamic> patientData) async {
+  static Future<void> updatePatient(int id,Map<String, dynamic> patientData) async {
     final response = await apiHelper.sendRequest(context: Get.context!,
         endPoint: ConstApi.updatePatient(id),
         method: RequestType.put,
         body: patientData
     );
     if (response != null) {
-      AppToast.showToast(message: "تم تعديل معلومات المريض بنجاح");
-      Get.back();
-      return true;
+      MySnackBar.show(message: "تم تعديل معلومات المريض بنجاح !");
     }
-    return false;
   }
 
-  static Future<bool> deletePatient({required int id}) async {
-    var response = await apiHelper.sendRequest(
+  static Future<void> deletePatient({required int id}) async {
+    await apiHelper.sendRequest(
       context: Get.context!,
       endPoint: ConstApi.deletePatient(id),
       method: RequestType.delete,
     );
-    if (response != null) {
-      AppToast.showToast(message: "تم حذف المريض بنجاح");
-      Get.back();
-      return true;
-    }
-    return false;
   }
 }

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:web_project/core/core_component/app_toast.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/core/network/api_helper.dart';
 import '../../../../core/const/const_api.dart';
 import '../../../../core/network/api_enum.dart';
@@ -40,7 +41,7 @@ class DonorCasesDataSource {
         body: donationData
     );
     if (response != null) {
-      AppToast.showToast(message: "تمت الموافقة على حالة التبرع");
+      MySnackBar.show(message: "تمت الموافقة على حالة التبرع !");
       Get.back();
       return true;
     }
@@ -55,7 +56,7 @@ class DonorCasesDataSource {
         body: null
     );
     if (response != null) {
-      AppToast.showToast(message: "تم رفض حالة التبرع");
+      MySnackBar.show(message: "تم رفض حالة التبرع");
       return true;
     }
     return false;
@@ -70,24 +71,18 @@ class DonorCasesDataSource {
         body: donationData
     );
     if (response != null) {
-      AppToast.showToast(message: "تم تعديل حالة التبرع بنجاح");
+      MySnackBar.show(message: "تم تعديل حالة التبرع بنجاح !");
       Get.back();
       return true;
     }
     return false;
   }
 
-  static Future<bool> deleteDonorCase({required int id}) async {
-    var response = await apiHelper.sendRequest(
+  static Future<void> deleteDonorCase({required int id}) async {
+      await apiHelper.sendRequest(
       context: Get.context!,
       endPoint: ConstApi.deleteDonation(id),
       method: RequestType.delete,
     );
-    if (response != null) {
-      AppToast.showToast(message: "تم حذف حالة التبرع بنجاح");
-      Get.back();
-      return true;
-    }
-    return false;
   }
 }

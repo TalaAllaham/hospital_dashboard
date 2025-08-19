@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/modules/consultations/data/consultations_data_source.dart';
 import '../../data/consultations_model.dart';
 
@@ -26,7 +27,7 @@ class ConsultationsController extends GetxController {
     isLoadingDel = false;
     update();
     Get.back();
-    update();
+    MySnackBar.show(message: "تم حذف الاستشارة بنجاح !");
     consultations();
     update();
   }

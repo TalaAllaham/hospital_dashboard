@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:web_project/core/core_component/app_toast.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/core/network/api_helper.dart';
 import 'package:web_project/modules/auth/presentation/screens/login_screen.dart';
 import '../../../core/const/const_api.dart';
@@ -22,9 +21,9 @@ class AuthDataSource {
         }
     );
     if (response != null) {
-      print(response['token']);
+      //print(response['token']);
       final token = response['token'];
-      AppToast.showToast(message: "تم تسجيل الدخول بنجاح ");
+      MySnackBar.show(message: "تم تسجيل الدخول بنجاح !");
       await StorageHelper().setToken(token);
       Get.offAllNamed(PatientsScreen.name);
     }
@@ -38,7 +37,7 @@ class AuthDataSource {
       method: RequestType.post,
     );
     if (response != null) {
-      AppToast.showToast(color: Colors.red,message: "تم تسجيل الخروج بنجاح ");
+      MySnackBar.show(message: "تم تسجيل الخروج بنجاح !");
       StorageHelper().removeToken();
       Get.offAllNamed(LoginScreen.name);
     }

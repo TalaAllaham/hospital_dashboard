@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/modules/specialties/data/data_source/speciality_data_source.dart';
 import 'package:web_project/modules/specialties/data/model/speciality_model.dart';
 
@@ -65,6 +66,7 @@ class SpecialityController extends GetxController {
     isLoadingDel = false;
     update();
     Get.back();
+    MySnackBar.show(message: "تم حذف الاختصاص بنجاح !");
     specialities();
     update();
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/core_component/my_snackbar.dart';
 import '../../../doctors/data/data_source/doctors_data_source.dart';
 import '../../../doctors/data/model/doctors_model.dart' as doc;
 import '../../../patients/data/data_source/patients_data_source.dart';
@@ -129,6 +130,7 @@ class AppointmentController extends GetxController {
     isLoadingDel = false;
     update();
     Get.back();
+    MySnackBar.show(message: "تم حذف الموعد بنجاح !");
     appointments();
     update();
   }

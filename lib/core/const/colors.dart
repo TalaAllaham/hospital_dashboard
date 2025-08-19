@@ -24,7 +24,8 @@ import '../../modules/specialties/presentation/screens/specialties_screen.dart';
 class ConstColors {
 
   static const teal = Colors.teal;
-  static const skyBlue = Color.fromRGBO(210,246,250,30);
+  static const snackBarGreen = Color.fromRGBO(46, 204, 113, 1);
+  static const skyBlue = Color.fromRGBO(180, 220, 230, 1);
   static const darkBlue = Color.fromARGB(255,36, 79, 118);
   static const grey = Color(0xFFD7DAE1);
   static const white = Color(0xFFFFFFFF);

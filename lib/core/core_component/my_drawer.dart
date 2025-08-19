@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:web_project/core/core_component/drawer_controller.dart';
 import 'package:web_project/core/core_component/my_popup.dart';
 import 'package:web_project/modules/appointments/presentation/screens/appointments_screen.dart';
 import 'package:web_project/modules/consultations/presentation/screens/consultations_screen.dart';
@@ -17,6 +19,8 @@ class MyDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final drawerController = Get.put(Drawer2Controller());
+
     return Container(
       color: ConstColors.darkBlue,
       height: double.infinity,
@@ -36,9 +40,11 @@ class MyDrawer extends StatelessWidget {
                       title: 'المرضى',
                       icon: Icons.group,
                       name: PatientsScreen.name,
+                      controller: drawerController,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
+                      controller: drawerController,
                       title: 'الأطباء',
                       icon: Icons.health_and_safety,
                       name: DoctorsScreen.name,
@@ -48,48 +54,59 @@ class MyDrawer extends StatelessWidget {
                       title: 'المتبرعين',
                       icon: Icons.volunteer_activism,
                       name: DonorsScreen.name,
+                      controller: drawerController,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'المواعيد',
                       icon: Icons.access_time_outlined,
                       name: AppointmentsScreen.name,
+                      controller: drawerController,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'الاختصاصات',
                       icon: Icons.library_add_sharp,
                       name: SpecialtiesScreen.name,
+                      controller: drawerController,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'الاستشارات',
                       icon: Icons.checklist_rtl_rounded,
                       name: ConsultationsScreen.name,
+                      controller: drawerController,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'حالات التبرع',
                       icon: Icons.monetization_on_outlined,
                       name: DonorsCasesScreen.name,
+                      controller: drawerController,
                     ),
                     Divider(endIndent: 5.vmin),
                     MyListTile(
                       title: 'حالات مرضية',
                       icon: Icons.medical_services_rounded,
                       name: DiseasesScreen.name,
+                      controller: drawerController,
                     ),
                     Divider(endIndent: 5.vmin),
                     ListTile(
-                      title: Text("تسجيل الخروج",
+                      title: Text(
+                        "تسجيل الخروج",
                         style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 13.sp,
-                    )),
-                      leading: Icon(Icons.exit_to_app_outlined, color: Colors.white),
+                          color: Colors.white,
+                          fontSize: 13.sp,
+                        ),
+                      ),
+                      leading: const Icon(Icons.exit_to_app_outlined, color: Colors.white),
                       onTap: () {
                         logOutPopup();
-                        })])
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

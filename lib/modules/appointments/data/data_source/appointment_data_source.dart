@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
+import 'package:web_project/core/core_component/my_snackbar.dart';
 import '../../../../core/const/const_api.dart';
-import '../../../../core/core_component/app_toast.dart';
 import '../../../../core/network/api_enum.dart';
 import '../../../../core/network/api_helper.dart';
 import '../model/appointment_model.dart';
@@ -25,7 +25,7 @@ class AppointmentDataSource {
         body: appointmentData
     );
     if( response !=null){
-      AppToast.showToast(message: "تمت العملية بنجاح");
+      MySnackBar.show(message: "تمت العملية بنجاح !");
       Get.back();
       return true;
     }
@@ -39,7 +39,7 @@ class AppointmentDataSource {
         body: appointmentData
     );
     if( response !=null){
-      AppToast.showToast(message: "تمت العملية بنجاح");
+      MySnackBar.show(message: "تمت العملية بنجاح !");
       Get.back();
       return true;
     }
