@@ -356,7 +356,7 @@ class ApiHelper {
     }
 
     // عرض رسالة الخطأ
-    MySnackBar.show(message: message, color: Colors.red);
+    MySnackBar.show(message: message, color: Colors.red.shade400);
 
     // تسجيل الخطأ في نظام التسجيل
 

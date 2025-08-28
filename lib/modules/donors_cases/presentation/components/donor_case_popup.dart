@@ -4,21 +4,17 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:web_project/modules/donors_cases/presentation/controllers/donor_cases_controller.dart';
 import '../../../../core/const/colors.dart';
 import '../../../../core/core_component/app_button.dart';
-import '../../../../core/core_component/my_dropdown.dart';
 import '../../../auth/presentation/components/auth_text_field.dart';
 
 
 class DonorCasePopup extends StatelessWidget {
   final VoidCallback onSubmit;
   final String text;
-
-  final bool showStatusDropdown;
   final bool isLoading;
 
   const DonorCasePopup({
     super.key,
     required this.onSubmit,
-    this.showStatusDropdown = true,
     this.isLoading = false,
     required this.text,
   });
@@ -75,27 +71,6 @@ class DonorCasePopup extends StatelessWidget {
                         },
                       ),
                       SizedBox(height: 1.5.vmin),
-                    if (showStatusDropdown) ...[
-                      MyDropdown(
-                        w: 48.vmin,
-                        size: 13.sp,
-                        hint: controller.statusCont.text == "accepted"
-                            ? "مقبول"
-                            : controller.statusCont.text == "rejected"
-                            ? "مرفوض"
-                            : "في الانتظار",
-                        list: ["مقبول", "في الانتظار", "مرفوض"],
-                        label: "حالة التبرع :",
-                        onChanged: (val) {
-                          controller.statusCont.text = val == "مقبول"
-                              ? "accepted"
-                              : val == "مرفوض"
-                              ? "rejected"
-                              : "pending";
-                        },
-                      ),
-                      SizedBox(height: 2.vmin),
-                    ],
                     isLoading ? const Center(
                       child: CircularProgressIndicator(
                         color: ConstColors.darkBlue,

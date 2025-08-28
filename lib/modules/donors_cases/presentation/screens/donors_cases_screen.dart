@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:web_project/core/core_component/my_appbar.dart';
+import 'package:web_project/core/core_component/my_my_appbar.dart';
 import 'package:web_project/modules/donors_cases/presentation/controllers/donor_cases_binding.dart';
 import 'package:web_project/modules/donors_cases/presentation/controllers/donor_cases_controller.dart';
 import '../../../../core/const/colors.dart';
@@ -24,25 +25,32 @@ class DonorsCasesScreen extends GetView<DonorCasesController>{
               MyDrawer(),
               Expanded(
                 flex: 4,
-                child: Column(
-                  children: [
-                    MyAppbar(text: "حالات التبرع"),
-                    Expanded(
-                    child: GetBuilder<DonorCasesController>(
-                      initState: (state) {
-                        WidgetsBinding.instance.addPostFrameCallback(
-                                (_) => controller.donations());},
-                        builder: (controller) => controller.isLoadingDonation ?
-                        const Center(child: CircularProgressIndicator(
-                        color: ConstColors.darkBlue)) :
-                    GridView.builder(
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    childAspectRatio: 0.8),
-                    itemCount: controller.data!.length,
-                    itemBuilder: (context, i) => DonorCaseContainer(donation : controller.data![i])),
-               ))
-               ])
+                child: GetBuilder<DonorCasesController>(
+                    initState: (state) {
+                      WidgetsBinding.instance.addPostFrameCallback(
+                              (_) {
+                                controller.donations();
+                                controller.fetchExtraMoney();
+                                });},
+                    builder: (controller) {
+                    return Column(
+                      children: [
+                        MyAppbarWithExtra(),
+                        Expanded(
+                        child:
+                            controller.isLoadingDonation ?
+                            const Center(child: CircularProgressIndicator(
+                            color: ConstColors.darkBlue)) :
+                        GridView.builder(
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        childAspectRatio: 0.75),
+                        itemCount: controller.data!.length,
+                        itemBuilder: (context, i) => DonorCaseContainer(donation : controller.data![i])),
+                        )
+                     ]);
+                  }
+                )
                )])
                );
   }

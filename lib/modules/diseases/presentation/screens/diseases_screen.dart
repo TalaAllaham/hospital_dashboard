@@ -40,7 +40,7 @@ class DiseasesScreen extends GetView<DiseasesController>{
                     )): GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 3,
-                          childAspectRatio: 0.75
+                          childAspectRatio: 0.7
                       ),
                       itemCount: controller.data.length,
                       itemBuilder: (context, i) => DiseaseContainer(disease: controller.data[i]))

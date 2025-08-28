@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/core/network/api_helper.dart';
 import '../../../../core/const/const_api.dart';
 import '../../../../core/network/api_enum.dart';

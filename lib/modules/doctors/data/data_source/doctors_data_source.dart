@@ -26,7 +26,6 @@ class DoctorsDataSource {
       endPoint: ConstApi.doctorInfo(id),
       method: RequestType.get,
     );
-
     var data = response['data'];
     Doctor doctor = Doctor.fromJson(data);
     return doctor;
@@ -44,8 +43,8 @@ class DoctorsDataSource {
       isFormData: true,
     );
     if (respo != null) {
-      MySnackBar.show(message: "تم إضافة الطبيب بنجاح !");
       Get.back();
+      MySnackBar.show(message: "تم إضافة الطبيب بنجاح !");
       return true;
     }
     return false;
@@ -57,14 +56,16 @@ class DoctorsDataSource {
       endPoint: ConstApi.updateDoctor(id),
       method: RequestType.put,
       body2: formData,
+      requiresAuth: true,
       headers: {
+        "_method": "PUT",
         'Content-Type': 'multipart/form-data',
       },
       isFormData: true,
     );
     if (respo != null) {
-      MySnackBar.show(message: "تم تعديل معلومات الطبيب بنجاح !");
       Get.back();
+      MySnackBar.show(message: "تم تعديل معلومات الطبيب بنجاح !");
       return true;
     }
     return false;

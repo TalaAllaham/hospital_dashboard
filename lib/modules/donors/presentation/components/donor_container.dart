@@ -67,7 +67,7 @@ class DonorContainer extends GetView<DonorsController> {
             ),
             PatientListTile(
               title: "الجنس :",
-              trailing: donor.gender,
+              trailing: donor.gender =="female" ? "أنثى" : "ذكر",
             ),
             PatientListTile(
               title: "البلد :",

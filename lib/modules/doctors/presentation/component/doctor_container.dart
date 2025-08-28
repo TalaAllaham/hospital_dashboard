@@ -66,7 +66,7 @@ class DoctorContainer extends GetView<DoctorsController> {
                                     backgroundColor: Colors.grey.shade400,
                                     child: IconButton(
                                         onPressed: () async{
-                                          await controller.doctorInfo(doctor.id);
+                                          //await controller.doctorInfo(doctor.id);
                                           controller.initData(
                                             firstName: doctor.firstName,
                                             fatherName: doctor.fatherName,

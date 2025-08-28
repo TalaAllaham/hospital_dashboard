@@ -40,7 +40,7 @@ class DonorsScreen extends GetView<DonorsController> {
                           child: GridView.builder(
                               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 3,
-                                  childAspectRatio: 1),
+                                  childAspectRatio: 1.1),
                               itemCount: controller.data!.length,
                               itemBuilder: (context, i) => DonorContainer(donor: controller.data![i])),
                         )

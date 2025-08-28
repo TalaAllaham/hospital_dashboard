@@ -1,4 +1,3 @@
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -13,7 +12,7 @@ import '../../../../core/core_component/my_appbar.dart';
 class DoctorInfoScreen extends GetView<DoctorsController> {
   const DoctorInfoScreen({super.key});
 
-  static const name = "/doctorinfo";
+  static const name = "/doctor_info";
   static final page = GetPage(
     name: name,
     page: () => const DoctorInfoScreen(),
@@ -129,35 +128,52 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                   ),
                                 ),
                                 Expanded(
-                                  child: ListView.builder(
-                                    shrinkWrap: true,
-                                    physics: NeverScrollableScrollPhysics(),
-                                    itemCount: controller.shifts.length,
-                                    itemBuilder: (context, index) {
-                                      final shift = controller.shifts[index];
-                                      return Card(
-                                        margin: EdgeInsets.symmetric(vertical: 1.vmin),
-                                        child: Padding(
-                                          padding: EdgeInsets.all(1.vmin),
-                                          child: Column(
-                                            children: [
-                                              PatientListTile(
-                                                title: "اليوم :",
-                                                trailing: shift.dayId.toString(),
-                                              ),
-                                              PatientListTile(
-                                                title: "من الساعة :",
-                                                trailing: shift.from.toString(),
-                                              ),
-                                              PatientListTile(
-                                                title: "إلى الساعة :",
-                                                trailing: shift.to.toString(),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      );
-                                    },
+                                  child: Column(
+                                    children: [
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "نبذة :",
+                                          trailing: model.bio
+                                      ),
+                                      GetBuilder<DoctorsController>(
+                                        initState: (state){
+                                          WidgetsBinding.instance.addPostFrameCallback(
+                                          (_) => controller.doctorInfo(model.id));},
+                                        builder: (controller) =>
+                                          controller.isLoadingDoctor ?
+                                           CircularProgressIndicator()
+                                          :ListView.builder(
+                                            shrinkWrap: true,
+                                            physics: NeverScrollableScrollPhysics(),
+                                            itemCount: controller.doctor?.shifts.length ?? 2,
+                                            itemBuilder: (context, index) {
+                                              final shift = controller.doctor!.shifts[1];
+                                              return Card(
+                                                margin: EdgeInsets.symmetric(vertical: 1.vmin),
+                                                child: Padding(
+                                                  padding: EdgeInsets.all(1.vmin),
+                                                  child: Column(
+                                                    children: [
+                                                      PatientListTile(
+                                                        title: "اليوم :",
+                                                        trailing: shift.dayId.toString(),
+                                                      ),
+                                                      PatientListTile(
+                                                        title: "من الساعة :",
+                                                        trailing: shift.from.toString(),
+                                                      ),
+                                                      PatientListTile(
+                                                        title: "إلى الساعة :",
+                                                        trailing: shift.to.toString(),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          )
+                                      ),
+                                    ],
                                   ),
                                 )
                               ],
@@ -165,8 +181,8 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                         ]),
                       ),
                     ))]),
-                  ),
-                ],
-              ));
+                ),
+            ],
+      ));
   }
 }

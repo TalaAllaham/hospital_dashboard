@@ -25,8 +25,8 @@ class AppointmentDataSource {
         body: appointmentData
     );
     if( response !=null){
-      MySnackBar.show(message: "تمت العملية بنجاح !");
       Get.back();
+      MySnackBar.show(message: "تمت العملية بنجاح !");
       return true;
     }
     return false;
@@ -39,8 +39,8 @@ class AppointmentDataSource {
         body: appointmentData
     );
     if( response !=null){
-      MySnackBar.show(message: "تمت العملية بنجاح !");
       Get.back();
+      MySnackBar.show(message: "تمت العملية بنجاح !");
       return true;
     }
     return false;

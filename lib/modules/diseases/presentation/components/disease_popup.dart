@@ -73,7 +73,7 @@ class DiseasePopup extends GetView<DiseasesController> {
                             ),
                             MyDropdown(
                               size: 13.sp,
-                              hint: controller.isShownCont ==0 ? "نعم" : "لا",
+                              hint: controller.isShownCont.text,
                               list: ["نعم" , "لا"],
                               label: "الحالة مرئية :",
                               onChanged: (val) {

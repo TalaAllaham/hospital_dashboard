@@ -27,8 +27,8 @@ class DiseasesDataSource {
         body: diseaseData
     );
     if (response != null) {
-      MySnackBar.show(message: "تم تعديل الحالة المرضية بنجاح !");
       Get.back();
+      MySnackBar.show(message: "تم تعديل الحالة المرضية بنجاح !");
       return true;
     }
     return false;

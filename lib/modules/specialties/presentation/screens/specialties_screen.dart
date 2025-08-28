@@ -96,7 +96,7 @@ class SpecialtiesScreen extends GetView<SpecialityController> {
                                                     showDialog(
                                                       context: context,
                                                       builder: (_) => SpecialtyPopup<SpecialityController>(
-                                                        message: "أدخل اسم الاختصاص",
+                                                        message: "تعديل اسم الاختصاص",
                                                         onTap: ()=> controller.specialityUpdate(specialty.id),
                                                       ),
                                                     );

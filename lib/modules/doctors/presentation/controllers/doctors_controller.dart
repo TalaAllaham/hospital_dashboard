@@ -115,6 +115,7 @@ class DoctorsController extends GetxController {
     meetCostCont.text = meetCost;
     bioCont.text = bio;
     shiftsB = shiftsBack!;
+    specialityCont.text = specialityName;
     shiftsCountCont.text = shifts.length.toString();
     update();
   }
@@ -146,15 +147,17 @@ class DoctorsController extends GetxController {
     final imageMultipart = imageBytes != null
         ? await dio.MultipartFile.fromBytes(
       imageBytes!,
+      filename: 'doctor_image.jpg',
+      contentType: MediaType('image', 'jpeg'),
     )
         : null;
-    final dio.FormData formData = dio.FormData.fromMap({
+    final formData = dio.FormData.fromMap({
       "first_name": firstNameCont.text,
       "father_name": fatherNameCont.text,
       "last_name": lastNameCont.text,
       "birth_date": birthDateCont.text,
       "gender": gen,
-      "specialty_id": selectedSpecialityId,
+      "specialty_id": selectedSpecialityId ?? doctor!.specialtyId,
       "national_number": nationalNumberCont.text,
       "address": addressCont.text,
       "phone": phoneCont.text,
@@ -163,18 +166,21 @@ class DoctorsController extends GetxController {
       "experience_years": experienceYearsCont.text,
       "meet_cost": meetCostCont.text,
       "bio": bioCont.text,
+      "_method" :"PUT",
       if (imageMultipart != null) "image": imageMultipart,
     });
     for (int i = 0; i < shifts.length; i++) {
-      formData.fields.addAll([
-        MapEntry("shifts[$i][day_id]", shifts[i].dayId.toString()),
-        MapEntry("shifts[$i][from]", shifts[i].from.toString()),
-        MapEntry("shifts[$i][to]", shifts[i].to.toString()),
-      ]);
+      {
+        formData.fields.addAll([
+          MapEntry("shifts[$i][day_id]", shifts[i].dayId.toString()),
+          MapEntry("shifts[$i][from]", shifts[i].from.toString()),
+          MapEntry("shifts[$i][to]", shifts[i].to.toString()),
+        ]);
+      }
     }
     isLoadingDoctor2 = true;
     update();
-    bool success = await DoctorsDataSource.updateDoctor(id, formData);
+    bool success = await DoctorsDataSource.updateDoctor(id,formData);
     if (success) doctors();
     isLoadingDoctor2 = false;
     update();
@@ -212,11 +218,13 @@ class DoctorsController extends GetxController {
       if (imageMultipart != null) "image": imageMultipart,
     });
     for (int i = 0; i < shifts.length; i++) {
-      formData.fields.addAll([
-        MapEntry("shifts[$i][day_id]", shifts[i].dayId.toString()),
-        MapEntry("shifts[$i][from]", shifts[i].from.toString()),
-        MapEntry("shifts[$i][to]", shifts[i].to.toString()),
-      ]);
+      if (shifts[i].dayId != null && shifts[i].from != null && shifts[i].to != null) {
+        formData.fields.addAll([
+          MapEntry("shifts[$i][day_id]", shifts[i].dayId.toString()),
+          MapEntry("shifts[$i][from]", shifts[i].from.toString()),
+          MapEntry("shifts[$i][to]", shifts[i].to.toString()),
+        ]);
+      }
     }
     isloading = true;
     update();

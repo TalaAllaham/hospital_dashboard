@@ -13,7 +13,7 @@ import '../../../patients/presentation/components/patient_text_field.dart';
 class EditDoctorScreen extends GetView<DoctorsController> {
   const EditDoctorScreen({super.key});
 
-  static const name = "/edit1doctor";
+  static const name = "/edit_doctor";
   static final page = GetPage(
     name: name,
     page: () => const EditDoctorScreen(),
@@ -58,38 +58,6 @@ class EditDoctorScreen extends GetView<DoctorsController> {
                         child: SingleChildScrollView(
                           child: Column(
                             children: [
-                              CircleAvatar(
-                                radius: 10.vmin,
-                                backgroundColor: ConstColors.darkBlue,
-                                child: Stack(
-                                  children: [
-                                    controller.imageBytes == null
-                                        ? Icon(Icons.person, size: 15.vmin, color: Colors.white)
-                                        : ClipOval(
-                                      child: Image.memory(
-                                        controller.imageBytes!,
-                                        width: 20.vmin,
-                                        height: 20.vmin,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                    Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: CircleAvatar(
-                                        backgroundColor: Colors.white,
-                                        child: IconButton(
-                                          onPressed: () {
-                                            controller.pickImage();
-                                          },
-                                          icon: Icon(Icons.camera_alt, color: ConstColors.darkBlue),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(height: 3.vmin),
                               Padding(
                                 padding: EdgeInsets.all(2.vmin),
                                 child: Row(
@@ -117,8 +85,11 @@ class EditDoctorScreen extends GetView<DoctorsController> {
                                             hint: controller.genderCont.text == "male" ? "ذكر" : "أنثى",
                                             list: ["ذكر", "أنثى"],
                                             label: "الجنس",
-                                            onChanged: (val) => controller.genderCont.text = val,
-                                          ),
+                                            onChanged: (val) {
+                                              controller.genderCont.text =
+                                              val == "ذكر" ? "male" : "female";
+                                              controller.update();
+                                            }),
                                           PatientTextField(
                                             label: "تاريخ الميلاد",
                                             controller: controller.birthDateCont,

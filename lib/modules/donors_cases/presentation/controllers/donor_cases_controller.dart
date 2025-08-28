@@ -13,13 +13,13 @@ class DonorCasesController extends GetxController {
   final amountCont = TextEditingController();
   final statusCont = TextEditingController();
 
-  List<DonorCase>? data =[];
+  List<DonorCase>? data = [];
 
   void initData({
     required int amount,
     required String status,
   }) {
-    statusCont.text = status ;
+    statusCont.text = status;
     amountCont.text = amount.toString();
   }
 
@@ -34,16 +34,18 @@ class DonorCasesController extends GetxController {
   }
 
   bool isAccepting = false;
+
   Future<void> accept(int id) async {
     final data = {
-      "amount" : amountCont.text
+      "amount": amountCont.text
     };
     isAccepting = true;
     update();
-    await DonorCasesDataSource.acceptDonation(id,data);
+    await DonorCasesDataSource.acceptDonation(id, data);
     isAccepting = false;
     update();
     donations();
+    fetchExtraMoney();
   }
 
   Future<void> reject(int id) async {
@@ -53,41 +55,30 @@ class DonorCasesController extends GetxController {
     isAccepting = false;
     update();
     donations();
+    fetchExtraMoney();
   }
-
-  bool isLoadingDonation2 = false ;
-
-  Future<void> donationUpdate(int id) async {
-    final data = {
-      "amount": amountCont.text,
-      "status": statusCont.text,
-    };
-    isLoadingDonation2 = true;
-    update();
-    bool success = await DonorCasesDataSource.updateDonorCase(donation!.id!,data);
-    if (success) donations();
-    isLoadingDonation2 = false;
-    update();
-  }
-
-  bool isLoading = false;
-
-
   bool isLoadingDel = false;
+
   Future<void> deleteDonation(int id) async {
-    isLoadingDel = true ;
+    isLoadingDel = true;
     update();
     await DonorCasesDataSource.deleteDonorCase(id: id);
-    isLoadingDel = false ;
+    isLoadingDel = false;
     update();
     Get.back();
     MySnackBar.show(message: "تم حذف حالة التبرع بنجاح !");
     donations();
+    fetchExtraMoney();
     update();
   }
-
-  @override
-  void onInit() {
-    super.onInit();
-  }
+  int? extraMoney;
+  bool isLoading2 = false;
+  Future<void> fetchExtraMoney() async {
+      isLoading2 = true;
+      update();
+      extraMoney = await DonorCasesDataSource.getExtraMoney();
+      isLoading2 = false;
+      update();
+    }
 }
+

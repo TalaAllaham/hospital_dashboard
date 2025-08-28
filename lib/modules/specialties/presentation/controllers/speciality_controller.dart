@@ -35,7 +35,6 @@ class SpecialityController extends GetxController {
     await SpecialityDataSource.updateSpeciality(id,data);
     isLoadingSpec2 = false;
     update();
-    Get.back();
     specialities();
     update();
   }
@@ -50,8 +49,6 @@ class SpecialityController extends GetxController {
       await SpecialityDataSource.storeSpeciality(data);
       isLoadingSpec2=false;
       update();
-      update();
-      Get.back();
       specialities();
       update();
   }

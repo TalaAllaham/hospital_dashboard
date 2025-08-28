@@ -14,7 +14,7 @@ import '../controllers/appointment_binding.dart';
 class EditAppointmentScreen extends StatelessWidget {
   const EditAppointmentScreen({super.key});
 
-  static const name = "/editAppointment";
+  static const name = "/edit_appointment";
   static final page = GetPage(
     name: name,
     page: () => const EditAppointmentScreen(),
@@ -34,7 +34,7 @@ class EditAppointmentScreen extends StatelessWidget {
               child: Column(
                 children: [
                   MyAppbar(
-                    text: "تعديل موعد",
+                    text: "تعديل الموعد",
                     backButton: IconButton(
                       onPressed: () => Get.back(),
                       icon: Icon(Icons.arrow_forward, size: 5.vmin, color: Colors.white),
@@ -85,7 +85,7 @@ class EditAppointmentScreen extends StatelessWidget {
                               if (val == null || val.isEmpty) {
                               return "هذا الحقل مطلوب !";}},
                                 list: ["إعادة جدولة","مكتمل"],
-                                label: "أدخل الموعد :",
+                                label: "حالة الموعد :",
                                 onChanged: (value) => controller.statusCont.text = value ==
                                     "إعادة جدولة" ? "rescheduled" :
                                     "done"

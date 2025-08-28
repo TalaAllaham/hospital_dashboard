@@ -20,7 +20,6 @@ class Diseases {
   Doctor? doctor;
   Patient? patient;
   SpecialityModel? specialty;
-  //bool isCompleted;
 
   Diseases({
     this.id,

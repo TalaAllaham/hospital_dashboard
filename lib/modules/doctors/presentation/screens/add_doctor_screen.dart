@@ -14,7 +14,7 @@ import '../../../patients/presentation/components/patient_text_field.dart';
 class AddDoctorScreen extends GetView<DoctorsController> {
   const AddDoctorScreen({super.key});
 
-  static const name = "/adddoctor";
+  static const name = "/add_doctor";
   static final page = GetPage(
     name: name,
     page: () => const AddDoctorScreen(),
@@ -64,45 +64,6 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                           key: formKey,
                           child: Column(
                             children: [
-                              CircleAvatar(
-                                radius: 10.vmin,
-                                backgroundColor: ConstColors.darkBlue,
-                                child: Stack(
-                                  children: [
-                                    controller.imageBytes == null
-                                        ? Icon(
-                                      Icons.person,
-                                      size: 15.vmin,
-                                      color: Colors.white,
-                                    )
-                                        : ClipOval(
-                                      child: Image.memory(
-                                        controller.imageBytes!,
-                                        width: 20.vmin,
-                                        height: 20.vmin,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                    Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: CircleAvatar(
-                                        backgroundColor: Colors.white,
-                                        child: IconButton(
-                                          onPressed: () {
-                                            controller.pickImage();
-                                          },
-                                          icon: Icon(
-                                            Icons.camera_alt,
-                                            color: ConstColors.darkBlue,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(height: 3.vmin),
                               Padding(
                                 padding: EdgeInsets.all(2.vmin),
                                 child: Row(
@@ -268,7 +229,7 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                     ),
                                     SizedBox(
                                       width: 5.vmin,
-                                      height: 215.vmin,
+                                      height: 230.vmin,
                                       child: VerticalDivider(width: 2.vmin, color: Colors.black),
                                     ),
                                     Expanded(

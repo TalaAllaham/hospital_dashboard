@@ -64,7 +64,7 @@ class DiseaseContainer extends GetView<DiseasesController> {
                           controller.initData(
                                neededAmount: disease.neededAmount.toString(),
                                donationStatus: disease.donationStatus.toString(),
-                               isShown: disease.isShown == 0  ? "نعم" : "لا");
+                               isShown: disease.isShown ?? 0);
                           controller.disease = disease;
                           showDialog(
                             context: context,
@@ -143,9 +143,9 @@ class DiseaseContainer extends GetView<DiseasesController> {
   Color getUrgencyColor() {
     final level = disease.urgencyLevel;
     switch(level) {
-      case 'high':
+      case 'عالية':
         return Colors.red.shade200;
-      case 'low':
+      case 'منخفضة':
         return Colors.green.shade200;
       default :
       return Colors.yellow.shade100;

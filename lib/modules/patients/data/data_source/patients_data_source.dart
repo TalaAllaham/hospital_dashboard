@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:web_project/core/core_component/app_toast.dart';
 import 'package:web_project/core/core_component/my_snackbar.dart';
 import 'package:web_project/core/network/api_helper.dart';
 import '../../../../core/const/const_api.dart';
@@ -21,18 +20,6 @@ class PatientsDataSource {
     return patients;
   }
 
-  static Future<Patient> getPatientInfo(int id) async {
-    var response = await apiHelper.sendRequest(
-        context: Get.context!,
-        endPoint: ConstApi.patientInfo(id),
-        method: RequestType.get
-
-    );
-    var data = response['data'];
-    var patient = data.map((e) => Patient.fromJson(e));
-    return patient;
-  }
-
   static Future<bool> storePatient(Map<String, dynamic> patientData) async {
     var response = await apiHelper.sendRequest(context: Get.context!,
         endPoint: ConstApi.storePatient,
@@ -40,8 +27,8 @@ class PatientsDataSource {
         body: patientData
     );
     if (response != null) {
-      MySnackBar.show(message: "تمت إضافة المريض بنجاح !");
       Get.back();
+      MySnackBar.show(message: "تمت إضافة المريض بنجاح !");
       return true;
     }
     return false;
@@ -54,6 +41,7 @@ class PatientsDataSource {
         body: patientData
     );
     if (response != null) {
+      Get.back();
       MySnackBar.show(message: "تم تعديل معلومات المريض بنجاح !");
     }
   }
