@@ -311,7 +311,6 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                                           if (val == null || val.isEmpty) {
                                                             return "هذا الحقل مطلوب !";}},
                                                         label: "من",
-                                                        controller: TextEditingController(text: shift.from ?? ''),
                                                         onChanged: (val) {
                                                           shift.from = val;
                                                         },
@@ -321,7 +320,6 @@ class AddDoctorScreen extends GetView<DoctorsController> {
                                                           if (val == null || val.isEmpty) {
                                                             return "هذا الحقل مطلوب !";}},
                                                         label: "إلى",
-                                                        controller: TextEditingController(text: shift.to ?? ''),
                                                         onChanged: (val) => shift.to = val,
                                                       ),
                                                     ],

@@ -16,11 +16,9 @@ class Doctor {
   final String licenseNumber;
   final String experienceYears;
   final String meetCost;
-  final String image;
   final String bio;
   final String createdAt;
   final String updatedAt;
-  final String? imageUrl;
   final SpecialityModel specialty;
   final List<ShiftModel> shifts;
 
@@ -40,11 +38,9 @@ class Doctor {
     required this.licenseNumber,
     required this.experienceYears,
     required this.meetCost,
-    required this.image,
     required this.bio,
     required this.createdAt,
     required this.updatedAt,
-    required this.imageUrl,
     required this.specialty,
     required this.shifts,
   });
@@ -66,34 +62,33 @@ class Doctor {
       licenseNumber: json['license_number'] ?? '',
       experienceYears: json['experience_years'] ?? '',
       meetCost: json['meet_cost'] ?? '',
-      image: json['image'] ?? '',
       bio: json['bio'] ?? '',
       createdAt: json['created_at'] ?? '',
       updatedAt: json['updated_at'] ?? '',
-      imageUrl: json['image_url'],
       specialty: json['specialty'] != null
           ? SpecialityModel.fromJson(json['specialty'])
           : SpecialityModel.empty(),
-      shifts: json['shifts'] != null
+      shifts: json['doctor_shifts'] != null
           ? List<ShiftModel>.from(
-          json['shifts'].map((e) => ShiftModel.fromJson(e)))
+          json['doctor_shifts'].map((e) => ShiftModel.fromJson(e)))
           : [],
     );
   }
 }
-
 class ShiftModel {
   int? dayId;
   String? from;
   String? to;
+  String? dayName;
 
-  ShiftModel({this.dayId, this.from, this.to});
+  ShiftModel({this.dayId, this.from, this.to, this.dayName});
 
   factory ShiftModel.fromJson(Map<String, dynamic> json) {
     return ShiftModel(
       dayId: json['day_id'],
       from: json['from'],
       to: json['to'],
+      dayName: json['day'] != null ? json['day']['name'] : null,
     );
   }
 }

@@ -5,15 +5,11 @@ import 'package:web_project/modules/doctors/data/data_source/doctors_data_source
 import 'package:web_project/modules/specialties/data/data_source/speciality_data_source.dart';
 import '../../../specialties/data/model/speciality_model.dart';
 import '../../data/model/doctors_model.dart';
-import 'dart:html' as html;
-import 'dart:typed_data';
 import 'package:dio/dio.dart' as dio;
-import 'package:http_parser/http_parser.dart';
 class DoctorsController extends GetxController {
 
   final formKey = GlobalKey<FormState>();
   Doctor? doctor;
-  Uint8List? imageBytes;
   List<SpecialityModel>? speciality;
   RxList<ShiftModel> shifts = <ShiftModel>[].obs;
   List<ShiftModel> shiftsB = [];
@@ -44,23 +40,6 @@ class DoctorsController extends GetxController {
         child: Text(s.name),
       );
     }).toList() ?? [];
-  }
-
-  void pickImage() {
-    html.FileUploadInputElement uploadInput = html.FileUploadInputElement();
-    uploadInput.accept = 'image/*';
-    uploadInput.click();
-
-    uploadInput.onChange.listen((event) {
-      final file = uploadInput.files!.first;
-      final reader = html.FileReader();
-
-      reader.readAsArrayBuffer(file);
-      reader.onLoadEnd.listen((event) {
-        imageBytes = reader.result as Uint8List;
-        update();
-      });
-    });
   }
 
   final firstNameCont = TextEditingController();
@@ -96,7 +75,6 @@ class DoctorsController extends GetxController {
     required String licenseNumber,
     required String experienceYears,
     required String meetCost,
-    required String? image,
     required String bio,
     required String specialityName,
     required List<ShiftModel>? shiftsBack
@@ -114,10 +92,10 @@ class DoctorsController extends GetxController {
     experienceYearsCont.text = experienceYears;
     meetCostCont.text = meetCost;
     bioCont.text = bio;
-    shiftsB = shiftsBack!;
-    specialityCont.text = specialityName;
+    shifts.value = shiftsBack ?? [];
     shiftsCountCont.text = shifts.length.toString();
     update();
+    specialityCont.text = specialityName;
   }
 
 
@@ -141,17 +119,9 @@ class DoctorsController extends GetxController {
   }
 
   bool isLoadingDoctor2 = false;
-
   Future<void> doctorUpdate(int id) async {
     final gen = genderCont.text == "ذكر" ? "male" : "female";
-    final imageMultipart = imageBytes != null
-        ? await dio.MultipartFile.fromBytes(
-      imageBytes!,
-      filename: 'doctor_image.jpg',
-      contentType: MediaType('image', 'jpeg'),
-    )
-        : null;
-    final formData = dio.FormData.fromMap({
+    final data = {
       "first_name": firstNameCont.text,
       "father_name": fatherNameCont.text,
       "last_name": lastNameCont.text,
@@ -166,38 +136,28 @@ class DoctorsController extends GetxController {
       "experience_years": experienceYearsCont.text,
       "meet_cost": meetCostCont.text,
       "bio": bioCont.text,
-      "_method" :"PUT",
-      if (imageMultipart != null) "image": imageMultipart,
-    });
-    for (int i = 0; i < shifts.length; i++) {
-      {
-        formData.fields.addAll([
-          MapEntry("shifts[$i][day_id]", shifts[i].dayId.toString()),
-          MapEntry("shifts[$i][from]", shifts[i].from.toString()),
-          MapEntry("shifts[$i][to]", shifts[i].to.toString()),
-        ]);
-      }
-    }
+      "shifts": shifts.where((s) => s.dayId != null && s.from != null && s.to != null).map((s) => {
+        "day_id": s.dayId,
+        "from": s.from,
+        "to": s.to,
+      }).toList(),
+    };
+
     isLoadingDoctor2 = true;
     update();
-    bool success = await DoctorsDataSource.updateDoctor(id,formData);
-    if (success) doctors();
+    await DoctorsDataSource.updateDoctor(id, data);
     isLoadingDoctor2 = false;
     update();
+    doctors();
+    update();
   }
+
 
 
   bool isloading = false;
 
   Future<void> storeDoctor() async {
     final gen = genderCont.text == "ذكر" ? "male" : "female";
-    final imageMultipart = imageBytes != null
-        ? await dio.MultipartFile.fromBytes(
-      imageBytes!,
-      filename: 'doctor_image.jpg',
-      contentType: MediaType('image', 'jpeg'),
-    )
-        : null;
     final dio.FormData formData = dio.FormData.fromMap({
       "first_name": firstNameCont.text,
       "father_name": fatherNameCont.text,
@@ -215,7 +175,6 @@ class DoctorsController extends GetxController {
       "experience_years": experienceYearsCont.text,
       "meet_cost": meetCostCont.text,
       "bio": bioCont.text,
-      if (imageMultipart != null) "image": imageMultipart,
     });
     for (int i = 0; i < shifts.length; i++) {
       if (shifts[i].dayId != null && shifts[i].from != null && shifts[i].to != null) {
@@ -264,6 +223,7 @@ class DoctorsController extends GetxController {
     experienceYearsCont.clear();
     meetCostCont.clear();
     bioCont.clear();
+    shiftsCountCont.clear();
   }
 
   Future<void> GetData() async {

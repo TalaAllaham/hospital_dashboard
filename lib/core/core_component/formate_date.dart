@@ -8,3 +8,12 @@ String formatDate(String dateString) {
     return dateString;
   }
 }
+  String formatTime(String? timeString) {
+    if (timeString == null || timeString.isEmpty) return "";
+    try {
+      final date = DateFormat.Hms().parse(timeString);
+      return DateFormat.Hm().format(date);
+    } catch (e) {
+      return timeString;
+    }
+  }

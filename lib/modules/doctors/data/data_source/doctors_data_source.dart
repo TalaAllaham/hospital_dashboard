@@ -49,27 +49,25 @@ class DoctorsDataSource {
     }
     return false;
   }
-
-  static Future<bool> updateDoctor(int id, dio.FormData formData) async {
-    final respo = await apiHelper.sendRequest(
-      context: Get.context!,
-      endPoint: ConstApi.updateDoctor(id),
-      method: RequestType.put,
-      body2: formData,
-      requiresAuth: true,
-      headers: {
-        "_method": "PUT",
-        'Content-Type': 'multipart/form-data',
-      },
-      isFormData: true,
-    );
-    if (respo != null) {
-      Get.back();
-      MySnackBar.show(message: "تم تعديل معلومات الطبيب بنجاح !");
-      return true;
-    }
-    return false;
+  static Future<bool> updateDoctor(int id, Map<String,dynamic> doctorData) async {
+      final respo = await apiHelper.sendRequest(
+        context: Get.context!,
+        endPoint: ConstApi.updateDoctor(id),
+        method: RequestType.put,
+        body: doctorData,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        isFormData: false,
+      );
+      if (respo != null) {
+        Get.back();
+        MySnackBar.show(message: "تم تعديل معلومات الطبيب بنجاح !");
+        return true;
+      }
+      return false;
   }
+
 
   static Future<void> deleteDoctor({required int id}) async {
     await apiHelper.sendRequest(

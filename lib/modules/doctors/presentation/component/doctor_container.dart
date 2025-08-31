@@ -81,8 +81,7 @@ class DoctorContainer extends GetView<DoctorsController> {
                                             experienceYears: doctor.experienceYears.toString(),
                                             licenseNumber: doctor.licenseNumber,
                                             meetCost: doctor.meetCost.toString(),
-                                            shiftsBack: doctor.shifts,
-                                            image: doctor.imageUrl,
+                                            shiftsBack: controller.doctor?.shifts,
                                             specialityName: doctor.specialty.name
                                           );
                                           controller.doctor = doctor;

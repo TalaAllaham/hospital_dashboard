@@ -61,12 +61,11 @@ class PatientsController extends GetxController {
   }) {
      final smokerData=smoker=="1"?"نعم":"لا";
      final pregnantBool = pregnant ==  0 ? "نعم" :"لا" ;
-     final gen = gender == "male" ?  "ذكر": "أنثى";
     firstNameCont.text = firstName;
     fatherNameCont.text = fatherName;
     lastNameCont.text = lastName;
     birthDateCont.text = birthDate;
-    genderCont.text = gen;
+    genderCont.text = gender;
     nationalNumberCont.text = nationalNumber;
     addressCont.text = address ;
     phoneCont.text = phone;
@@ -196,35 +195,6 @@ class PatientsController extends GetxController {
   void onInit() {
     super.onInit();
   }
-
-    // @override
-    // void onClose() {
-    //   firstNameCont.clear();
-    //   fatherNameCont.clear();
-    //   lastNameCont.clear();
-    //   birthDateCont.clear();
-    //   nationalNumberCont.clear();
-    //   addressCont.clear();
-    //   phoneCont.clear();
-    //   emailCont.clear();
-    //   passwordCont.clear();
-    //   confirmPasswordCont.clear();
-    //   emergencyNumberCont.clear();
-    //   insuranceCompanyCont.clear();
-    //   insuranceNumberCont.clear();
-    //   genderCont.clear();
-    //   socialStatusCont.clear();
-    //   smokerCont.clear();
-    //   bloodTypeCont.clear();
-    //   pregnantCont.clear();
-    //   geneticDiseaseCont.clear();
-    //   chronicDiseaseCont.clear();
-    //   drugAllergyCont.clear();
-    //   lastOperationsCont.clear();
-    //   presentMedicinesCont.clear();
-    //   statueCont.clear();
-    //   super.onClose();
-    // }
 
     void clearAllFields() {
       firstNameCont.clear();

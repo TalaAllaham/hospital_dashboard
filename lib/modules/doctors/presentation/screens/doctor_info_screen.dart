@@ -8,6 +8,7 @@ import '../../../../core/core_component/formate_date.dart';
 import '../../../../core/core_component/my_drawer.dart';
 import '../../../patients/presentation/components/patient_list_tile.dart';
 import '../../../../core/core_component/my_appbar.dart';
+import '../../data/model/doctors_model.dart';
 
 class DoctorInfoScreen extends GetView<DoctorsController> {
   const DoctorInfoScreen({super.key});
@@ -21,6 +22,7 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
 
   @override
   Widget build(BuildContext context) {
+    Doctor? doctor;
     var model = controller.doctor;
     return Scaffold(
       body: Row(
@@ -135,19 +137,24 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                           title: "نبذة :",
                                           trailing: model.bio
                                       ),
+                                      PatientListTile(
+                                          size: 6.5.spa,
+                                          title: "المناوبات :",
+                                          trailing: "",
+                                      ),
                                       GetBuilder<DoctorsController>(
                                         initState: (state){
                                           WidgetsBinding.instance.addPostFrameCallback(
                                           (_) => controller.doctorInfo(model.id));},
                                         builder: (controller) =>
                                           controller.isLoadingDoctor ?
-                                           CircularProgressIndicator()
+                                           const CircularProgressIndicator(color: ConstColors.darkBlue)
                                           :ListView.builder(
                                             shrinkWrap: true,
-                                            physics: NeverScrollableScrollPhysics(),
-                                            itemCount: controller.doctor?.shifts.length ?? 2,
+                                            physics: const NeverScrollableScrollPhysics(),
+                                            itemCount: controller.shifts.length,
                                             itemBuilder: (context, index) {
-                                              final shift = controller.doctor!.shifts[1];
+                                              final shift = controller.shifts[index];
                                               return Card(
                                                 margin: EdgeInsets.symmetric(vertical: 1.vmin),
                                                 child: Padding(
@@ -156,15 +163,15 @@ class DoctorInfoScreen extends GetView<DoctorsController> {
                                                     children: [
                                                       PatientListTile(
                                                         title: "اليوم :",
-                                                        trailing: shift.dayId.toString(),
+                                                        trailing: shift.dayName ?? "",
                                                       ),
                                                       PatientListTile(
                                                         title: "من الساعة :",
-                                                        trailing: shift.from.toString(),
+                                                        trailing: formatTime(shift.from ?? ""),
                                                       ),
                                                       PatientListTile(
                                                         title: "إلى الساعة :",
-                                                        trailing: shift.to.toString(),
+                                                        trailing: formatTime(shift.to ?? ""),
                                                       ),
                                                     ],
                                                   ),

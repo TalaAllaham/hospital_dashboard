@@ -91,7 +91,7 @@ class EditPatientScreen extends GetView<PatientsController> {
                                           MyDropdown(
                                             list: const ["ذكر", "أنثى"],
                                             label: "الجنس",
-                                            hint: controller.genderCont.text,
+                                            hint: controller.genderCont.text == "male" ? "ذكر" : "أنثى",
                                             onChanged: (val) {
                                               controller.genderCont.text = val;
                                               controller.update();

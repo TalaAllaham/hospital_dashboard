@@ -27,7 +27,6 @@ class EditDoctorScreen extends GetView<DoctorsController> {
         children: [
           MyDrawer(),
           GetBuilder<DoctorsController>(
-            init: DoctorsController(),
             initState: (state) {
               WidgetsBinding.instance.addPostFrameCallback((_){
                 controller.GetData();
@@ -86,8 +85,7 @@ class EditDoctorScreen extends GetView<DoctorsController> {
                                             list: ["ذكر", "أنثى"],
                                             label: "الجنس",
                                             onChanged: (val) {
-                                              controller.genderCont.text =
-                                              val == "ذكر" ? "male" : "female";
+                                              controller.genderCont.text = val;
                                               controller.update();
                                             }),
                                           PatientTextField(
@@ -190,9 +188,7 @@ class EditDoctorScreen extends GetView<DoctorsController> {
                                                           if (val == null || val.isEmpty) {
                                                             return "هذا الحقل مطلوب !";}},
                                                         label: "اليوم",
-                                                        list: controller.daysOfWeek
-                                                            .map((e) => e['name'] as String)
-                                                            .toList(),
+                                                        list: controller.daysOfWeek.map((e) => e['name'] as String).toList(),
                                                         onChanged: (val) {
                                                           final day = controller.daysOfWeek.firstWhere((e) => e['name'] == val);
                                                           shift.dayId = day['id'] as int;
