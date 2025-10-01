@@ -1,6 +1,6 @@
 class ConstApi {
 
-  static const baseUrl= "https://393f4e4074b2.ngrok-free.app";
+  static const baseUrl= "";
 
   //Auth
   static const login = '/api/admin/login';

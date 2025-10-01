@@ -1,16 +1,28 @@
-# web_project
+# Hospital Dashboard
 
-A new Flutter project.
+## Overview
+The hospital dashboard is designed for admins to make managing the hospital simple and organized.
+It lets the admin:
 
-## Getting Started
+## Manage Specialties and Doctors
+- Create specialties
+- Add doctor accounts
+- Set their schedules
 
-This project is a starting point for a Flutter application.
+## Handle Appointments
+- Receive patient appointment requests
+- Organize them
+- Let doctors see confirmed appointments
 
-A few resources to get you started if this is your first Flutter project:
+## Patient and Donor Management
+- Register patients
+- Follow up on consultations
+- Manage disease cases
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Track Donations
+- Approve donor cases
+- Monitor donations
+- Update collected amounts
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Screenshots
+![Dashboard](assets/Screenshots)
